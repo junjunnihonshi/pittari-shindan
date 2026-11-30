@@ -38,6 +38,8 @@ export const electricityOffers: ElectricityOffer[] = [
     id: 'looop',
     name: 'Looopでんき',
     kind: 'direct',
+    description:
+      '30分ごとの市場価格などに応じて料金が変動するプランです。電気を使う時間帯によって料金が変わるため、公式サイトで最新の料金条件をご確認ください。',
     supportedTypes: ['daytime-home'],
     affiliateUrl: '',
     enabled: false,
@@ -70,6 +72,8 @@ export const electricityOffers: ElectricityOffer[] = [
     id: 'remix',
     name: 'リミックスでんき',
     kind: 'direct',
+    description:
+      '市場価格などに応じて電源調達調整費が変動する料金プランがあります。料金条件は公式サイトで最新情報をご確認ください。',
     supportedTypes: ['standard'],
     excludedPrefectures: ['沖縄県'],
     affiliateUrl: '',
