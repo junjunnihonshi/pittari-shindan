@@ -175,45 +175,144 @@ export function ElectricityIllustration() {
   )
 }
 
-/** ネット回線診断：家・Wi-Fi・ルーター・チェック */
-export function InternetIllustration() {
+/** ネット回線診断（光回線）：家・光ケーブル・ルーター・スピードメーター・チェック */
+export function FiberIllustration() {
   return (
     <svg viewBox="0 0 320 260" aria-hidden="true" focusable="false">
       <path d="M48 66C84 14 164 4 226 30s88 88 58 146-112 72-176 60S8 178 16 138c4-28 14-47 32-72Z" fill={c.blueSoft} />
-      <ellipse cx="160" cy="244" rx="112" ry="10" fill={c.blueLight} />
+      <ellipse cx="160" cy="242" rx="124" ry="11" fill={c.blueLight} />
 
-      {/* Wi-Fi */}
-      <g fill="none" stroke={c.blue} strokeLinecap="round" strokeWidth="9">
-        <path d="M91 68a88 88 0 0 1 122 0" opacity=".4" />
-        <path d="M109 89a62 62 0 0 1 86 0" opacity=".7" />
-      </g>
+      {/* 電柱と光ケーブル */}
+      <rect x="30" y="76" width="9" height="166" rx="4.5" fill={c.steel} />
+      <rect x="18" y="88" width="33" height="7" rx="3.5" fill={c.steel} />
+      <path d="M40 92c22 42 44 56 74 58" fill="none" stroke={c.brandLight} strokeWidth="11" strokeLinecap="round" />
+      <path d="M40 92c22 42 44 56 74 58" fill="none" stroke={c.brand} strokeWidth="4" strokeLinecap="round" />
+      <circle cx="59" cy="121" r="6" fill="#fff" stroke={c.accent} strokeWidth="3.5" />
+      <circle cx="84" cy="142" r="6" fill="#fff" stroke={c.accent} strokeWidth="3.5" />
 
       {/* 家 */}
-      <rect x="92" y="150" width="120" height="92" rx="9" fill="#fff" />
-      <path d="M186 150h26v83a9 9 0 0 1-9 9h-17Z" fill="#eef6f4" />
-      <path d="m75 156 69-55a13 13 0 0 1 16 0l69 55c6 5 3 15-5 15H80c-8 0-11-10-5-15Z" fill={c.brand} />
-      <circle cx="152" cy="145" r="13" fill={c.cream} />
-      <rect x="107" y="186" width="30" height="34" rx="7" fill={c.cream} stroke={c.accentLight} strokeWidth="3" />
-      <path d="M122 188v30M109 203h26" stroke={c.accentLight} strokeWidth="3" />
-      <path d="M152 242v-38a18 18 0 0 1 36 0v38Z" fill={c.blue} />
-      <circle cx="180" cy="222" r="2.5" fill="#fff" />
+      <rect x="100" y="146" width="108" height="96" rx="9" fill="#fff" />
+      <path d="M182 146h26v87a9 9 0 0 1-9 9h-17Z" fill="#eef6f4" />
+      <path d="m84 150 62-51a13 13 0 0 1 16 0l62 51c6 5 3 15-5 15H89c-8 0-11-10-5-15Z" fill={c.brand} />
+      <rect x="112" y="182" width="28" height="30" rx="6" fill={c.cream} stroke={c.accentLight} strokeWidth="3" />
+      <path d="M126 184v26M114 197h24" stroke={c.accentLight} strokeWidth="3" />
+      <path d="M150 242v-36a17 17 0 0 1 34 0v36Z" fill={c.blue} />
+      <circle cx="177" cy="222" r="2.5" fill="#fff" />
+
+      {/* スピードメーター */}
+      <g transform="translate(194 28)">
+        <rect y="7" width="100" height="84" rx="20" fill={c.ink} opacity=".08" />
+        <rect width="100" height="84" rx="20" fill="#fff" />
+        <path d="M20 62a30 30 0 0 1 60 0" fill="none" stroke={c.blueLight} strokeWidth="10" strokeLinecap="round" />
+        <path d="M20 62a30 30 0 0 1 45-26" fill="none" stroke={c.blue} strokeWidth="10" strokeLinecap="round" />
+        <path d="m50 62 14-18" stroke={c.ink} strokeWidth="5" strokeLinecap="round" />
+        <circle cx="50" cy="62" r="6.5" fill={c.ink} />
+      </g>
 
       {/* ルーター */}
-      <path d="M222 192v-42M278 192v-42" stroke={c.steel} strokeWidth="7" strokeLinecap="round" />
-      <rect x="202" y="196" width="96" height="46" rx="14" fill={c.ink} opacity=".08" />
-      <rect x="202" y="188" width="96" height="46" rx="14" fill="#fff" />
-      <rect x="216" y="202" width="34" height="7" rx="3.5" fill={c.blueLight} />
-      <rect x="216" y="215" width="22" height="6" rx="3" fill={c.line} />
-      <circle cx="264" cy="211" r="5" fill={c.brandMid} />
-      <circle cx="281" cy="211" r="5" fill={c.accentLight} />
+      <path d="M208 206c10 14 10 18 22 18" fill="none" stroke={c.brandMid} strokeWidth="4" strokeLinecap="round" />
+      <path d="M238 200v-36M286 200v-36" stroke={c.steel} strokeWidth="7" strokeLinecap="round" />
+      <rect x="220" y="202" width="84" height="42" rx="13" fill={c.ink} opacity=".08" />
+      <rect x="220" y="196" width="84" height="42" rx="13" fill="#fff" stroke={c.line} strokeWidth="2" />
+      <rect x="233" y="208" width="28" height="7" rx="3.5" fill={c.blueLight} />
+      <rect x="233" y="221" width="18" height="6" rx="3" fill={c.line} />
+      <circle cx="274" cy="217" r="5" fill={c.brandMid} />
+      <circle cx="290" cy="217" r="5" fill={c.accentLight} />
 
       {/* チェック */}
-      <circle cx="54" cy="116" r="25" fill={c.ink} opacity=".06" />
-      <circle cx="54" cy="112" r="25" fill="#fff" />
-      <path d="m43 113 8 8 15-17" fill="none" stroke={c.brand} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="120" cy="58" r="21" fill={c.ink} opacity=".06" />
+      <circle cx="120" cy="54" r="21" fill={c.brand} />
+      <path d="m111 55 7 7 12-14" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
 
-      <circle cx="252" cy="96" r="6" fill={c.accentLight} />
-      <circle cx="64" cy="186" r="5" fill={c.brandMid} />
+/** ネット回線診断（ホームルーター）：家の中の据え置き型ルーター・電波・コンセント・チェック */
+export function HomeRouterIllustration() {
+  return (
+    <svg viewBox="0 0 320 260" aria-hidden="true" focusable="false">
+      <path d="M44 72C78 16 160 4 226 28s92 84 62 144-112 78-180 64S8 182 14 142c4-28 12-47 30-70Z" fill={c.brandSoft} />
+      <ellipse cx="160" cy="243" rx="122" ry="11" fill={c.brandLight} />
+
+      {/* 家の断面 */}
+      <rect x="62" y="108" width="196" height="134" rx="12" fill="#fff" />
+      <path d="M62 218h196v12a12 12 0 0 1-12 12H74a12 12 0 0 1-12-12Z" fill={c.cream} />
+      <path d="m40 112 108-82a20 20 0 0 1 24 0l108 82c9 7 4 21-7 21H47c-11 0-16-14-7-21Z" fill={c.brand} />
+      <path d="M160 26c4 0 8 1 12 4l108 82c9 7 4 21-7 21h-32Z" fill={c.brandDark} opacity=".4" />
+
+      {/* 電波 */}
+      <g fill="none" stroke={c.blue} strokeLinecap="round" strokeWidth="7">
+        <path d="M124 160a30 30 0 0 0 0 40M196 160a30 30 0 0 1 0 40" />
+        <path d="M107 148a50 50 0 0 0 0 64M213 148a50 50 0 0 1 0 64" opacity=".45" />
+      </g>
+
+      {/* コンセント */}
+      <rect x="226" y="174" width="24" height="32" rx="7" fill={c.cream} stroke={c.accent} strokeWidth="3" />
+      <path d="M234 184v11M242 184v11" stroke={c.accentDark} strokeWidth="3" strokeLinecap="round" />
+      <path d="M238 198v10c0 20-32 24-62 22" fill="none" stroke={c.steel} strokeWidth="4" strokeLinecap="round" />
+
+      {/* 据え置き型ルーター */}
+      <rect x="136" y="150" width="48" height="88" rx="17" fill={c.ink} opacity=".1" />
+      <rect x="136" y="144" width="48" height="88" rx="17" fill="#f7fbff" stroke={c.blueLight} strokeWidth="3" />
+      <rect x="150" y="158" width="20" height="6" rx="3" fill={c.blueLight} />
+      <circle cx="160" cy="186" r="8" fill={c.brandMid} />
+      <circle cx="160" cy="186" r="3.5" fill="#fff" />
+      <circle cx="152" cy="214" r="3.5" fill={c.accent} />
+      <circle cx="168" cy="214" r="3.5" fill={c.blue} />
+
+      {/* チェック */}
+      <circle cx="262" cy="64" r="27" fill={c.ink} opacity=".07" />
+      <circle cx="262" cy="59" r="27" fill="#fff" />
+      <path d="m249 60 9 9 18-20" fill="none" stroke={c.brand} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="52" cy="74" r="7" fill={c.accentLight} />
+      <circle cx="36" cy="172" r="5" fill={c.brandMid} />
+    </svg>
+  )
+}
+
+/** ネット回線診断（モバイルWi-Fi）：ポケット型の端末・スマホ・電波・地図ピン */
+export function MobileWifiIllustration() {
+  return (
+    <svg viewBox="0 0 320 260" aria-hidden="true" focusable="false">
+      <path d="M48 62C86 12 166 6 228 32s86 88 56 144-114 74-178 60S8 176 16 134c4-28 14-48 32-72Z" fill={c.cream} />
+      <ellipse cx="160" cy="243" rx="118" ry="10" fill={c.accentLight} opacity=".6" />
+
+      {/* 地図と移動の道すじ */}
+      <g transform="translate(30 130) rotate(-5 60 50)">
+        <path d="m0 12 38-12 38 12 38-12v86l-38 12-38-12-38 12Z" fill="#fff" />
+        <path d="m38 0 38 12v86L38 86Z" fill={c.brandSoft} />
+        <path d="M14 78c18-30 34 2 52-22 10-14 18-18 34-18" fill="none" stroke={c.brandMid} strokeWidth="5" strokeLinecap="round" strokeDasharray="2 11" />
+      </g>
+      {/* 地図ピン */}
+      <path d="M72 60a33 33 0 0 0-33 33c0 24 33 55 33 55s33-31 33-55a33 33 0 0 0-33-33Z" fill={c.brand} />
+      <circle cx="72" cy="93" r="13" fill="#fff" />
+
+      {/* スマホ */}
+      <g transform="translate(206 46) rotate(8 42 84)">
+        <rect y="8" width="84" height="164" rx="18" fill={c.ink} opacity=".08" />
+        <rect width="84" height="164" rx="18" fill={c.ink} />
+        <rect x="6" y="8" width="72" height="148" rx="12" fill="#fff" />
+        <rect x="14" y="20" width="56" height="50" rx="10" fill={c.blueSoft} />
+        <path d="m37 34 18 11-18 11Z" fill={c.blue} />
+        <rect x="14" y="82" width="56" height="7" rx="3.5" fill={c.blueLight} />
+        <rect x="14" y="97" width="38" height="7" rx="3.5" fill={c.line} />
+        <rect x="14" y="118" width="56" height="24" rx="10" fill={c.brandLight} />
+      </g>
+
+      {/* 電波 */}
+      <g fill="none" stroke={c.blue} strokeLinecap="round" strokeWidth="8">
+        <path d="M141 126a24 24 0 0 1 34 0" />
+        <path d="M126 109a46 46 0 0 1 64 0" opacity=".65" />
+        <path d="M111 92a68 68 0 0 1 94 0" opacity=".35" />
+      </g>
+
+      {/* ポケット型の端末 */}
+      <rect x="104" y="152" width="108" height="78" rx="20" fill={c.ink} opacity=".1" />
+      <rect x="104" y="145" width="108" height="78" rx="20" fill={c.brandDark} />
+      <rect x="114" y="155" width="68" height="58" rx="11" fill="#fff" />
+      <path d="M126 198v-8M138 198v-15M150 198v-23M162 198v-31" stroke={c.brandMid} strokeWidth="7" strokeLinecap="round" />
+      <circle cx="197" cy="184" r="7" fill={c.accentLight} />
+      <circle cx="176" cy="38" r="6" fill={c.accentLight} />
     </svg>
   )
 }

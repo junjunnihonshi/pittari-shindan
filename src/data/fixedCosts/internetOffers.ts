@@ -20,6 +20,8 @@ export type InternetOffer = {
   labels: string[]
   /** 「こんな方に」に出す、supportedTypes に合う使い方や希望。料金や速度の優劣は書かない */
   points: string[]
+  /** 比較表に出す内容。変わりやすい料金や速度の数値は書かない */
+  compare: { line: string; construction: string; usage: string; check: string }
 }
 
 export const internetOffers: InternetOffer[] = [
@@ -33,6 +35,12 @@ export const internetOffers: InternetOffer[] = [
     description: '光回線の候補です。提供エリアや建物条件、最新の料金・特典は公式サイトで確認してください。',
     labels: ['光回線', '速度重視'],
     points: ['速度や安定性を重視したい方', '提供エリアや建物条件を確認して選びたい方'],
+    compare: {
+      line: '光回線',
+      construction: '必要な場合あり',
+      usage: '自宅',
+      check: '提供エリア・建物条件',
+    },
   },
   {
     id: 'biglobe',
@@ -45,7 +53,13 @@ export const internetOffers: InternetOffer[] = [
     priority: 50,
     description: '光回線の候補です。月額料金や工事条件、最新の特典を公式サイトで確認してください。',
     labels: ['光回線', 'バランス重視'],
-    points: ['月額と速度のバランスを見たい方', '光回線の料金や工事条件を確認したい方'],
+    points: ['料金と安定性のバランスを確認したい方', '光回線を比較したい方'],
+    compare: {
+      line: '光回線',
+      construction: '必要な場合あり',
+      usage: '自宅',
+      check: '提供エリア・月額料金・工事条件',
+    },
   },
   {
     id: 'gmo-hikari',
@@ -57,7 +71,13 @@ export const internetOffers: InternetOffer[] = [
     priority: 45,
     description: '光回線の候補です。料金や契約条件、提供エリアを公式サイトで確認してください。',
     labels: ['光回線', '料金重視'],
-    points: ['毎月の料金を重視して選びたい方', '光回線の契約条件を比べたい方'],
+    points: ['毎月の料金を重視したい方', '光回線をシンプルに比較したい方'],
+    compare: {
+      line: '光回線',
+      construction: '必要な場合あり',
+      usage: '自宅',
+      check: '提供エリア・料金・契約条件',
+    },
   },
   {
     id: 'gmo-wimax',
@@ -69,8 +89,14 @@ export const internetOffers: InternetOffer[] = [
     priority: 45,
     description:
       '工事をせずに利用できる通信サービスの候補です。利用可能エリアや端末、通信条件を公式サイトで確認してください。',
-    labels: ['工事不要', '外でも使いやすい'],
+    labels: ['工事不要', '持ち運びも可'],
     points: ['工事なしで始めたい方', '外出先でも使いたい方'],
+    compare: {
+      line: 'WiMAX',
+      construction: '不要',
+      usage: '自宅・外出（端末による）',
+      check: 'エリア・端末・通信条件',
+    },
   },
   {
     id: 'softbank-air',
@@ -83,6 +109,12 @@ export const internetOffers: InternetOffer[] = [
     description:
       '自宅で利用する工事不要の通信サービス候補です。利用可能エリア、端末条件、最新料金などはリンク先で確認してください。',
     labels: ['工事不要', '自宅向け'],
-    points: ['工事なしで始めたい方', '自宅で使う回線を探している方'],
+    points: ['回線工事を避けたい方', '自宅中心で利用したい方'],
+    compare: {
+      line: 'ホームルーター',
+      construction: '不要',
+      usage: '自宅中心',
+      check: 'エリア・端末条件',
+    },
   },
 ]

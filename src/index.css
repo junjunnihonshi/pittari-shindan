@@ -3598,17 +3598,32 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 }
 
 /* ---------- ネット回線診断 ---------- */
+/* 背景の淡い円・ドットと、電波をイメージした輪（装飾） */
+.net-bg {
+  background:
+    linear-gradient(180deg, transparent calc(100% - 200px), var(--color-bg) 100%),
+    radial-gradient(circle at 100% 250px, transparent 69px, rgb(77 131 209 / 0.1) 70px 76px, transparent 77px 109px, rgb(77 131 209 / 0.08) 110px 116px, transparent 117px 149px, rgb(77 131 209 / 0.06) 150px 156px, transparent 157px),
+    radial-gradient(circle at 0 620px, rgb(191 229 218 / 0.5) 0 150px, transparent 151px),
+    radial-gradient(rgb(18 124 115 / 0.13) 1.4px, transparent 1.6px) 0 0 / 24px 24px,
+    linear-gradient(180deg, #eaf7f3 0, #f1f6fd 520px, var(--color-bg) 1100px);
+}
 /* フッターがすぐ下に見えないよう、診断エリアに画面の高さぶんの余白を確保する */
 .net-page {
-  max-width: 952px;
+  max-width: 1152px;
   min-height: calc(100vh - 100px);
   min-height: calc(100svh - 100px);
 }
 .net-page svg {
   flex: none;
 }
+/* 対応ブラウザでは、最後の行に1〜2文字だけ残らないようにする */
+.net-page p,
+.net-page li,
+.net-page td {
+  text-wrap: pretty;
+}
 .net-intro__visual svg,
-.net-type__visual svg {
+.net-hero__visual svg {
   display: block;
   width: 100%;
   height: auto;
@@ -3616,43 +3631,101 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 
 /* 診断の紹介 */
 .net-intro {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  display: grid;
+  gap: 14px;
   margin-bottom: 16px;
-  padding: 14px 18px;
-  border: 1px solid #d3eae4;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(110deg, var(--color-brand-soft) 0%, var(--color-blue-soft) 100%);
+  padding: 20px 18px;
+  border: 1px solid #cbe7e0;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(115deg, #daf2ec 0%, #f4fbfa 52%, #e0edfc 100%);
+  box-shadow: var(--shadow-sm);
 }
-.net-intro__visual {
-  flex: none;
-  width: 88px;
+.net-intro p {
+  margin: 0;
+}
+.net-intro__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-brand-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 .net-intro h1 {
+  margin: 8px 0 4px;
+  font-size: clamp(1.5rem, 0.95rem + 2.3vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.net-intro__lead {
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.net-intro__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.net-intro__badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border: 1px solid #b9ddd5;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-brand-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.net-intro__visual {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.net-intro__visual li {
+  padding: 8px 4px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-ink);
+  font-size: clamp(0.66rem, 0.5rem + 0.7vw, 0.92rem);
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+.net-intro__visual svg {
+  max-width: 190px;
+  margin: 0 auto 4px;
+}
+.net-title {
+  margin-bottom: 12px;
+}
+.net-title h1 {
   display: flex;
   align-items: center;
   gap: 8px;
   color: var(--color-brand-dark);
-  font-size: clamp(1.02rem, 0.8rem + 1.1vw, 1.5rem);
+  font-size: 1.1rem;
   font-weight: 800;
-  white-space: nowrap;
-}
-.net-intro p {
-  margin: 4px 0 0;
-  font-size: 0.86rem;
-  line-height: 1.65;
-}
-.net-intro--compact {
-  padding-block: 12px;
-}
-.net-intro--compact h1 {
-  font-size: 1.05rem;
 }
 
 /* 質問 */
 .net-quiz {
-  padding: 26px 20px 30px;
+  max-width: 920px;
+  margin-inline: auto;
+  padding: 24px 18px 28px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
@@ -3661,14 +3734,32 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 .net-quiz .progress {
   margin-bottom: 10px;
 }
+.net-quiz .progress__label strong {
+  font-size: 1.6rem;
+}
 .net-quiz .progress__track {
-  height: 8px;
+  position: relative;
+  height: 12px;
+}
+.net-quiz .progress__fill {
+  background: linear-gradient(90deg, #4fb3a4, var(--color-brand));
+}
+/* 1問ごとの区切り（8問）。バーの幅は1%単位に丸められるため、その差が隠れる太さにする */
+.net-quiz .progress__track::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 12.5%;
+  background: repeating-linear-gradient(90deg, var(--color-surface) 0 max(3px, 0.7%), transparent max(3px, 0.7%) calc(100% / 7));
 }
 .net-quiz__note {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 0 0 26px;
+  width: fit-content;
+  margin: 0 0 24px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--color-brand-soft);
   color: var(--color-brand-dark);
   font-size: 0.84rem;
   font-weight: 700;
@@ -3688,6 +3779,7 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 .net-quiz .option-button:active {
   border-color: var(--color-brand);
   background: var(--color-brand-soft);
+  transform: none;
 }
 .net-quiz .option-button.is-selected {
   border-width: 2px;
@@ -3708,7 +3800,7 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   color: var(--color-brand);
 }
 @media (hover: hover) {
-  .net-quiz .option-button:hover {
+  .net-quiz .option-button:hover:not(:active) {
     box-shadow: var(--shadow-md);
     transform: translateY(-2px);
   }
@@ -3722,13 +3814,57 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 .net-result {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
+  gap: 24px;
 }
 .net-result .result-actions {
-  margin-top: 4px;
+  margin-top: 0;
 }
 .net-result .note-box {
+  margin: 0;
   background: var(--color-surface);
+}
+.net-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(1.2rem, 1.05rem + 0.8vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.45;
+}
+.net-heading::before {
+  content: '';
+  flex: none;
+  align-self: stretch;
+  width: 6px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--color-brand), #4fb3a4);
+}
+.net-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.net-chips li {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--color-blue-soft);
+  color: var(--color-blue-dark);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.net-pr {
+  display: inline-block;
+  padding: 0 9px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.7;
 }
 
 /* 結果：回線の種類 */
@@ -3737,10 +3873,11 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   overflow: hidden;
   display: grid;
   justify-items: center;
-  padding: 32px 18px 34px;
-  border: 1px solid #cbe7e0;
+  gap: 8px;
+  padding: 20px 18px 28px;
+  border: 1px solid #b9ddd5;
   border-radius: var(--radius-xl);
-  background: linear-gradient(145deg, #dcf3ed 0%, #f3fbf9 48%, #e3effd 100%);
+  background: linear-gradient(125deg, #cdeee5 0%, #f3fbf9 50%, #d6e7fb 100%);
   box-shadow: var(--shadow-md);
   text-align: center;
 }
@@ -3762,52 +3899,52 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 .net-hero::after {
   right: -60px;
   bottom: -110px;
-  width: 260px;
-  height: 260px;
+  width: 340px;
+  height: 340px;
 }
 .net-hero > * {
   position: relative;
   z-index: 1;
 }
-.net-hero__icon {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--color-brand);
-  box-shadow: var(--shadow-primary);
-  color: #fff;
+.net-hero__visual {
+  width: 100%;
+  max-width: 210px;
 }
-.net-hero__eyebrow {
-  margin: 14px 0 0;
-  color: var(--color-brand-dark);
-  font-size: 0.75rem;
+.net-hero p {
+  margin: 0;
+}
+.net-hero .net-hero__eyebrow {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: #fff;
+  font-size: 0.74rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
 }
 .net-hero__title {
   display: grid;
-  gap: 4px;
-  margin-top: 8px;
+  gap: 2px;
+  margin-top: 12px;
   font-size: 1rem;
   font-weight: 700;
 }
 .net-hero__title strong {
   color: var(--color-brand-dark);
-  font-size: clamp(2rem, 1rem + 5vw, 4rem);
+  font-size: clamp(2.1rem, 1.1rem + 5vw, 4.2rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.3;
   white-space: nowrap;
 }
-.net-hero__lead {
-  margin: 8px 0 0;
+.net-hero .net-hero__lead {
+  margin-top: 8px;
   color: var(--color-ink);
   font-weight: 600;
 }
 .net-hero__jump {
-  margin-top: 22px;
+  margin-top: 20px;
 }
 /* 下向きの矢印 */
 .net-hero__jump::after {
@@ -3820,102 +3957,139 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   transform: rotate(45deg);
 }
 
-/* 結果：タイプ */
-.net-type {
+/* 結果：タイプと理由 */
+.net-summary {
   display: grid;
-  gap: 16px;
-  padding: 22px 20px 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.net-type,
+.net-why,
+.net-compare {
+  padding: 22px 18px 24px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
 }
-.net-type__visual {
-  width: 100%;
-  max-width: 168px;
-  margin: 0 auto;
+.net-type {
+  display: grid;
+  align-content: center;
+  border-top: 6px solid var(--color-brand);
 }
-.net-type p {
-  margin: 0;
-}
-.net-type .net-type__name {
-  margin-bottom: 10px;
-  color: var(--color-ink);
-  font-size: clamp(1.1rem, 1rem + 0.7vw, 1.4rem);
+.net-type__name {
+  color: var(--color-brand-dark);
+  font-size: clamp(1.25rem, 1.1rem + 0.9vw, 1.7rem);
   font-weight: 800;
   line-height: 1.5;
-  text-align: center;
 }
-.net-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
+.net-type__you {
+  display: block;
+  color: var(--color-ink);
+  font-size: 0.95rem;
 }
-.net-chips li {
-  padding: 4px 14px;
-  border-radius: 999px;
-  background: var(--color-blue-soft);
-  color: var(--color-blue-dark);
-  font-size: 0.84rem;
-  font-weight: 700;
-}
-
-/* 結果：理由・確認ポイント */
-.net-section {
-  margin-top: 16px;
-}
-.net-section h3,
-.net-offers h3 {
-  font-size: clamp(1.2rem, 1.1rem + 0.7vw, 1.5rem);
-  font-weight: 800;
+.net-type p {
+  margin: 12px 0 18px;
 }
 .net-reasons,
+.net-axes,
 .net-points {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
-.net-reasons li,
-.net-points li {
+.net-reasons li {
   display: flex;
   align-items: center;
-  gap: 16px;
-  border: 1px solid var(--color-line);
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid #cfe6e0;
   border-radius: var(--radius);
-  background: var(--color-surface);
+  background: linear-gradient(180deg, #fff, var(--color-brand-tint));
+  box-shadow: 0 4px 0 #dcefea;
   color: var(--color-ink);
   font-weight: 700;
   line-height: 1.6;
-  word-break: auto-phrase;
 }
-.net-reasons li {
-  min-height: 72px;
-  padding: 14px 18px;
-  box-shadow: var(--shadow-sm);
+.net-reasons small {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 .net-reasons__num {
   flex: none;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
   background: var(--color-brand);
+  box-shadow: var(--shadow-primary);
   color: #fff;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 800;
   line-height: 1;
 }
+
+/* 結果：比較するポイント */
+.net-axes li {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+.net-axes__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-dark);
+}
+.net-axes li:nth-child(2) .net-axes__icon {
+  background: var(--color-blue-soft);
+  color: var(--color-blue-dark);
+}
+.net-axes li:nth-child(3) .net-axes__icon {
+  background: var(--color-cream-deep);
+  color: var(--color-accent-dark);
+}
+.net-axes li:nth-child(4) .net-axes__icon {
+  background: #eef0fb;
+  color: #4b55a0;
+}
+.net-axes h4 {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.net-axes p {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+/* 結果：申し込み前に確認したいポイント */
 .net-points li {
-  min-height: 72px;
-  padding: 14px 18px;
-  border-color: #cfe9e2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 14px 16px;
+  border: 1px solid #cfe9e2;
+  border-radius: var(--radius);
   background: var(--color-brand-tint);
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.6;
 }
 .net-points__icon {
   flex: none;
@@ -3934,19 +4108,18 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 
 /* 結果：提携サービス */
 .net-offers {
-  margin-top: 16px;
-  padding: 26px 14px 16px;
+  padding: 24px 12px 14px;
   border: 1px solid #f1dfbd;
   border-radius: var(--radius-xl);
   background: linear-gradient(180deg, var(--color-cream-deep) 0%, var(--color-cream) 60%);
 }
-.net-offers h3,
+.net-offers .net-heading,
 .net-offers__lead {
-  padding-inline: 8px;
+  margin-inline: 6px;
 }
 .net-offers__lead {
-  margin: 8px 0 18px;
-  font-size: 0.86rem;
+  margin-block: 10px 18px;
+  font-size: 0.88rem;
   line-height: 1.7;
 }
 .net-offers__list {
@@ -3958,57 +4131,49 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #bfe0d8;
+  border: 2px solid #9fd0c5;
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-md);
 }
+.net-offer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  background: linear-gradient(90deg, #d5efe8, #e4effc);
+}
+.net-offer__number {
+  color: var(--color-ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
 .net-offer__body {
   flex: 1;
-  padding: 20px 18px 22px;
-}
-.net-offer__tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.net-offer__pr,
-.net-offer__label {
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  line-height: 1.7;
-}
-.net-offer__pr {
-  padding: 1px 10px;
-  border: 1px solid currentColor;
-  border-radius: 6px;
-  color: var(--color-text);
-}
-.net-offer__label {
-  padding: 2px 12px;
-  background: var(--color-brand-soft);
-  color: var(--color-brand-dark);
+  padding: 18px 18px 20px;
 }
 .net-offer h4 {
-  margin: 14px 0 8px;
-  font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  margin-bottom: 10px;
+  font-size: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
   font-weight: 800;
+  line-height: 1.4;
 }
 .net-offer p {
   margin: 0;
   font-size: 0.92rem;
 }
+.net-offer .net-offer__desc {
+  margin-block: 14px 16px;
+}
 .net-offer__for {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px dashed var(--color-line-strong);
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-brand-tint);
 }
 .net-offer__for p {
-  color: var(--color-muted);
-  font-size: 0.8rem;
-  font-weight: 700;
+  color: var(--color-brand-dark);
+  font-size: 0.84rem;
+  font-weight: 800;
 }
 .net-offer__for ul {
   display: grid;
@@ -4022,7 +4187,7 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   align-items: flex-start;
   gap: 8px;
   color: var(--color-ink);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -4033,11 +4198,11 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 .net-offer__cta {
   padding: 16px 16px 20px;
   border-top: 1px solid #cfe9e2;
-  background: #dff3ed;
+  background: #e3f5f0;
 }
 .net-offer__cta p {
   margin-bottom: 12px;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   line-height: 1.65;
   text-align: center;
 }
@@ -4051,10 +4216,11 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 60px;
-  padding: 14px 44px 14px 22px;
-  border-radius: var(--radius);
-  background: var(--color-brand);
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 50px 14px 20px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--color-brand) 0%, var(--color-brand-dark) 100%);
   box-shadow: 0 10px 24px rgb(18 124 115 / 0.3);
   color: #fff;
   font-weight: 800;
@@ -4063,7 +4229,6 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   text-decoration: none;
   word-break: auto-phrase;
   transition:
-    background-color 0.18s,
     box-shadow 0.18s,
     transform 0.18s;
 }
@@ -4072,12 +4237,13 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   content: '';
   position: absolute;
   top: 50%;
-  right: 22px;
-  width: 9px;
-  height: 9px;
+  right: 24px;
+  width: 10px;
+  height: 10px;
   border: solid currentColor;
-  border-width: 2px 2px 0 0;
+  border-width: 3px 3px 0 0;
   transform: translateY(-50%) rotate(45deg);
+  transition: right 0.18s;
 }
 .affiliate-ad a:hover {
   background: var(--color-brand-dark);
@@ -4088,9 +4254,16 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     box-shadow: 0 14px 30px rgb(18 124 115 / 0.36);
     transform: translateY(-2px);
   }
+  .affiliate-ad a:hover::after {
+    right: 19px;
+  }
 }
 .affiliate-ad a:active {
   transform: none;
+}
+.affiliate-ad a:focus-visible {
+  outline: 4px solid var(--color-accent-dark);
+  outline-offset: 3px;
 }
 /* 計測用の画像（1px）は読み込みが必要なため、非表示にせず、行の高さに影響しない位置に置く */
 .affiliate-ad img {
@@ -4099,62 +4272,186 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   left: 0;
 }
 
+/* 結果：候補の比較表（狭い画面では1件ずつの縦並び） */
+.net-compare table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  line-height: 1.6;
+}
+.net-compare th {
+  color: var(--color-ink);
+  font-weight: 800;
+  text-align: left;
+}
+.net-compare tbody th {
+  font-size: 1.05rem;
+}
+.net-compare .net-pr {
+  margin-right: 4px;
+}
+.net-compare .button {
+  min-height: 44px;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.net-compare__note {
+  margin: 14px 0 0;
+  color: var(--color-muted);
+  font-size: 0.84rem;
+}
+@media (max-width: 899px) {
+  .net-compare table,
+  .net-compare tbody,
+  .net-compare tr,
+  .net-compare tbody th,
+  .net-compare td {
+    display: block;
+  }
+  /* 項目名は各行に出すため、見出しの行は読み上げだけに残す */
+  .net-compare thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .net-compare tbody {
+    display: grid;
+    gap: 14px;
+  }
+  .net-compare tbody tr {
+    overflow: hidden;
+    border: 1px solid #bfe0d8;
+    border-radius: var(--radius);
+  }
+  .net-compare tbody th {
+    padding: 12px 14px;
+    background: var(--color-brand-soft);
+  }
+  .net-compare td {
+    display: grid;
+    grid-template-columns: 6.6em minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-ink);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .net-compare td::before {
+    content: attr(data-label);
+    white-space: pre-line;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .net-compare .net-compare__action {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .net-compare .net-compare__action::before {
+    content: none;
+  }
+}
+@media (min-width: 900px) {
+  .net-compare thead th {
+    padding: 14px 16px;
+    background: var(--color-brand-dark);
+    color: #fff;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+  .net-compare thead th:first-child {
+    border-radius: 14px 0 0;
+  }
+  .net-compare thead th:last-child {
+    border-radius: 0 14px 0 0;
+  }
+  .net-compare tbody th,
+  .net-compare td {
+    padding: 18px 16px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .net-compare tbody th {
+    background: var(--color-brand-tint);
+  }
+  .net-compare td {
+    color: var(--color-ink);
+    font-size: 0.94rem;
+  }
+}
+
 /* 結果：提携サービスがないとき */
 .net-empty {
   display: grid;
   justify-items: center;
-  margin-top: 16px;
-  padding: 30px 20px;
-  border: 1px solid #d6e5f8;
+  gap: 18px;
+  padding: 28px 18px;
+  border: 1px solid #c5daf4;
   border-radius: var(--radius-xl);
-  background: var(--color-blue-soft);
+  background: linear-gradient(120deg, var(--color-blue-soft), #f5fbfa);
   text-align: center;
 }
 .net-empty__icon {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
-  margin-bottom: 14px;
-  border-radius: 50%;
+  width: 92px;
+  height: 92px;
+  border-radius: 30px;
   background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
   color: var(--color-blue-dark);
 }
+.net-empty__clock {
+  position: absolute;
+  right: -10px;
+  bottom: -8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-brand);
+  color: #fff;
+}
 .net-empty h3 {
-  font-size: 1.15rem;
+  font-size: clamp(1.15rem, 1.05rem + 0.6vw, 1.45rem);
   font-weight: 800;
 }
 .net-empty p {
-  max-width: 32em;
-  margin: 8px 0 20px;
-  font-size: 0.92rem;
+  margin: 8px 0 18px;
+}
+.net-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 @media (max-width: 359px) {
   .net-intro {
-    gap: 10px;
     padding-inline: 12px;
   }
   .net-intro__visual {
-    width: 60px;
+    gap: 6px;
   }
-  .net-intro h1 svg {
-    display: none;
-  }
-  .net-intro--compact h1 svg {
-    display: block;
+  .net-intro__visual li {
+    padding-inline: 2px;
+    letter-spacing: -0.04em;
   }
   .net-quiz .option-button {
     gap: 12px;
     padding-inline: 14px;
   }
-  .net-result .button--ghost {
-    padding-inline: 18px;
+  .net-result .button {
+    padding-inline: 16px;
     font-size: 0.94rem;
   }
   .affiliate-ad a {
-    padding: 14px 38px 14px 16px;
+    padding: 14px 42px 14px 14px;
   }
   .affiliate-ad a::after {
     right: 18px;
@@ -4162,22 +4459,20 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 }
 @media (min-width: 640px) {
   .net-intro {
-    gap: 28px;
-    margin-bottom: 20px;
-    padding: 18px 36px;
+    margin-bottom: 24px;
+    padding: 28px 32px;
   }
   .net-intro__visual {
-    width: 140px;
+    gap: 14px;
   }
-  .net-intro p {
-    margin-top: 6px;
-    font-size: 1rem;
+  .net-intro__visual li {
+    padding: 12px 10px;
   }
-  .net-intro--compact {
-    padding-block: 14px;
+  .net-intro__lead {
+    font-size: 1.05rem;
   }
   .net-quiz {
-    padding: 40px 48px 48px;
+    padding: 36px 48px 44px;
   }
   .net-quiz .question__options {
     gap: 16px;
@@ -4188,59 +4483,76 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     padding: 20px 22px;
   }
   .net-result {
-    gap: 24px;
+    gap: 32px;
   }
   .net-hero {
-    padding: 48px 40px 52px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: 24px;
+    padding: 32px 40px;
+    text-align: left;
+  }
+  .net-hero__visual {
+    order: 1;
+    justify-self: center;
+    max-width: 380px;
   }
   .net-hero__title {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
   }
-  .net-hero__lead {
-    font-size: 1.08rem;
+  .net-hero__title strong {
+    font-size: clamp(2.4rem, 0.6rem + 4.6vw, 4.2rem);
   }
-  .net-type {
-    grid-template-columns: 220px minmax(0, 1fr);
-    align-items: center;
-    gap: 36px;
-    padding: 32px 40px;
+  .net-hero .net-hero__lead {
+    font-size: 1.1rem;
   }
-  .net-type__visual {
-    max-width: none;
+  .net-type,
+  .net-why,
+  .net-compare {
+    padding: 28px 30px 30px;
   }
-  .net-type .net-type__name {
-    text-align: left;
+  .net-axes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
   .net-points {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
-  .net-points li {
-    flex-direction: column;
-    justify-content: center;
-    gap: 12px;
-    min-height: 148px;
-    padding: 22px 16px;
-    text-align: center;
-  }
   .net-offers {
-    padding: 36px 32px 32px;
+    padding: 32px 28px 28px;
   }
-  .net-offers h3,
+  .net-offers .net-heading,
   .net-offers__lead {
-    padding-inline: 0;
+    margin-inline: 0;
   }
   .net-offers__lead {
-    margin-bottom: 24px;
+    margin-bottom: 22px;
+  }
+  .net-offer__top {
+    padding: 12px 26px;
   }
   .net-offer__body {
-    padding: 26px 26px 28px;
+    padding: 22px 26px 24px;
   }
   .net-offer__cta {
-    padding: 20px 26px 26px;
+    padding: 18px 26px 26px;
   }
   .net-empty {
-    padding: 40px;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: 40px;
+    padding: 36px 48px;
+    text-align: left;
+  }
+  .net-empty__icon {
+    width: 120px;
+    height: 120px;
+  }
+  .net-empty__actions {
+    justify-content: flex-start;
   }
 }
 @media (min-width: 800px) {
@@ -4248,9 +4560,50 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
   }
-  /* リンク文字列が2行でも1行でも、並んだカードの CTA の高さをそろえる */
+  /* 文の長さが違っても、横に並ぶ2件のボタンの高さと位置をそろえる */
   .net-offers__list--two .affiliate-ad a {
-    min-height: 82px;
+    min-height: 108px;
+  }
+}
+@media (min-width: 960px) {
+  .net-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 32px;
+    padding: 28px 40px;
+  }
+  .net-summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 24px;
+  }
+  .net-axes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .net-axes li {
+    flex-direction: column;
+    padding: 22px 20px;
+  }
+  /* 1件だけのときは、説明とボタンを左右に分けて余白をあけすぎない */
+  .net-offers__list:not(.net-offers__list--two) .net-offer {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .net-offers__list:not(.net-offers__list--two) .net-offer__top {
+    grid-column: 1 / -1;
+  }
+  .net-offers__list:not(.net-offers__list--two) .net-offer__cta {
+    display: grid;
+    align-content: center;
+    border-top: 0;
+    border-left: 1px solid #cfe9e2;
+  }
+}
+@media (min-width: 1100px) {
+  .net-hero {
+    padding: 36px 64px;
+  }
+  .net-offers__list--two .affiliate-ad a {
+    min-height: 84px;
   }
 }
 
@@ -4262,7 +4615,7 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   a.diagnosis-card:hover,
   a.diagnosis-card:hover .diagnosis-card__arrow,
   a.cost-card:hover,
-  .net-quiz .option-button:hover,
+  .net-quiz .option-button:hover:not(:active),
   .net-quiz .option-button:hover .net-quiz__arrow,
   .affiliate-ad a:hover,
   a.cost-card:hover .cost-card__cta svg,
