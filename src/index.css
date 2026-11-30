@@ -2684,6 +2684,10 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 }
 
 /* ---------- 固定費診断 ---------- */
+/* 言葉の途中での改行を防ぐ（1行に収まらないときだけ、中で折り返す） */
+.phrase {
+  display: inline-block;
+}
 .site-header__nav {
   display: flex;
   flex-wrap: wrap;
@@ -2822,6 +2826,9 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 }
 .cost-result__offers h3 {
   margin-top: 0;
+}
+.cost-result__offer-cta {
+  margin-top: 12px;
 }
 .cost-result__no-offer {
   margin: 0;

@@ -5,7 +5,7 @@ import { ProgressBar } from '../components/ProgressBar.tsx'
 import { electricityMeta } from '../config/seo.ts'
 import { electricityPath, fixedCostCategories } from '../data/fixedCosts/categories.ts'
 import { electricityQuestions as questions, electricityTypes, type FixedCostAnswers } from '../data/fixedCosts/electricityDiagnosis.ts'
-import { electricityOffers } from '../data/fixedCosts/electricityOffers.ts'
+import { electricityOffers, type ElectricityOffer } from '../data/fixedCosts/electricityOffers.ts'
 import { diagnoseElectricity, priorityLabels, selectElectricityOffers } from '../engine/fixedCostDiagnosis.ts'
 import { useSeo } from '../lib/seo.ts'
 
@@ -156,14 +156,18 @@ export function ElectricityDiagnosisPage() {
 function ElectricityResult({ answers }: { answers: FixedCostAnswers }) {
   const { priority, type, reasons } = diagnoseElectricity(answers)
   const { label, description, checkPoints } = electricityTypes[type]
-  const offers = selectElectricityOffers(electricityOffers, answers.prefecture, type)
+  const { direct, comparison } = selectElectricityOffers(electricityOffers, answers.prefecture, type)
 
   return (
     <div className="cost-result">
       <p className={`cost-result__priority cost-result__priority--${priority}`}>
         見直し優先度：<strong>{priorityLabels[priority]}</strong>
       </p>
-      <p className="cost-result__type">あなたは「{label}タイプ」です</p>
+      {/* タイプ名（すべて「家庭」で終わる）の途中で改行されないよう、区切りのよい位置で分ける */}
+      <p className="cost-result__type">
+        あなたは<span className="phrase">「{label.replace(/家庭$/, '')}</span>
+        <span className="phrase">{label.endsWith('家庭') && '家庭'}タイプ」です</span>
+      </p>
       <p>{description}</p>
 
       <h3>診断の理由</h3>
@@ -185,34 +189,48 @@ function ElectricityResult({ answers }: { answers: FixedCostAnswers }) {
       </ul>
 
       <div className="cost-result__offers">
-        {offers.length === 0 ? (
+        {direct.length === 0 && !comparison && (
           <p className="cost-result__no-offer">現在、この条件でご案内できる提携先を準備しています。</p>
-        ) : (
-          offers.map((o) => (
-            <div className="info-box" key={o.id}>
-              <h3>
-                <span className="ad-notice__label">PR</span>
-                {o.name}
-              </h3>
-              <p>{o.description}</p>
-              {o.affiliateUrl && (
-                <a
-                  href={o.affiliateUrl}
-                  className="button button--primary"
-                  target="_blank"
-                  rel="sponsored nofollow noopener noreferrer"
-                >
-                  この条件で料金を確認する
-                </a>
-              )}
-            </div>
-          ))
+        )}
+        {direct.length > 0 && (
+          <>
+            <h3>あなたの条件で確認したい電力プラン</h3>
+            {direct.map((o) => (
+              <OfferCard key={o.id} offer={o} cta="この条件で料金を確認する" />
+            ))}
+          </>
+        )}
+        {comparison && (
+          <>
+            <h3>複数の電力プランを比較する</h3>
+            <OfferCard offer={comparison} cta="電力プランを比較する" />
+          </>
         )}
       </div>
 
       <p className="muted">
         この診断は料金の削減額を保証するものではありません。実際の料金は地域、契約内容、使用量、料金プランなどによって異なります。
       </p>
+    </div>
+  )
+}
+
+function OfferCard({ offer, cta }: { offer: ElectricityOffer; cta: string }) {
+  return (
+    <div className="info-box">
+      <h4>
+        <span className="ad-notice__label">PR</span>
+        {offer.name}
+      </h4>
+      {offer.description && <p>{offer.description}</p>}
+      <a
+        href={offer.affiliateUrl}
+        className="button button--primary cost-result__offer-cta"
+        target="_blank"
+        rel="sponsored nofollow noopener noreferrer"
+      >
+        {cta}
+      </a>
     </div>
   )
 }

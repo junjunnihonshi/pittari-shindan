@@ -50,7 +50,10 @@ export function HomePage() {
       <section id="about-fixed-costs" className="container section" aria-labelledby="about-title">
         <div className="info-box">
           <h2 id="about-title" className="section__title section__title--small">
-            固定費は、一度見直すと効果が続きやすい
+            <span>
+              固定費は、<span className="phrase">一度見直すと</span>
+              <span className="phrase">効果が続きやすい</span>
+            </span>
           </h2>
           <p className="info-box__text">
             固定費は毎月発生するため、一度条件を見直すと、その後の家計にも影響します。まずは金額が大きくなりやすい項目から確認してみましょう。

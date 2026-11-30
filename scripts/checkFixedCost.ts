@@ -1,7 +1,7 @@
 /** 固定費診断（電気代）のロジック確認。npm run check から実行する */
 import assert from 'node:assert/strict'
-import { electricityQuestions, prefectures, type FixedCostAnswers } from '../src/data/fixedCosts/electricityDiagnosis.ts'
-import type { ElectricityOffer } from '../src/data/fixedCosts/electricityOffers.ts'
+import { electricityQuestions, prefectures, type ElectricityTypeId, type FixedCostAnswers } from '../src/data/fixedCosts/electricityDiagnosis.ts'
+import { electricityOffers, type ElectricityOffer } from '../src/data/fixedCosts/electricityOffers.ts'
 import { diagnoseElectricity, getPriority, selectElectricityOffers } from '../src/engine/fixedCostDiagnosis.ts'
 
 assert.equal(electricityQuestions.length, 8)
@@ -44,33 +44,51 @@ for (const solarStorage of ['solar', 'storage', 'both']) assert.equal(run({ ...l
 assert.equal(run({ daytime: 'all-day' }).type, 'daytime-home')
 assert.equal(run({ allElectric: 'unknown', daytime: 'half' }).type, 'standard')
 
-// 提携案件の絞り込み（確認用のダミー。画面には出ない）
-const offer = (id: string, o: Partial<ElectricityOffer> = {}): ElectricityOffer => ({
-  id,
-  name: id,
-  description: '',
-  regions: ['全国'],
-  supportedTypes: ['standard'],
-  affiliateUrl: '',
-  enabled: true,
-  priority: 0,
-  ...o,
-})
-assert.deepEqual(selectElectricityOffers([], '東京都', 'standard'), [])
+// 登録済みの提携案件
+assert.deepEqual(electricityOffers.map((o) => o.id), ['enechange', 'looop', 'octopus', 'idemitsu', 'remix'])
+for (const o of electricityOffers) {
+  assert.ok(!o.enabled || o.affiliateUrl !== '', `${o.id}: enabled にするには affiliateUrl が必要です`)
+  for (const p of o.excludedPrefectures ?? []) assert.ok(prefectures.includes(p), `${o.id}: 都道府県名が正しくありません（${p}）`)
+}
+
+// 登録済みの案件をすべて公開したと仮定したときの、タイプ・地域ごとの表示（URL は確認用で、画面には出ない）
+const published = electricityOffers.map((o) => ({ ...o, enabled: true, affiliateUrl: '#test' }))
+const select = (offers: ElectricityOffer[], prefecture: string, type: ElectricityTypeId) => {
+  const { direct, comparison } = selectElectricityOffers(offers, prefecture, type)
+  return { direct: direct.map((o) => o.id), comparison: comparison?.id }
+}
+const expected: Record<ElectricityTypeId, { tokyo: string[]; okinawa: string[] }> = {
+  standard: { tokyo: ['octopus', 'remix'], okinawa: [] },
+  'daytime-home': { tokyo: ['looop', 'octopus'], okinawa: ['looop'] },
+  'all-electric': { tokyo: ['octopus', 'idemitsu'], okinawa: [] },
+  'night-power-heavy': { tokyo: ['octopus', 'idemitsu'], okinawa: [] },
+  'ev-home': { tokyo: ['octopus', 'idemitsu'], okinawa: [] },
+  'solar-storage': { tokyo: [], okinawa: [] },
+}
+const none = { direct: [], comparison: undefined }
+for (const [type, { tokyo, okinawa }] of Object.entries(expected) as [ElectricityTypeId, { tokyo: string[]; okinawa: string[] }][]) {
+  assert.deepEqual(select(published, '東京都', type), { direct: tokyo, comparison: 'enechange' })
+  assert.deepEqual(select(published, '沖縄県', type), { direct: okinawa, comparison: 'enechange' })
+  // enabled と affiliateUrl の両方がそろうまで表示しない
+  assert.deepEqual(select(published.map((o) => ({ ...o, enabled: false })), '東京都', type), none)
+  assert.deepEqual(select(published.map((o) => ({ ...o, affiliateUrl: '' })), '東京都', type), none)
+}
+
+// 件数の上限：direct は最大2件、comparison は別枠で最大1件（それぞれ priority の高い順）
+const base2 = { ...published[0], supportedTypes: ['standard'] as ElectricityTypeId[] }
 assert.deepEqual(
-  selectElectricityOffers(
+  select(
     [
-      offer('a', { priority: 1 }),
-      offer('b', { priority: 3, regions: ['東京都'] }),
-      offer('c', { priority: 2 }),
-      offer('disabled', { priority: 9, enabled: false }),
-      offer('other-area', { priority: 9, regions: ['大阪府'] }),
-      offer('other-type', { priority: 9, supportedTypes: ['ev-home'] }),
+      { ...base2, id: 'd1', kind: 'direct', priority: 1 },
+      { ...base2, id: 'd3', kind: 'direct', priority: 3 },
+      { ...base2, id: 'c8', kind: 'comparison', priority: 8 },
+      { ...base2, id: 'd2', kind: 'direct', priority: 2 },
+      { ...base2, id: 'c9', kind: 'comparison', priority: 9 },
     ],
     '東京都',
     'standard',
-  ).map((o) => o.id),
-  ['b', 'c'],
+  ),
+  { direct: ['d3', 'd2'], comparison: 'c9' },
 )
 
 console.log('固定費診断（電気代）のロジック確認: OK')

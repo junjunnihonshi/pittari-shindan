@@ -1,18 +1,80 @@
 import type { ElectricityTypeId } from './electricityDiagnosis.ts'
 
-/** 電気の提携案件。掲載条件を確認できた実在の案件だけを登録する */
+/**
+ * 電気の提携案件。
+ * 公開するには、ASP の承認後に affiliateUrl を入れて enabled を true にする（どちらか一方だけでは表示されない）。
+ * 成果報酬額は登録しない。将来管理用に追加する場合も、表示する案件や順番の判定には使わない。
+ */
 export type ElectricityOffer = {
   id: string
   name: string
-  description: string
-  /** 対象の都道府県名（例: '東京都'）。全国対応なら ['全国'] */
-  regions: string[]
+  /** direct: 電力会社のプラン / comparison: 複数プランの比較サービス（direct とは別枠で表示） */
+  kind: 'comparison' | 'direct'
+  /** 画面に表示する説明（任意） */
+  description?: string
   supportedTypes: ElectricityTypeId[]
-  /** 空の間は CTA を表示しない */
+  /** 対象外の都道府県名（例: '沖縄県'） */
+  excludedPrefectures?: string[]
   affiliateUrl: string
   enabled: boolean
-  /** 大きいほど先に表示する */
+  /** 同じ kind の中で、大きいほど先に表示する。おすすめ順位ではなく、報酬額とも連動させない */
   priority: number
+  /** 管理用メモ（画面には表示しない） */
+  note: string
 }
 
-export const electricityOffers: ElectricityOffer[] = []
+export const electricityOffers: ElectricityOffer[] = [
+  {
+    id: 'enechange',
+    name: 'エネチェンジ',
+    kind: 'comparison',
+    supportedTypes: ['standard', 'daytime-home', 'all-electric', 'night-power-heavy', 'ev-home', 'solar-storage'],
+    affiliateUrl: '',
+    enabled: false,
+    priority: 50,
+    note: '全タイプ共通の比較出口。',
+  },
+  {
+    id: 'looop',
+    name: 'Looopでんき',
+    kind: 'direct',
+    supportedTypes: ['daytime-home'],
+    affiliateUrl: '',
+    enabled: false,
+    priority: 40,
+    note: '市場連動型。料金単価は時間帯・市場価格によって変動するため、必ず安くなるとは表示しない。',
+  },
+  {
+    id: 'octopus',
+    name: 'オクトパスエナジー',
+    kind: 'direct',
+    supportedTypes: ['standard', 'daytime-home', 'all-electric', 'night-power-heavy', 'ev-home'],
+    excludedPrefectures: ['沖縄県'],
+    affiliateUrl: '',
+    enabled: false,
+    priority: 30,
+    note: '',
+  },
+  {
+    id: 'idemitsu',
+    name: 'idemitsuでんき',
+    kind: 'direct',
+    supportedTypes: ['all-electric', 'night-power-heavy', 'ev-home'],
+    excludedPrefectures: ['沖縄県'],
+    affiliateUrl: '',
+    enabled: false,
+    priority: 20,
+    note: '',
+  },
+  {
+    id: 'remix',
+    name: 'リミックスでんき',
+    kind: 'direct',
+    supportedTypes: ['standard'],
+    excludedPrefectures: ['沖縄県'],
+    affiliateUrl: '',
+    enabled: false,
+    priority: 10,
+    note: '料金が市場価格等の影響を受ける可能性があるため、節約を保証する表現は禁止。',
+  },
+]

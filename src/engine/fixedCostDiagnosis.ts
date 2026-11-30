@@ -6,7 +6,7 @@ export type PriorityLevel = 'low' | 'middle' | 'high'
 export const priorityLabels: Record<PriorityLevel, string> = { low: '低め', middle: 'やや高め', high: '高め' }
 
 const MAX_REASONS = 3
-const MAX_OFFERS = 2
+const MAX_DIRECT_OFFERS = 2
 
 export function getPriority(score: number): PriorityLevel {
   if (score >= 8) return 'high'
@@ -34,14 +34,26 @@ export function diagnoseElectricity(answers: FixedCostAnswers) {
   return { score, priority: getPriority(score), type: getElectricityType(answers), reasons }
 }
 
-/** 地域とタイプの両方に合う、有効な案件だけを priority の高い順に最大2件返す */
+/**
+ * 地域とタイプの両方に合う公開中の案件を、priority の高い順に選ぶ。
+ * direct（最大2件）と comparison（最大1件）は別枠。URL が未登録の案件は enabled でも表示しない。
+ */
 export function selectElectricityOffers(
   offers: ElectricityOffer[],
   prefecture: string | undefined,
   type: ElectricityTypeId,
-): ElectricityOffer[] {
-  return offers
-    .filter((o) => o.enabled && o.supportedTypes.includes(type) && o.regions.some((r) => r === '全国' || r === prefecture))
+): { direct: ElectricityOffer[]; comparison: ElectricityOffer | undefined } {
+  const matched = offers
+    .filter(
+      (o) =>
+        o.enabled &&
+        o.affiliateUrl !== '' &&
+        !o.excludedPrefectures?.some((p) => p === prefecture) &&
+        o.supportedTypes.includes(type),
+    )
     .sort((a, b) => b.priority - a.priority)
-    .slice(0, MAX_OFFERS)
+  return {
+    direct: matched.filter((o) => o.kind === 'direct').slice(0, MAX_DIRECT_OFFERS),
+    comparison: matched.find((o) => o.kind === 'comparison'),
+  }
 }
