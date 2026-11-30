@@ -2683,6 +2683,108 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   }
 }
 
+/* ---------- 固定費診断 ---------- */
+.site-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.site-header__nav .site-header__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+@media (max-width: 639px) {
+  .site-header__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding-block: 10px;
+  }
+  .site-header__nav .site-header__link {
+    flex: 1 0 auto;
+    padding-inline: 8px;
+    font-size: 0.8rem;
+  }
+}
+.hero__note {
+  margin: 12px 0 0;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+.info-box__text {
+  margin: 0;
+}
+@media (min-width: 640px) {
+  .card-grid--fixed-costs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.select-box {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+.cost-result__title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-align: center;
+}
+.cost-result__priority {
+  margin: 16px 0;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--color-primary-tint);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  text-align: center;
+}
+.cost-result__priority strong {
+  font-size: 1.4rem;
+}
+.cost-result__priority--middle {
+  background: var(--color-primary-soft);
+}
+.cost-result__priority--high {
+  background: #e4f0fb;
+  color: #1f5c92;
+}
+.cost-result__type {
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: center;
+}
+.cost-result h3 {
+  margin: 24px 0 8px;
+  font-size: 1.05rem;
+}
+.cost-result__offers {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0 16px;
+}
+.cost-result__offers h3 {
+  margin-top: 0;
+}
+.cost-result__no-offer {
+  margin: 0;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-deep);
+  font-size: 0.92rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

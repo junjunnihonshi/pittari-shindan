@@ -4,12 +4,12 @@
  */
 export const site = {
   /** サイト名 */
-  name: 'ぴったり診断ナビ',
+  name: '固定費ピッタリ診断',
   /** キャッチコピー */
-  tagline: 'あなたに合う商品、30秒で見つけよう。',
+  tagline: '電気・ネット・スマホ・ガスをかんたん見直し',
   /** サイトの説明（トップページの meta description） */
   description:
-    'いくつかの質問に答えるだけ。あなたの使い方や予算に合った日用品・家電・生活用品を無料で診断します。',
+    '毎月の固定費をかんたん診断。まずは電気代から、世帯人数や毎月の料金、在宅時間などをもとに見直し優先度を確認できます。無料・会員登録不要。',
   /**
    * 公開URL（末尾の / は不要）。canonical・OGP・sitemap.xml に使われます。
    * 例: 'https://pittari-shindan-navi.com'（旧: https://pittari-shindan.pages.dev）

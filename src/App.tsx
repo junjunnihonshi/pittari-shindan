@@ -7,12 +7,14 @@ import { usePathname } from './lib/router.ts'
 import { ColumnArticlePage, ColumnListPage } from './pages/ColumnPages.tsx'
 import { ComingSoonPage } from './pages/ComingSoonPage.tsx'
 import { DiagnosisPage } from './pages/DiagnosisPage.tsx'
+import { ElectricityDiagnosisPage } from './pages/ElectricityDiagnosisPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { AboutPage, AdsPage, ContactPage, DisclaimerPage, PrivacyPage } from './pages/StaticPages.tsx'
 
 const staticRoutes: Record<string, () => ReactNode> = {
   '/': () => <HomePage />,
+  '/diagnosis/electricity': () => <ElectricityDiagnosisPage />,
   '/about': () => <AboutPage />,
   '/privacy': () => <PrivacyPage />,
   '/disclaimer': () => <DisclaimerPage />,

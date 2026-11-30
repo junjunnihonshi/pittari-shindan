@@ -5,6 +5,7 @@
  * ビルド時にもこのファイルを使って、ページごとのHTML・sitemap.xml・robots.txt を生成します。
  */
 import { allColumns, columnPath, type Column } from '../data/columns/index.ts'
+import { electricityPath } from '../data/fixedCosts/categories.ts'
 import { enabledDiagnoses } from '../data/diagnoses/index.ts'
 import type { Diagnosis } from '../types/diagnosis.ts'
 import { hasContact, site } from './site.ts'
@@ -22,6 +23,15 @@ export interface PageMeta {
   priority?: number
 }
 
+/** 電気代診断（商品診断とは別の専用ページ） */
+export const electricityMeta: PageMeta = {
+  path: electricityPath,
+  title: '電気代ピッタリ診断｜あなたの見直し優先度を無料チェック',
+  description:
+    '世帯人数、毎月の電気代、在宅時間、オール電化、EVなど8つの質問から、電気代の見直し優先度と確認したい料金プランのタイプを診断します。',
+  priority: 0.9,
+}
+
 /** 固定ページの SEO 情報 */
 export const staticPages: PageMeta[] = [
   {
@@ -30,6 +40,7 @@ export const staticPages: PageMeta[] = [
     description: site.description,
     priority: 1.0,
   },
+  electricityMeta,
   { path: '/about/', title: `運営者情報｜${site.name}`, description: `${site.name}の運営者情報です。`, priority: 0.3 },
   { path: '/privacy/', title: `プライバシーポリシー｜${site.name}`, description: `${site.name}のプライバシーポリシーです。`, priority: 0.3 },
   { path: '/disclaimer/', title: `免責事項｜${site.name}`, description: `${site.name}の免責事項です。`, priority: 0.3 },

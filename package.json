@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc -b",
-    "check": "node scripts/checkDiagnoses.ts",
+    "check": "node scripts/checkDiagnoses.ts && node scripts/checkFixedCost.ts",
     "rakuten:search": "node scripts/rakuten/search.ts",
     "publish:diagnosis": "node scripts/publishDiagnosis.ts",
     "diagnosis:generate": "node scripts/generateDiagnosis.ts",
