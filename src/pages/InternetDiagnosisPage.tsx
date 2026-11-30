@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState, type RefObject } from 'react'
+import { AffiliateAdHtml } from '../components/AffiliateAdHtml.tsx'
 import { FixedCostCard } from '../components/FixedCostCard.tsx'
 import { Icon } from '../components/Icon.tsx'
 import { Link } from '../components/Link.tsx'
@@ -216,14 +217,7 @@ function InternetResult({ answers, headingRef }: { answers: InternetAnswers; hea
                   {o.name}
                 </h4>
                 <p>{o.description}</p>
-                <a
-                  href={o.affiliateUrl}
-                  className="button button--primary cost-result__offer-cta"
-                  target="_blank"
-                  rel="sponsored nofollow noopener noreferrer"
-                >
-                  このサービスの詳細を確認する
-                </a>
+                <AffiliateAdHtml html={o.affiliateHtml} />
               </div>
             ))}
           </>

@@ -148,20 +148,44 @@ assert.equal(reached.size, internetTypeIds.length)
 
 // 提携案件：登録内容と、すべて公開したと仮定したときの表示（URL は確認用で、画面には出ない）
 assert.deepEqual(internetOffers.map((o) => o.id), ['nuro', 'biglobe', 'gmo-hikari', 'gmo-wimax', 'softbank-air'])
-for (const o of internetOffers) assert.ok(!o.enabled || o.affiliateUrl !== '', `${o.id}: enabled にするには affiliateUrl が必要です`)
-const publishedInternet = internetOffers.map((o) => ({ ...o, enabled: true, affiliateUrl: '#test' }))
-const expectedInternet: Record<InternetDiagnosisType, string[]> = {
-  'speed-fiber': ['nuro'],
-  'balanced-fiber': ['nuro', 'biglobe'],
+/** 公開中の案件の A8.net 広告コード（案件ID、a8mat、計測用画像のサーバー、リンク文字列）。発行されたコードから変わっていないことを確認する */
+const a8Codes: [id: string, a8mat: string, server: string, text: string][] = [
+  ['biglobe', '4BIGAZ+1SBLE+B4+2NC53M', 'www17', '【公式】BIGLOBE光　高速・高品質な光回線'],
+  ['gmo-hikari', '4BIGAZ+1ELV76+50+6M7QUQ', 'www12', 'シンプルに安い速いGMOとくとくBB光！高性能なWi-Fiルーターレンタル無料！'],
+  ['gmo-wimax', '4BIGAZ+1KK78Y+50+3H4VXE', 'www17', 'おトクなインターネットは【GMOとくとくBB】'],
+  ['softbank-air', '4BIGAZ+28YZ1U+3NMM+HY06A', 'www15', 'SoftBank Air キャンペーン'],
+]
+for (const o of internetOffers) {
+  assert.ok(!o.enabled || o.affiliateHtml !== '', `${o.id}: enabled にするには affiliateHtml が必要です`)
+  const code = a8Codes.find(([id]) => id === o.id)
+  const html = code
+    ? `<a href="https://px.a8.net/svt/ejp?a8mat=${code[1]}" rel="nofollow">${code[3]}</a>\n` +
+      `<img border="0" width="1" height="1" src="https://${code[2]}.a8.net/0.gif?a8mat=${code[1]}" alt="">`
+    : ''
+  assert.equal(o.affiliateHtml, html, `${o.id}: A8.net の広告コードが、確認用に登録したコードと一致しません`)
+}
+assert.deepEqual(internetOffers.filter((o) => o.enabled).map((o) => o.id), a8Codes.map(([id]) => id))
+
+// 現在の表示（NURO光は未承認のため非公開）と、すべて公開したと仮定したときの表示
+const currentInternet: Record<InternetDiagnosisType, string[]> = {
+  'speed-fiber': [],
+  'balanced-fiber': ['biglobe', 'gmo-hikari'],
   'cost-fiber': ['biglobe', 'gmo-hikari'],
   'home-router': ['softbank-air', 'gmo-wimax'],
   'mobile-wifi': ['gmo-wimax'],
 }
+const publishedInternet = internetOffers.map((o) => ({ ...o, enabled: true, affiliateHtml: 'test' }))
+const expectedInternet: Record<InternetDiagnosisType, string[]> = {
+  ...currentInternet,
+  'speed-fiber': ['nuro'],
+  'balanced-fiber': ['nuro', 'biglobe'],
+}
 for (const type of internetTypeIds) {
+  assert.deepEqual(selectInternetOffers(internetOffers, type).map((o) => o.id), currentInternet[type])
   assert.deepEqual(selectInternetOffers(publishedInternet, type).map((o) => o.id), expectedInternet[type])
-  // enabled と affiliateUrl の両方がそろうまで表示しない
+  // enabled と affiliateHtml の両方がそろうまで表示しない
   assert.deepEqual(selectInternetOffers(publishedInternet.map((o) => ({ ...o, enabled: false })), type), [])
-  assert.deepEqual(selectInternetOffers(publishedInternet.map((o) => ({ ...o, affiliateUrl: '' })), type), [])
+  assert.deepEqual(selectInternetOffers(publishedInternet.map((o) => ({ ...o, affiliateHtml: '' })), type), [])
 }
 
 console.log(`固定費診断（ネット回線）のロジック確認: OK（回答パターン${patterns}通り）`)

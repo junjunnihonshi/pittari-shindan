@@ -27,10 +27,10 @@ export function diagnoseInternet(answers: InternetAnswers) {
   return { type, score: scoreOf(type), reasons }
 }
 
-/** タイプに合う公開中の案件を、priority の高い順に最大2件返す。URL が未登録の案件は enabled でも表示しない */
+/** タイプに合う公開中の案件を、priority の高い順に最大2件返す。広告コードが未登録の案件は enabled でも表示しない */
 export function selectInternetOffers(offers: InternetOffer[], type: InternetDiagnosisType): InternetOffer[] {
   return offers
-    .filter((o) => o.enabled && o.affiliateUrl !== '' && o.supportedTypes.includes(type))
+    .filter((o) => o.enabled && o.affiliateHtml !== '' && o.supportedTypes.includes(type))
     .sort((a, b) => b.priority - a.priority)
     .slice(0, MAX_OFFERS)
 }

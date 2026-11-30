@@ -3483,6 +3483,43 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 .cost-result__offer-cta {
   margin-top: 16px;
 }
+/* A8.net の広告コード（src/components/AffiliateAdHtml.tsx）。HTML は変えず、リンクの見た目だけを整える */
+.affiliate-ad {
+  position: relative;
+  margin-top: 16px;
+}
+.affiliate-ad a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  background: var(--color-brand);
+  box-shadow: var(--shadow-primary);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  text-decoration: none;
+  word-break: auto-phrase;
+  transition: background-color 0.18s;
+}
+.affiliate-ad a:hover {
+  background: var(--color-brand-dark);
+  color: #fff;
+}
+/* 計測用の画像（1px）は読み込みが必要なため、非表示にせず、行の高さに影響しない位置に置く */
+.affiliate-ad img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+@media (max-width: 639px) {
+  .affiliate-ad a {
+    display: flex;
+  }
+}
 .cost-result__no-offer {
   display: flex;
   align-items: center;

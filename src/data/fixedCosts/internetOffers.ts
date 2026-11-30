@@ -2,14 +2,15 @@ import type { InternetDiagnosisType } from './internetDiagnosis.ts'
 
 /**
  * ネット回線の提携案件。
- * 公開するには、実際の広告リンクを affiliateUrl に入れて enabled を true にする（どちらか一方だけでは表示されない）。
+ * 公開するには、A8.net の広告コードを affiliateHtml に入れて enabled を true にする（どちらか一方だけでは表示されない）。
  * 成果報酬額は登録せず、表示する案件や順番の判定にも使わない。
  */
 export type InternetOffer = {
   id: string
   name: string
   supportedTypes: InternetDiagnosisType[]
-  affiliateUrl: string
+  /** A8.net が発行した広告コードの全体。リンク・リンク文字列・計測用の画像を含め、一文字も変えずに貼り付ける */
+  affiliateHtml: string
   enabled: boolean
   /** 大きいほど先に表示する（同じ値なら登録順）。おすすめ順位ではない */
   priority: number
@@ -22,7 +23,7 @@ export const internetOffers: InternetOffer[] = [
     id: 'nuro',
     name: 'NURO光',
     supportedTypes: ['speed-fiber', 'balanced-fiber'],
-    affiliateUrl: '',
+    affiliateHtml: '',
     enabled: false,
     priority: 50,
     description: '光回線の候補です。提供エリアや建物条件、最新の料金・特典は公式サイトで確認してください。',
@@ -31,8 +32,10 @@ export const internetOffers: InternetOffer[] = [
     id: 'biglobe',
     name: 'BIGLOBE光',
     supportedTypes: ['balanced-fiber', 'cost-fiber'],
-    affiliateUrl: '',
-    enabled: false,
+    // eslint-disable-next-line no-irregular-whitespace -- A8.net が発行したリンク文字列の全角スペースを、そのまま残すため
+    affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIGAZ+1SBLE+B4+2NC53M" rel="nofollow">【公式】BIGLOBE光　高速・高品質な光回線</a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIGAZ+1SBLE+B4+2NC53M" alt="">`,
+    enabled: true,
     priority: 50,
     description: '光回線の候補です。月額料金や工事条件、最新の特典を公式サイトで確認してください。',
   },
@@ -40,8 +43,9 @@ export const internetOffers: InternetOffer[] = [
     id: 'gmo-hikari',
     name: 'GMO光アクセス',
     supportedTypes: ['cost-fiber', 'balanced-fiber'],
-    affiliateUrl: '',
-    enabled: false,
+    affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIGAZ+1ELV76+50+6M7QUQ" rel="nofollow">シンプルに安い速いGMOとくとくBB光！高性能なWi-Fiルーターレンタル無料！</a>
+<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BIGAZ+1ELV76+50+6M7QUQ" alt="">`,
+    enabled: true,
     priority: 45,
     description: '光回線の候補です。料金や契約条件、提供エリアを公式サイトで確認してください。',
   },
@@ -49,8 +53,9 @@ export const internetOffers: InternetOffer[] = [
     id: 'gmo-wimax',
     name: 'GMOとくとくBB WiMAX',
     supportedTypes: ['mobile-wifi', 'home-router'],
-    affiliateUrl: '',
-    enabled: false,
+    affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIGAZ+1KK78Y+50+3H4VXE" rel="nofollow">おトクなインターネットは【GMOとくとくBB】</a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIGAZ+1KK78Y+50+3H4VXE" alt="">`,
+    enabled: true,
     priority: 45,
     description:
       '工事をせずに利用できる通信サービスの候補です。利用可能エリアや端末、通信条件を公式サイトで確認してください。',
@@ -59,8 +64,9 @@ export const internetOffers: InternetOffer[] = [
     id: 'softbank-air',
     name: 'SoftBank Air',
     supportedTypes: ['home-router'],
-    affiliateUrl: '',
-    enabled: false,
+    affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIGAZ+28YZ1U+3NMM+HY06A" rel="nofollow">SoftBank Air キャンペーン</a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIGAZ+28YZ1U+3NMM+HY06A" alt="">`,
+    enabled: true,
     priority: 50,
     description:
       '自宅で利用する工事不要の通信サービス候補です。利用可能エリア、端末条件、最新料金を公式サイトで確認してください。',
