@@ -32,6 +32,16 @@ export const electricityMeta: PageMeta = {
   priority: 0.9,
 }
 
+/** 商品選び診断の一覧 */
+export const productDiagnosisListPath = '/diagnosis/'
+
+export const productDiagnosisListMeta: PageMeta = {
+  path: productDiagnosisListPath,
+  title: '商品選び診断｜家電・生活用品をかんたんチェック',
+  description: '家電や生活用品について、使い方や希望条件から自分に合う商品候補を診断できます。無料・会員登録不要。',
+  priority: 0.8,
+}
+
 /** 固定ページの SEO 情報 */
 export const staticPages: PageMeta[] = [
   {
@@ -41,6 +51,7 @@ export const staticPages: PageMeta[] = [
     priority: 1.0,
   },
   electricityMeta,
+  productDiagnosisListMeta,
   { path: '/about/', title: `運営者情報｜${site.name}`, description: `${site.name}の運営者情報です。`, priority: 0.3 },
   { path: '/privacy/', title: `プライバシーポリシー｜${site.name}`, description: `${site.name}のプライバシーポリシーです。`, priority: 0.3 },
   { path: '/disclaimer/', title: `免責事項｜${site.name}`, description: `${site.name}の免責事項です。`, priority: 0.3 },

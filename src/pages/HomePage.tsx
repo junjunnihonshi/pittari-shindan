@@ -1,6 +1,6 @@
 import { FixedCostCard } from '../components/FixedCostCard.tsx'
 import { Link } from '../components/Link.tsx'
-import { staticPages } from '../config/seo.ts'
+import { productDiagnosisListPath, staticPages } from '../config/seo.ts'
 import { electricityPath, fixedCostCategories } from '../data/fixedCosts/categories.ts'
 import { useSeo } from '../lib/seo.ts'
 
@@ -26,7 +26,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* id は旧診断ページの「/#categories」リンクの移動先としても使う */}
       <section id="categories" className="container section" tabIndex={-1} aria-labelledby="categories-title">
         <h2 id="categories-title" className="section__title">
           固定費を選ぶ
@@ -36,6 +35,16 @@ export function HomePage() {
             <FixedCostCard key={c.id} category={c} />
           ))}
         </div>
+      </section>
+
+      <section className="container product-entry" aria-labelledby="product-entry-title">
+        <div className="product-entry__body">
+          <h2 id="product-entry-title">家電・生活用品を選びたい方へ</h2>
+          <p>家電や生活用品について、いくつかの質問に答えるだけで自分に合う商品候補を探せます。</p>
+        </div>
+        <Link to={productDiagnosisListPath} className="button button--ghost">
+          商品選び診断を見る
+        </Link>
       </section>
 
       <section id="about-fixed-costs" className="container section" aria-labelledby="about-title">

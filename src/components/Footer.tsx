@@ -1,7 +1,9 @@
+import { productDiagnosisListPath } from '../config/seo.ts'
 import { hasContact, site } from '../config/site.ts'
 import { Link } from './Link.tsx'
 
 const links = [
+  { to: productDiagnosisListPath, label: '商品選び診断' },
   { to: '/about/', label: '運営者情報' },
   { to: '/privacy/', label: 'プライバシーポリシー' },
   { to: '/disclaimer/', label: '免責事項' },

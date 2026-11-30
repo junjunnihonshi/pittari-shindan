@@ -14,7 +14,7 @@ export function ComingSoonPage({ diagnosis }: { diagnosis: Diagnosis }) {
         </p>
         <h1>{diagnosis.name}は準備中です</h1>
         <p>現在、公開に向けて準備を進めています。公開まで今しばらくお待ちください。</p>
-        <Link to="/#categories" className="button button--primary">
+        <Link to="/diagnosis/" className="button button--primary">
           公開中の診断を見る
         </Link>
       </div>

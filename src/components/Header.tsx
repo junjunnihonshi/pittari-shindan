@@ -1,4 +1,5 @@
 import { site } from '../config/site.ts'
+import { productDiagnosisListPath } from '../config/seo.ts'
 import { electricityPath } from '../data/fixedCosts/categories.ts'
 import { Link } from './Link.tsx'
 
@@ -13,6 +14,9 @@ export function Header() {
         <nav className="site-header__nav" aria-label="メイン">
           <Link to={electricityPath} className="site-header__link">
             電気代診断
+          </Link>
+          <Link to={productDiagnosisListPath} className="site-header__link">
+            商品選び診断
           </Link>
           <Link to="/#about-fixed-costs" className="site-header__link">
             固定費について

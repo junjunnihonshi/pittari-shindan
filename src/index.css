@@ -2695,7 +2695,7 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   justify-content: center;
   min-height: 44px;
 }
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   .site-header__inner {
     flex-direction: column;
     align-items: stretch;
@@ -2704,8 +2704,17 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   }
   .site-header__nav .site-header__link {
     flex: 1 0 auto;
-    padding-inline: 8px;
-    font-size: 0.8rem;
+    padding-inline: 4px;
+    font-size: 0.75rem;
+  }
+  .site-header__nav {
+    gap: 4px;
+  }
+}
+@media (max-width: 359px) {
+  .site-header__nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 .hero__note {
@@ -2715,6 +2724,43 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 }
 .info-box__text {
   margin: 0;
+}
+/* 商品選び診断への入口（固定費カードより控えめにする） */
+.product-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 32px;
+}
+.product-entry__body {
+  flex: 1 1 280px;
+}
+.product-entry h2 {
+  font-size: 1rem;
+}
+.product-entry p {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+.product-entry .button {
+  font-size: 0.92rem;
+}
+.product-list-header {
+  margin-bottom: 32px;
+}
+.product-list-header h1 {
+  font-size: 1.55rem;
+}
+.product-list-header p {
+  margin: 8px 0;
+}
+.product-list-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 @media (min-width: 640px) {
   .card-grid--fixed-costs {

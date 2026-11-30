@@ -7,7 +7,7 @@ import { SideAds } from '../components/SideAds.tsx'
 import { ProgressBar } from '../components/ProgressBar.tsx'
 import { QuestionStep } from '../components/QuestionStep.tsx'
 import { ResultCard } from '../components/ResultCard.tsx'
-import { diagnosisPath } from '../config/seo.ts'
+import { diagnosisPath, productDiagnosisListPath } from '../config/seo.ts'
 import { columnPath, getColumnForDiagnosis } from '../data/columns/index.ts'
 import { site } from '../config/site.ts'
 import { isComplete, runDiagnosis, sanitizeAnswers, visibleOptions } from '../engine/diagnosisEngine.ts'
@@ -275,7 +275,7 @@ export function DiagnosisPage({ diagnosis }: { diagnosis: Diagnosis }) {
                 <button type="button" className="button button--primary" onClick={restart}>
                   もう一度診断する
                 </button>
-                <Link to="/#categories" className="button button--ghost">
+                <Link to={productDiagnosisListPath} className="button button--ghost">
                   ほかの診断を見る
                 </Link>
               </div>
