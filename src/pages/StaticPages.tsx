@@ -253,7 +253,7 @@ export function ContactPage() {
 
 export function AdsPage() {
   return (
-    <StaticLayout path="/ads/" title="広告掲載について" updatedAt="2026年11月30日">
+    <StaticLayout path="/ads/" title="広告掲載について" updatedAt="2026年12月1日">
       <p className="callout">{site.adNotice}</p>
       <h2>アフィリエイトプログラム</h2>
       <p>
@@ -262,8 +262,8 @@ export function AdsPage() {
       </p>
       <p>{site.amazonAssociateNotice}</p>
       <p>
-        固定費の診断でも、今後、アフィリエイトリンクを使ってサービスを案内する場合があります。
-        その場合は広告であることがわかるように表示します。
+        当サイトでは、固定費診断の結果に応じて、アフィリエイト広告を利用したサービスへのリンクを掲載しています。
+        広告リンクには「PR」など、広告であることがわかる表示を行います。
       </p>
       <p>
         商品診断では、紹介料の有無や金額によって診断結果の順位を変更することはありません。
