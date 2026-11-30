@@ -10,6 +10,7 @@ export interface FixedCostCategory {
 }
 
 export const electricityPath = '/diagnosis/electricity/'
+export const internetPath = '/diagnosis/internet/'
 
 export const fixedCostCategories: FixedCostCategory[] = [
   {
@@ -20,7 +21,14 @@ export const fixedCostCategories: FixedCostCategory[] = [
     cta: '電気代を診断する',
     path: electricityPath,
   },
-  { id: 'internet', name: 'ネット回線', icon: 'wifi' },
+  {
+    id: 'internet',
+    name: 'ネット回線',
+    icon: 'wifi',
+    description: '住まいや利用人数、使い方などから合いやすい回線タイプを診断',
+    cta: 'ネット回線を診断する',
+    path: internetPath,
+  },
   { id: 'mobile', name: 'スマホ', icon: 'phone' },
   { id: 'gas', name: 'ガス', icon: 'flame' },
 ]

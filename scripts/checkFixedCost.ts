@@ -1,7 +1,10 @@
-/** 固定費診断（電気代）のロジック確認。npm run check から実行する */
+/** 固定費診断（電気代・ネット回線）のロジック確認。npm run check から実行する */
 import assert from 'node:assert/strict'
 import { electricityQuestions, prefectures, type ElectricityTypeId, type FixedCostAnswers } from '../src/data/fixedCosts/electricityDiagnosis.ts'
 import { electricityOffers, type ElectricityOffer } from '../src/data/fixedCosts/electricityOffers.ts'
+import { internetQuestions, internetTypeIds, type InternetAnswers, type InternetDiagnosisType } from '../src/data/fixedCosts/internetDiagnosis.ts'
+import { internetOffers } from '../src/data/fixedCosts/internetOffers.ts'
+import { diagnoseInternet, selectInternetOffers } from '../src/engine/internetDiagnosis.ts'
 import { diagnoseElectricity, getPriority, selectElectricityOffers } from '../src/engine/fixedCostDiagnosis.ts'
 
 assert.equal(electricityQuestions.length, 8)
@@ -92,3 +95,73 @@ assert.deepEqual(
 )
 
 console.log('固定費診断（電気代）のロジック確認: OK')
+
+// ---------- ネット回線診断 ----------
+assert.equal(internetQuestions.length, 8)
+// 配点（タイプの並びは internetTypeIds の順）
+assert.deepEqual(
+  internetQuestions.map((q) => q.options.map((o) => internetTypeIds.map((t) => o.scores[t] ?? 0).join())),
+  [
+    ['2,1,1,0,0', '1,2,2,1,1'],
+    ['3,3,3,0,0', '0,0,0,4,4', '1,1,1,2,2'],
+    ['0,0,2,1,2', '0,2,1,1,1', '2,2,0,0,0', '3,2,0,0,0'],
+    ['0,0,2,2,2', '1,2,0,1,0', '2,2,0,1,0', '4,1,0,0,0'],
+    ['3,1,0,-1,-2', '0,0,0,0,0'],
+    ['0,0,0,0,5', '0,1,0,1,0'],
+    ['0,0,0,3,3', '0,0,1,1,1', '1,1,1,0,0'],
+    ['4,1,0,0,0', '0,1,4,0,1', '0,0,0,4,3', '0,4,1,1,0'],
+  ],
+)
+
+const internet = (...values: string[]) =>
+  diagnoseInternet(Object.fromEntries(internetQuestions.map((q, i) => [q.id, values[i]])) as InternetAnswers)
+
+const speed = internet('house', 'yes', '3-4', 'heavy', 'often', 'no', 'none', 'speed')
+assert.equal(speed.type, 'speed-fiber')
+assert.equal(speed.score, 19)
+assert.equal(internet('apartment', 'yes', '2', 'video', 'rarely', 'no', 'none', 'balance').type, 'balanced-fiber')
+assert.equal(internet('apartment', 'yes', '1', 'web', 'rarely', 'no', 'none', 'cost').type, 'cost-fiber')
+assert.equal(internet('apartment', 'no', '2', 'video', 'rarely', 'no', '3months', 'easy').type, 'home-router')
+const mobile = internet('apartment', 'no', '1', 'web', 'rarely', 'yes', '3months', 'easy')
+assert.equal(mobile.type, 'mobile-wifi')
+assert.deepEqual(mobile.reasons, ['回線工事をしない条件を選んでいる', '自宅の外でも利用したい', '近いうちに引越しを予定している'])
+assert.ok(internetTypeIds.indexOf(internet('house', 'no', '5', 'heavy', 'often', 'no', 'none', 'speed').type) >= 3)
+
+// 全回答パターン：工事できないときは光回線にならず、理由は必ず1〜3件。5タイプとも結果になり得る
+const reached = new Set<InternetDiagnosisType>()
+let patterns = 0
+const visit = (values: string[]) => {
+  const q = internetQuestions[values.length]
+  if (q) return q.options.forEach((o) => visit([...values, o.id]))
+  const { type, reasons } = internet(...values)
+  patterns++
+  reached.add(type)
+  assert.ok(reasons.length >= 1 && reasons.length <= 3)
+  if (values[1] === 'no') {
+    assert.ok(type === 'home-router' || type === 'mobile-wifi')
+    assert.equal(reasons[0], '回線工事をしない条件を選んでいる')
+  }
+}
+visit([])
+assert.equal(patterns, 4608)
+assert.equal(reached.size, internetTypeIds.length)
+
+// 提携案件：登録内容と、すべて公開したと仮定したときの表示（URL は確認用で、画面には出ない）
+assert.deepEqual(internetOffers.map((o) => o.id), ['nuro', 'biglobe', 'gmo-hikari', 'gmo-wimax', 'softbank-air'])
+for (const o of internetOffers) assert.ok(!o.enabled || o.affiliateUrl !== '', `${o.id}: enabled にするには affiliateUrl が必要です`)
+const publishedInternet = internetOffers.map((o) => ({ ...o, enabled: true, affiliateUrl: '#test' }))
+const expectedInternet: Record<InternetDiagnosisType, string[]> = {
+  'speed-fiber': ['nuro'],
+  'balanced-fiber': ['nuro', 'biglobe'],
+  'cost-fiber': ['biglobe', 'gmo-hikari'],
+  'home-router': ['softbank-air', 'gmo-wimax'],
+  'mobile-wifi': ['gmo-wimax'],
+}
+for (const type of internetTypeIds) {
+  assert.deepEqual(selectInternetOffers(publishedInternet, type).map((o) => o.id), expectedInternet[type])
+  // enabled と affiliateUrl の両方がそろうまで表示しない
+  assert.deepEqual(selectInternetOffers(publishedInternet.map((o) => ({ ...o, enabled: false })), type), [])
+  assert.deepEqual(selectInternetOffers(publishedInternet.map((o) => ({ ...o, affiliateUrl: '' })), type), [])
+}
+
+console.log(`固定費診断（ネット回線）のロジック確認: OK（回答パターン${patterns}通り）`)

@@ -5,7 +5,7 @@
  * ビルド時にもこのファイルを使って、ページごとのHTML・sitemap.xml・robots.txt を生成します。
  */
 import { allColumns, columnPath, type Column } from '../data/columns/index.ts'
-import { electricityPath } from '../data/fixedCosts/categories.ts'
+import { electricityPath, internetPath } from '../data/fixedCosts/categories.ts'
 import { enabledDiagnoses } from '../data/diagnoses/index.ts'
 import type { Diagnosis } from '../types/diagnosis.ts'
 import { hasContact, site } from './site.ts'
@@ -32,6 +32,15 @@ export const electricityMeta: PageMeta = {
   priority: 0.9,
 }
 
+/** ネット回線診断（商品診断とは別の専用ページ） */
+export const internetMeta: PageMeta = {
+  path: internetPath,
+  title: 'ネット回線ピッタリ診断｜光回線・WiMAX・ホームルーターをかんたんチェック',
+  description:
+    '住まい、工事の可否、利用人数、ゲームや在宅勤務、引越し予定など8つの質問から、あなたに合いやすいネット回線のタイプを無料で診断します。',
+  priority: 0.9,
+}
+
 /** 商品選び診断の一覧 */
 export const productDiagnosisListPath = '/diagnosis/'
 
@@ -51,6 +60,7 @@ export const staticPages: PageMeta[] = [
     priority: 1.0,
   },
   electricityMeta,
+  internetMeta,
   productDiagnosisListMeta,
   { path: '/about/', title: `運営者情報｜${site.name}`, description: `${site.name}の運営者情報です。`, priority: 0.3 },
   { path: '/privacy/', title: `プライバシーポリシー｜${site.name}`, description: `${site.name}のプライバシーポリシーです。`, priority: 0.3 },

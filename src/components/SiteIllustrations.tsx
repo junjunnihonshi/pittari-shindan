@@ -175,6 +175,49 @@ export function ElectricityIllustration() {
   )
 }
 
+/** ネット回線診断：家・Wi-Fi・ルーター・チェック */
+export function InternetIllustration() {
+  return (
+    <svg viewBox="0 0 320 260" aria-hidden="true" focusable="false">
+      <path d="M48 66C84 14 164 4 226 30s88 88 58 146-112 72-176 60S8 178 16 138c4-28 14-47 32-72Z" fill={c.blueSoft} />
+      <ellipse cx="160" cy="244" rx="112" ry="10" fill={c.blueLight} />
+
+      {/* Wi-Fi */}
+      <g fill="none" stroke={c.blue} strokeLinecap="round" strokeWidth="9">
+        <path d="M91 68a88 88 0 0 1 122 0" opacity=".4" />
+        <path d="M109 89a62 62 0 0 1 86 0" opacity=".7" />
+      </g>
+
+      {/* 家 */}
+      <rect x="92" y="150" width="120" height="92" rx="9" fill="#fff" />
+      <path d="M186 150h26v83a9 9 0 0 1-9 9h-17Z" fill="#eef6f4" />
+      <path d="m75 156 69-55a13 13 0 0 1 16 0l69 55c6 5 3 15-5 15H80c-8 0-11-10-5-15Z" fill={c.brand} />
+      <circle cx="152" cy="145" r="13" fill={c.cream} />
+      <rect x="107" y="186" width="30" height="34" rx="7" fill={c.cream} stroke={c.accentLight} strokeWidth="3" />
+      <path d="M122 188v30M109 203h26" stroke={c.accentLight} strokeWidth="3" />
+      <path d="M152 242v-38a18 18 0 0 1 36 0v38Z" fill={c.blue} />
+      <circle cx="180" cy="222" r="2.5" fill="#fff" />
+
+      {/* ルーター */}
+      <path d="M222 192v-42M278 192v-42" stroke={c.steel} strokeWidth="7" strokeLinecap="round" />
+      <rect x="202" y="196" width="96" height="46" rx="14" fill={c.ink} opacity=".08" />
+      <rect x="202" y="188" width="96" height="46" rx="14" fill="#fff" />
+      <rect x="216" y="202" width="34" height="7" rx="3.5" fill={c.blueLight} />
+      <rect x="216" y="215" width="22" height="6" rx="3" fill={c.line} />
+      <circle cx="264" cy="211" r="5" fill={c.brandMid} />
+      <circle cx="281" cy="211" r="5" fill={c.accentLight} />
+
+      {/* チェック */}
+      <circle cx="54" cy="116" r="25" fill={c.ink} opacity=".06" />
+      <circle cx="54" cy="112" r="25" fill="#fff" />
+      <path d="m43 113 8 8 15-17" fill="none" stroke={c.brand} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+
+      <circle cx="252" cy="96" r="6" fill={c.accentLight} />
+      <circle cx="64" cy="186" r="5" fill={c.brandMid} />
+    </svg>
+  )
+}
+
 const star = 'M0-11 3.2-3.4 11.4-2.7 5.2 2.7 7.1 10.8 0 6.4-7.1 10.8-5.2 2.7-11.4-2.7-3.2-3.4Z'
 
 /** 商品選び診断：商品カード・虫眼鏡・チェック・星 */

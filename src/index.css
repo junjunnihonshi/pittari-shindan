@@ -742,6 +742,10 @@ a.cost-card:hover .cost-card__cta svg {
   .cost-grid--three .cost-card__head {
     min-height: 108px;
   }
+  /* 幅の狭いカードでも、右上の「診断できます」とアイコンが重ならないようにする */
+  a.cost-card .cost-card__head {
+    padding: 40px 0 16px;
+  }
 }
 @media (min-width: 1000px) {
   .cost-grid:not(.cost-grid--three) {
@@ -3342,6 +3346,13 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.25;
+}
+/* ネット回線診断：回線の種類（「ホームルーター」など長い名前がある）を1行で表示する */
+.cost-hero--line .cost-hero__priority {
+  margin-bottom: 0;
+}
+.cost-hero--line .cost-hero__priority strong {
+  font-size: clamp(1.7rem, 1rem + 3.6vw, 3.2rem);
 }
 /* 3段階のうち、どの段階かを示すバー */
 .cost-hero__scale {

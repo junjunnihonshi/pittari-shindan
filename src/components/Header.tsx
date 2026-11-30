@@ -1,5 +1,5 @@
 import { productDiagnosisListPath } from '../config/seo.ts'
-import { electricityPath } from '../data/fixedCosts/categories.ts'
+import { electricityPath, fixedCostCategories } from '../data/fixedCosts/categories.ts'
 import { site } from '../config/site.ts'
 import { normalizePath, usePathname } from '../lib/router.ts'
 import { Icon } from './Icon.tsx'
@@ -15,7 +15,8 @@ const links = [
 /** 選択中のリンク：page＝そのページ、true＝その下のページ（個別の商品診断）、undefined＝選択中ではない */
 function currentState(to: string, path: string): 'page' | 'true' | undefined {
   if (normalizePath(to) === path) return 'page'
-  const isProductDiagnosis = path.startsWith('/diagnosis/') && path !== normalizePath(electricityPath)
+  const isFixedCost = fixedCostCategories.some((c) => c.path && normalizePath(c.path) === path)
+  const isProductDiagnosis = path.startsWith('/diagnosis/') && !isFixedCost
   return to === productDiagnosisListPath && isProductDiagnosis ? 'true' : undefined
 }
 

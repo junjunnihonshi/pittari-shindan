@@ -9,6 +9,7 @@ import { ComingSoonPage } from './pages/ComingSoonPage.tsx'
 import { DiagnosisPage } from './pages/DiagnosisPage.tsx'
 import { ElectricityDiagnosisPage } from './pages/ElectricityDiagnosisPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
+import { InternetDiagnosisPage } from './pages/InternetDiagnosisPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { ProductDiagnosisListPage } from './pages/ProductDiagnosisListPage.tsx'
 import { AboutPage, AdsPage, ContactPage, DisclaimerPage, PrivacyPage } from './pages/StaticPages.tsx'
@@ -16,6 +17,7 @@ import { AboutPage, AdsPage, ContactPage, DisclaimerPage, PrivacyPage } from './
 const staticRoutes: Record<string, () => ReactNode> = {
   '/': () => <HomePage />,
   '/diagnosis/electricity': () => <ElectricityDiagnosisPage />,
+  '/diagnosis/internet': () => <InternetDiagnosisPage />,
   '/diagnosis': () => <ProductDiagnosisListPage />,
   '/about': () => <AboutPage />,
   '/privacy': () => <PrivacyPage />,
