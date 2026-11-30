@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { Fragment, useEffect, useRef, useState, type RefObject } from 'react'
 import { FixedCostCard } from '../components/FixedCostCard.tsx'
 import { Icon } from '../components/Icon.tsx'
 import { Link } from '../components/Link.tsx'
@@ -10,6 +10,11 @@ import { electricityQuestions as questions, electricityTypes, type FixedCostAnsw
 import { electricityOffers, type ElectricityOffer } from '../data/fixedCosts/electricityOffers.ts'
 import { diagnoseElectricity, priorityLabels, selectElectricityOffers, type PriorityLevel } from '../engine/fixedCostDiagnosis.ts'
 import { useSeo } from '../lib/seo.ts'
+
+/** 質問文を、改行してよい位置（読点・中黒・助詞の後ろ）で分ける。文節改行に未対応の Safari でも、言葉の途中で改行させないため */
+function splitPhrases(text: string): string[] {
+  return text.match(/.+?(?:[はがを、・]|で(?!す)|$)/g) ?? [text]
+}
 
 export function ElectricityDiagnosisPage() {
   useSeo(electricityMeta)
@@ -74,8 +79,13 @@ export function ElectricityDiagnosisPage() {
           ) : (
             <>
               <ProgressBar current={step + 1} total={questions.length} />
-              <h2 className="question__text" id="question-title" ref={headingRef} tabIndex={-1}>
-                {question.text}
+              <h2 className="question__text question__text--phrases" id="question-title" ref={headingRef} tabIndex={-1}>
+                {splitPhrases(question.text).map((phrase, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && <wbr />}
+                    {phrase}
+                  </Fragment>
+                ))}
               </h2>
               {question.input === 'select' ? (
                 <form
@@ -85,21 +95,23 @@ export function ElectricityDiagnosisPage() {
                     if (answers[question.id]) setStep(step + 1)
                   }}
                 >
-                  <select
-                    className="select-box"
-                    aria-labelledby="question-title"
-                    value={answers[question.id] ?? ''}
-                    onChange={(e) => answer(e.target.value)}
-                  >
-                    <option value="" disabled>
-                      選択してください
-                    </option>
-                    {question.options.map((o) => (
-                      <option key={o.id} value={o.id}>
-                        {o.label}
+                  <div className="select-wrap">
+                    <select
+                      className="select-box"
+                      aria-labelledby="question-title"
+                      value={answers[question.id] ?? ''}
+                      onChange={(e) => answer(e.target.value)}
+                    >
+                      <option value="" disabled>
+                        選択してください
                       </option>
-                    ))}
-                  </select>
+                      {question.options.map((o) => (
+                        <option key={o.id} value={o.id}>
+                          {o.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                   <button type="submit" className="button button--primary" disabled={!answers[question.id]}>
                     次へ
                   </button>
