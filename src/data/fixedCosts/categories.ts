@@ -2,7 +2,8 @@
 export interface FixedCostCategory {
   id: string
   name: string
-  icon: string
+  /** src/components/Icon.tsx のアイコン名 */
+  icon: 'bolt' | 'wifi' | 'phone' | 'flame'
   description?: string
   cta?: string
   path?: string
@@ -14,12 +15,12 @@ export const fixedCostCategories: FixedCostCategory[] = [
   {
     id: 'electricity',
     name: '電気代',
-    icon: '💡',
+    icon: 'bolt',
     description: '世帯人数や毎月の電気代、在宅時間などから見直し優先度を診断',
     cta: '電気代を診断する',
     path: electricityPath,
   },
-  { id: 'internet', name: 'ネット回線', icon: '🌐' },
-  { id: 'mobile', name: 'スマホ', icon: '📱' },
-  { id: 'gas', name: 'ガス', icon: '🔥' },
+  { id: 'internet', name: 'ネット回線', icon: 'wifi' },
+  { id: 'mobile', name: 'スマホ', icon: 'phone' },
+  { id: 'gas', name: 'ガス', icon: 'flame' },
 ]

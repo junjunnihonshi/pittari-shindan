@@ -1,35 +1,49 @@
-import { site } from '../config/site.ts'
 import { productDiagnosisListPath } from '../config/seo.ts'
 import { electricityPath } from '../data/fixedCosts/categories.ts'
+import { site } from '../config/site.ts'
+import { normalizePath, usePathname } from '../lib/router.ts'
+import { Icon } from './Icon.tsx'
 import { Link } from './Link.tsx'
 
+const links = [
+  { to: electricityPath, label: '電気代診断' },
+  { to: productDiagnosisListPath, label: '商品選び診断' },
+  { to: '/#about-fixed-costs', label: '固定費について' },
+  { to: '/about/', label: '運営者情報' },
+]
+
+/** 選択中のリンク：page＝そのページ、true＝その下のページ（個別の商品診断）、undefined＝選択中ではない */
+function currentState(to: string, path: string): 'page' | 'true' | undefined {
+  if (normalizePath(to) === path) return 'page'
+  const isProductDiagnosis = path.startsWith('/diagnosis/') && path !== normalizePath(electricityPath)
+  return to === productDiagnosisListPath && isProductDiagnosis ? 'true' : undefined
+}
+
 export function Header() {
+  const path = usePathname()
   return (
-    <header className="site-header">
-      <div className="container site-header__inner">
-        <Link to="/" className="site-logo" aria-label={`${site.name} トップページ`}>
-          <span className="site-logo__mark" aria-hidden="true">✓</span>
-          <span className="site-logo__text">{site.name}</span>
-        </Link>
-        <nav className="site-header__nav" aria-label="メイン">
-          <Link to={electricityPath} className="site-header__link">
-            電気代診断
+    <>
+      <header className="site-header">
+        <div className="container container--wide site-header__inner">
+          <Link to="/" className="site-logo" aria-label={`${site.name} トップページ`}>
+            <span className="site-logo__mark" aria-hidden="true">
+              <Icon name="check" size={20} />
+            </span>
+            <span className="site-logo__text">{site.name}</span>
           </Link>
-          <Link to={productDiagnosisListPath} className="site-header__link">
-            商品選び診断
-          </Link>
-          <Link to="/#about-fixed-costs" className="site-header__link">
-            固定費について
-          </Link>
-          <Link to="/about/" className="site-header__link">
-            運営者情報
-          </Link>
-        </nav>
-      </div>
+          <nav className="site-header__nav" aria-label="メイン">
+            {links.map((l) => (
+              <Link key={l.to} to={l.to} className="site-header__link" aria-current={currentState(l.to, path)}>
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </header>
       <p className="ad-notice">
         <span className="ad-notice__label">PR</span>
         {site.adNotice}
       </p>
-    </header>
+    </>
   )
 }

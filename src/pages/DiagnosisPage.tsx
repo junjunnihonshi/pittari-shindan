@@ -48,7 +48,8 @@ export function DiagnosisPage({ diagnosis }: { diagnosis: Diagnosis }) {
   // 画面の切り替え時に診断エリアの先頭が見えるようにする
   useEffect(() => {
     const el = panelRef.current
-    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' })
+    // 固定表示のヘッダーに隠れる位置も含める
+    if (el && el.getBoundingClientRect().top < 80) el.scrollIntoView({ block: 'start' })
     if (phase === 'result') resultHeadingRef.current?.focus({ preventScroll: true })
   }, [phase, step])
 

@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { FixedCostCard } from '../components/FixedCostCard.tsx'
+import { Icon } from '../components/Icon.tsx'
 import { Link } from '../components/Link.tsx'
 import { ProgressBar } from '../components/ProgressBar.tsx'
+import { ElectricityIllustration } from '../components/SiteIllustrations.tsx'
 import { electricityMeta } from '../config/seo.ts'
 import { electricityPath, fixedCostCategories } from '../data/fixedCosts/categories.ts'
 import { electricityQuestions as questions, electricityTypes, type FixedCostAnswers } from '../data/fixedCosts/electricityDiagnosis.ts'
 import { electricityOffers, type ElectricityOffer } from '../data/fixedCosts/electricityOffers.ts'
-import { diagnoseElectricity, priorityLabels, selectElectricityOffers } from '../engine/fixedCostDiagnosis.ts'
+import { diagnoseElectricity, priorityLabels, selectElectricityOffers, type PriorityLevel } from '../engine/fixedCostDiagnosis.ts'
 import { useSeo } from '../lib/seo.ts'
 
 export function ElectricityDiagnosisPage() {
@@ -24,7 +26,8 @@ export function ElectricityDiagnosisPage() {
     shownStep.current = step
     headingRef.current?.focus({ preventScroll: true })
     const el = panelRef.current
-    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' })
+    // 固定表示のヘッダーに隠れる位置も含める
+    if (el && el.getBoundingClientRect().top < 80) el.scrollIntoView({ block: 'start' })
   }, [step])
 
   const finished = step >= questions.length
@@ -36,7 +39,7 @@ export function ElectricityDiagnosisPage() {
   }
 
   return (
-    <div className="container page">
+    <div className="container page page--quiz">
       <nav className="breadcrumb" aria-label="パンくずリスト">
         <ol>
           <li>
@@ -45,94 +48,98 @@ export function ElectricityDiagnosisPage() {
           <li aria-current="page">電気代診断</li>
         </ol>
       </nav>
-      <header className="diagnosis-header">
-        <span className="diagnosis-header__icon" aria-hidden="true">
-          💡
-        </span>
-        <h1>電気代ピッタリ診断</h1>
-      </header>
-
       <div className="panel" ref={panelRef}>
-        {finished ? (
-          <>
-            <h2 className="cost-result__title" ref={headingRef} tabIndex={-1}>
-              あなたの電気代診断結果
-            </h2>
-            <ElectricityResult answers={answers} />
-            <div className="result-actions">
-              <button type="button" className="button button--ghost" onClick={restart}>
-                もう一度診断する
-              </button>
+        <header className="quiz-head">
+          <h1>
+            <Icon name="bolt" size={22} />
+            電気代ピッタリ診断
+          </h1>
+          {/* 結果画面では、タイプの説明に同じ挿絵を表示するため省く */}
+          {!finished && (
+            <div className="quiz-head__visual">
+              <ElectricityIllustration />
             </div>
-          </>
-        ) : (
-          <>
-            <ProgressBar current={step + 1} total={questions.length} />
-            <h2 className="question__text" id="question-title" ref={headingRef} tabIndex={-1}>
-              {question.text}
-            </h2>
-            {question.input === 'select' ? (
-              <form
-                className="question__options"
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  if (answers[question.id]) setStep(step + 1)
-                }}
-              >
-                <select
-                  className="select-box"
-                  aria-labelledby="question-title"
-                  value={answers[question.id] ?? ''}
-                  onChange={(e) => answer(e.target.value)}
+          )}
+        </header>
+        <div className="quiz-body">
+          {finished ? (
+            <>
+              <ElectricityResult answers={answers} headingRef={headingRef} />
+              <div className="result-actions">
+                <button type="button" className="button button--ghost" onClick={restart}>
+                  もう一度診断する
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <ProgressBar current={step + 1} total={questions.length} />
+              <h2 className="question__text" id="question-title" ref={headingRef} tabIndex={-1}>
+                {question.text}
+              </h2>
+              {question.input === 'select' ? (
+                <form
+                  className="question__form"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    if (answers[question.id]) setStep(step + 1)
+                  }}
                 >
-                  <option value="" disabled>
-                    選択してください
-                  </option>
-                  {question.options.map((o) => (
-                    <option key={o.id} value={o.id}>
-                      {o.label}
+                  <select
+                    className="select-box"
+                    aria-labelledby="question-title"
+                    value={answers[question.id] ?? ''}
+                    onChange={(e) => answer(e.target.value)}
+                  >
+                    <option value="" disabled>
+                      選択してください
                     </option>
-                  ))}
-                </select>
-                <button type="submit" className="button button--primary" disabled={!answers[question.id]}>
-                  次へ
-                </button>
-              </form>
-            ) : (
-              <div className="question__options" role="group" aria-labelledby="question-title">
-                {question.options.map((o) => {
-                  const selected = answers[question.id] === o.id
-                  return (
-                    <button
-                      key={`${question.id}-${o.id}`}
-                      type="button"
-                      className={`option-button${selected ? ' is-selected' : ''}`}
-                      aria-pressed={selected}
-                      onClick={() => {
-                        answer(o.id)
-                        setStep(step + 1)
-                      }}
-                    >
-                      <span className="option-button__check" aria-hidden="true">
-                        {selected ? '✓' : ''}
-                      </span>
-                      <span className="option-button__body">
-                        <span className="option-button__label">{o.label}</span>
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
-            )}
-            {step > 0 && (
-              <div className="question__nav">
-                <button type="button" className="button button--ghost" onClick={() => setStep(step - 1)}>
-                  ← 戻る
-                </button>
-              </div>
-            )}
-          </>
-        )}
+                    {question.options.map((o) => (
+                      <option key={o.id} value={o.id}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                  <button type="submit" className="button button--primary" disabled={!answers[question.id]}>
+                    次へ
+                  </button>
+                </form>
+              ) : (
+                <div className="question__options" role="group" aria-labelledby="question-title">
+                  {question.options.map((o) => {
+                    const selected = answers[question.id] === o.id
+                    return (
+                      <button
+                        key={`${question.id}-${o.id}`}
+                        type="button"
+                        className={`option-button${selected ? ' is-selected' : ''}`}
+                        aria-pressed={selected}
+                        onClick={() => {
+                          answer(o.id)
+                          setStep(step + 1)
+                        }}
+                      >
+                        <span className="option-button__check" aria-hidden="true">
+                          {selected ? '✓' : ''}
+                        </span>
+                        <span className="option-button__body">
+                          <span className="option-button__label">{o.label}</span>
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+              {step > 0 && (
+                <div className="question__nav">
+                  <button type="button" className="button button--ghost" onClick={() => setStep(step - 1)}>
+                    ← 戻る
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
       </div>
 
       {finished && (
@@ -140,7 +147,7 @@ export function ElectricityDiagnosisPage() {
           <h2 id="other-costs-title" className="section__title section__title--small">
             ほかの固定費もチェック
           </h2>
-          <div className="card-grid">
+          <div className="cost-grid cost-grid--three">
             {fixedCostCategories
               .filter((c) => c.path !== electricityPath)
               .map((c) => (
@@ -153,44 +160,88 @@ export function ElectricityDiagnosisPage() {
   )
 }
 
-function ElectricityResult({ answers }: { answers: FixedCostAnswers }) {
+const priorityLevels: PriorityLevel[] = ['low', 'middle', 'high']
+
+function ElectricityResult({ answers, headingRef }: { answers: FixedCostAnswers; headingRef: RefObject<HTMLHeadingElement | null> }) {
   const { priority, type, reasons } = diagnoseElectricity(answers)
   const { label, description, checkPoints } = electricityTypes[type]
   const { direct, comparison } = selectElectricityOffers(electricityOffers, answers.prefecture, type)
 
   return (
     <div className="cost-result">
-      <p className={`cost-result__priority cost-result__priority--${priority}`}>
-        見直し優先度：<strong>{priorityLabels[priority]}</strong>
-      </p>
-      {/* タイプ名（すべて「家庭」で終わる）の途中で改行されないよう、区切りのよい位置で分ける */}
-      <p className="cost-result__type">
-        あなたは<span className="phrase">「{label.replace(/家庭$/, '')}</span>
-        <span className="phrase">{label.endsWith('家庭') && '家庭'}タイプ」です</span>
-      </p>
-      <p>{description}</p>
-
-      <h3>診断の理由</h3>
-      {reasons.length > 0 ? (
-        <ul className="check-list">
-          {reasons.map((r) => (
-            <li key={r}>{r}</li>
+      <div className={`cost-hero cost-hero--${priority}`}>
+        <p className="cost-hero__eyebrow" lang="en">
+          YOUR RESULT
+        </p>
+        <h2 ref={headingRef} tabIndex={-1}>
+          あなたの電気代診断結果
+        </h2>
+        <p className="cost-hero__priority">
+          <span>
+            見直し優先度<span className="visually-hidden">：</span>
+          </span>
+          <strong>{priorityLabels[priority]}</strong>
+        </p>
+        <div className="cost-hero__scale" aria-hidden="true">
+          {priorityLevels.map((level, i) => (
+            <span
+              key={level}
+              className={`${i <= priorityLevels.indexOf(priority) ? 'is-filled' : ''}${level === priority ? ' is-current' : ''}`}
+            >
+              {priorityLabels[level]}
+            </span>
           ))}
-        </ul>
+        </div>
+      </div>
+
+      <div className="cost-type">
+        <div className="cost-type__visual">
+          <ElectricityIllustration />
+        </div>
+        <div>
+          {/* タイプ名（すべて「家庭」で終わる）の途中で改行されないよう、区切りのよい位置で分ける */}
+          <p className="cost-result__type">
+            あなたは<span className="phrase">「{label.replace(/家庭$/, '')}</span>
+            <span className="phrase">{label.endsWith('家庭') && '家庭'}タイプ」です</span>
+          </p>
+          <p>{description}</p>
+        </div>
+      </div>
+
+      <h3>この結果になった主な理由</h3>
+      {reasons.length > 0 ? (
+        <ol className="cost-reasons">
+          {reasons.map((r, i) => (
+            <li key={r}>
+              <span className="cost-reasons__num" aria-hidden="true">
+                0{i + 1}
+              </span>
+              {r}
+            </li>
+          ))}
+        </ol>
       ) : (
         <p>今回の回答では、見直し優先度が上がる項目はありませんでした。</p>
       )}
 
       <h3>まず確認したいポイント</h3>
-      <ul className="check-list">
+      <ul className="cost-points">
         {checkPoints.map((p) => (
-          <li key={p}>{p}</li>
+          <li key={p}>
+            <span className="cost-points__icon">
+              <Icon name="check" size={18} />
+            </span>
+            {p}
+          </li>
         ))}
       </ul>
 
       <div className="cost-result__offers">
         {direct.length === 0 && !comparison && (
-          <p className="cost-result__no-offer">現在、この条件でご案内できる提携先を準備しています。</p>
+          <p className="cost-result__no-offer">
+            <Icon name="clock" />
+            <span>現在、この条件でご案内できる提携先を準備しています。</span>
+          </p>
         )}
         {direct.length > 0 && (
           <>
@@ -208,8 +259,11 @@ function ElectricityResult({ answers }: { answers: FixedCostAnswers }) {
         )}
       </div>
 
-      <p className="muted">
-        この診断は料金の削減額を保証するものではありません。実際の料金は地域、契約内容、使用量、料金プランなどによって異なります。
+      <p className="note-box">
+        <Icon name="info" size={20} />
+        <span>
+          この診断は料金の削減額を保証するものではありません。実際の料金は地域、契約内容、使用量、料金プランなどによって異なります。
+        </span>
       </p>
     </div>
   )

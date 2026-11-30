@@ -2,9 +2,14 @@ export function ProgressBar({ current, total }: { current: number; total: number
   const percent = total > 0 ? Math.round((current / total) * 100) : 0
   return (
     <div className="progress">
-      <p className="progress__label">
-        質問 <strong>{current}</strong> / {total}
-      </p>
+      <div className="progress__head">
+        <p className="progress__label">
+          質問 <strong>{current}</strong> / {total}
+        </p>
+        <span className="progress__percent" aria-hidden="true">
+          {percent}%
+        </span>
+      </div>
       <div
         className="progress__track"
         role="progressbar"

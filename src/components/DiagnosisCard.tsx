@@ -1,3 +1,4 @@
+import { categoryGroups } from '../config/categories.ts'
 import { diagnosisPath } from '../config/seo.ts'
 import { isDiagnosisEnabled } from '../data/diagnoses/index.ts'
 import { Link } from './Link.tsx'
@@ -28,6 +29,7 @@ export function DiagnosisCard({ diagnosis }: { diagnosis: Diagnosis }) {
         {diagnosis.icon}
       </span>
       <span className="diagnosis-card__body">
+        <span className="diagnosis-card__category">{categoryGroups.find((g) => g.id === diagnosis.group)?.label}</span>
         <span className="diagnosis-card__title">{diagnosis.name}</span>
         <span className="diagnosis-card__desc">{diagnosis.shortDescription}</span>
         <span className="diagnosis-card__meta">質問 {diagnosis.questions.length} 問</span>
