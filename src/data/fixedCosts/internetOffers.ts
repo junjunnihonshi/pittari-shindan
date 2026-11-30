@@ -16,6 +16,10 @@ export type InternetOffer = {
   priority: number
   /** 画面に表示する説明 */
   description: string
+  /** サービス名の上に出す短いラベル */
+  labels: string[]
+  /** 「こんな方に」に出す、supportedTypes に合う使い方や希望。料金や速度の優劣は書かない */
+  points: string[]
 }
 
 export const internetOffers: InternetOffer[] = [
@@ -27,6 +31,8 @@ export const internetOffers: InternetOffer[] = [
     enabled: false,
     priority: 50,
     description: '光回線の候補です。提供エリアや建物条件、最新の料金・特典は公式サイトで確認してください。',
+    labels: ['光回線', '速度重視'],
+    points: ['速度や安定性を重視したい方', '提供エリアや建物条件を確認して選びたい方'],
   },
   {
     id: 'biglobe',
@@ -38,6 +44,8 @@ export const internetOffers: InternetOffer[] = [
     enabled: true,
     priority: 50,
     description: '光回線の候補です。月額料金や工事条件、最新の特典を公式サイトで確認してください。',
+    labels: ['光回線', 'バランス重視'],
+    points: ['月額と速度のバランスを見たい方', '光回線の料金や工事条件を確認したい方'],
   },
   {
     id: 'gmo-hikari',
@@ -48,6 +56,8 @@ export const internetOffers: InternetOffer[] = [
     enabled: true,
     priority: 45,
     description: '光回線の候補です。料金や契約条件、提供エリアを公式サイトで確認してください。',
+    labels: ['光回線', '料金重視'],
+    points: ['毎月の料金を重視して選びたい方', '光回線の契約条件を比べたい方'],
   },
   {
     id: 'gmo-wimax',
@@ -59,6 +69,8 @@ export const internetOffers: InternetOffer[] = [
     priority: 45,
     description:
       '工事をせずに利用できる通信サービスの候補です。利用可能エリアや端末、通信条件を公式サイトで確認してください。',
+    labels: ['工事不要', '外でも使いやすい'],
+    points: ['工事なしで始めたい方', '外出先でも使いたい方'],
   },
   {
     id: 'softbank-air',
@@ -70,5 +82,7 @@ export const internetOffers: InternetOffer[] = [
     priority: 50,
     description:
       '自宅で利用する工事不要の通信サービス候補です。利用可能エリア、端末条件、最新料金を公式サイトで確認してください。',
+    labels: ['工事不要', '自宅向け'],
+    points: ['工事なしで始めたい方', '自宅で使う回線を探している方'],
   },
 ]
