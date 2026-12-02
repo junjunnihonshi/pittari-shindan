@@ -749,7 +749,7 @@ function OfferCard({ offer, alternative, placement, type }: OfferCardProps) {
         <div className="inet-card__action">
           <p>{copy?.beforeCta ?? '最新の料金・提供条件はリンク先で確認'}</p>
           <AffiliateAdHtml html={offer.affiliateHtml} />
-          <p className="inet-card__dest">広告主指定の紹介ページへ移動します</p>
+          <p className="inet-card__dest">最新の料金・提供エリア・契約条件はリンク先でご確認ください。</p>
         </div>
       </div>
     </article>
