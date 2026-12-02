@@ -1,14 +1,19 @@
-/**
- * ネット回線診断の計測用イベント。今は外部の計測サービスには送らず、ページ内に通知するだけ。
- * 計測を始めるときは、ここで trackEvent（src/lib/analytics.ts）などを呼ぶか、
- * window の 'pittari:track' イベントを受け取って送信する。
- */
-export type InternetEventName = 'internet_diagnosis_start' | 'internet_diagnosis_complete' | 'internet_offer_click'
+import { trackEvent } from './analytics.ts'
 
-export function emitInternetEvent(name: InternetEventName, params: Record<string, string | number> = {}) {
-  try {
-    window.dispatchEvent(new CustomEvent('pittari:track', { detail: { name, ...params } }))
-  } catch {
-    // 計測の失敗でサイトの動作を止めない
-  }
+/**
+ * ネット回線診断の計測イベント。既存の trackEvent（src/lib/analytics.ts）を通し、
+ * サイトに設定済みの Google アナリティクスがあるときだけ送信する（GA の ID や設定はここでは変えない）。
+ * 送るのは診断の種類・結果のタイプID・案件ID・表示位置だけ。回答内容や個人情報は送らない。
+ * A8.net のクリックは成果ではない（成果の確認は A8.net のレポートで行う）。
+ */
+export type InternetEventName = 'diagnosis_start' | 'diagnosis_complete' | 'offer_click'
+
+export interface InternetEventParams {
+  result_type?: string
+  offer_id?: string
+  placement?: 'result' | 'list'
+}
+
+export function trackInternet(name: InternetEventName, params: InternetEventParams = {}) {
+  trackEvent(name, { diagnosis_kind: 'internet', ...params })
 }

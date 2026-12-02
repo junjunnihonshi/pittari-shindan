@@ -4877,9 +4877,9 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 .inet {
   --inet-blue: #1558ad;
   --inet-navy: #153e73;
-  --inet-sky: #55b9ef;
+  --inet-sky: #42b6e8;
   --inet-sky-pale: #eaf7ff;
-  --inet-yellow: #ffeb25;
+  --inet-yellow: #ffe52b;
   --inet-yellow-pale: #fff9d1;
   --inet-green: #00856b;
   --inet-green-text: #00775e;
@@ -4887,6 +4887,8 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   --inet-ink: #183b54;
   --inet-muted: #4c6475;
   --inet-line: #b7d2e7;
+  --inet-cta: #c94a00;
+  --inet-cta-dark: #923600;
   color: var(--inet-ink);
   font-weight: 500;
   line-height: 1.75;
@@ -4915,7 +4917,8 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   text-wrap: pretty;
 }
 .inet-crumb {
-  background: var(--inet-sky);
+  /* 背景画像の空の色にそろえる */
+  background: #43c2fe;
 }
 .inet-crumb .breadcrumb ol {
   margin: 0;
@@ -4951,11 +4954,11 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   min-height: 64px;
   margin: 16px auto 0;
   padding: 14px 18px;
-  border: 2px solid #d55d00;
-  border-bottom-width: 6px;
-  border-radius: 9px;
-  background: var(--inet-orange);
-  color: #2b1d00;
+  border: 0;
+  border-bottom: 4px solid var(--inet-cta-dark);
+  border-radius: 8px;
+  background: var(--inet-cta);
+  color: #fff;
   font-size: clamp(1.15rem, 1rem + 0.8vw, 1.45rem);
   font-weight: 900;
   line-height: 1.3;
@@ -4965,12 +4968,12 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     transform 0.15s;
 }
 .inet-cta:hover {
-  background: #ffa94d;
-  color: #2b1d00;
+  background: #b04100;
+  color: #fff;
 }
 .inet-cta:active {
-  border-bottom-width: 2px;
-  transform: translateY(4px);
+  border-bottom-width: 1px;
+  transform: translateY(3px);
 }
 .inet-cta:focus-visible,
 .inet-answers button:focus-visible,
@@ -5037,16 +5040,9 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 .inet-hero {
   position: relative;
   overflow: hidden;
-  padding: 26px 12px 92px;
-  background: var(--inet-sky);
+  padding: 16px 12px 72px;
+  background: #43c2fe url('/images/internet/hero-town.webp') center bottom / max(100%, 900px) auto no-repeat;
   text-align: center;
-}
-.inet-town {
-  position: absolute;
-  inset: auto 0 0;
-  width: 100%;
-  height: 245px;
-  pointer-events: none;
 }
 .inet-hero__inner {
   position: relative;
@@ -5054,8 +5050,21 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   max-width: 1100px;
   margin: 0 auto;
 }
+.inet-hero__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+}
+.inet-hero__chara {
+  flex: none;
+  width: clamp(48px, 15vw, 96px);
+  height: auto;
+  aspect-ratio: 156 / 150;
+}
 .inet-ribbon {
   display: inline-block;
+  margin-bottom: 4px;
   padding: 4px 22px;
   background: var(--inet-yellow);
   clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
@@ -5067,19 +5076,21 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 .inet-headline {
   position: relative;
   max-width: 88%;
-  margin: 14px auto 0;
-  padding: 16px 6px 26px;
-  border-radius: 36px 36px 10px 10px;
+  margin: 8px auto 0;
+  padding: 14px 6px 24px;
+  border-radius: 32px 32px 10px 10px;
   background: var(--inet-yellow);
-  box-shadow: 0 5px 0 #d4ac1c;
 }
 .inet-headline__lead {
-  color: var(--inet-green-text);
+  color: #086c59;
   font-size: clamp(1.1rem, 0.8rem + 1.8vw, 2.5rem);
   font-weight: 900;
 }
 .inet-hero h1 {
   color: var(--inet-blue);
+  /* 白縁は見出しの1行目だけ（文字の外側に描く） */
+  paint-order: stroke fill;
+  -webkit-text-stroke: 5px #fff;
   font-size: clamp(1.9rem, 1rem + 4.6vw, 4.4rem);
   letter-spacing: -0.06em;
 }
@@ -5091,23 +5102,8 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   padding: 2px 14px;
   background: var(--inet-green);
   color: #fff;
+  -webkit-text-stroke: 0;
   transform: rotate(-1deg);
-}
-.inet-hero__art {
-  position: absolute;
-  top: 64px;
-  width: 72px;
-}
-.inet-hero__art svg {
-  width: 100%;
-  height: auto;
-}
-.inet-hero__art--left {
-  left: -12px;
-}
-.inet-hero__art--right {
-  top: 76px;
-  right: -12px;
 }
 .inet-proof {
   position: relative;
@@ -5121,11 +5117,9 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 }
 .inet-proof li {
   flex: 1;
-  padding: 9px 3px;
-  border: 2px solid #fff;
+  padding: 8px 3px;
   border-radius: 36px;
   background: var(--inet-blue);
-  box-shadow: 0 4px 0 #153d76;
   color: var(--inet-yellow);
   font-size: 1rem;
   font-weight: 900;
@@ -5134,13 +5128,13 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 .inet-proof small {
   display: block;
   color: #fff;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 .inet-hero__copy {
   display: table;
-  margin: 20px auto 4px;
+  margin: 14px auto 4px;
   padding: 3px 12px;
   background: #fff;
   color: #143e72;
@@ -5148,7 +5142,10 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   font-weight: 800;
 }
 .inet-hero__sub {
-  margin-top: 10px;
+  display: table;
+  margin: 10px auto 0;
+  padding: 1px 10px;
+  background: #fff;
   color: #0f2f4f;
   font-size: 0.8rem;
   font-weight: 700;
@@ -5193,16 +5190,22 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   list-style: none;
 }
 .inet-troubles li {
-  padding: 14px 6px 18px;
-  border-bottom: 3px solid #c3e4f5;
-  font-size: 0.98rem;
+  padding: 12px 8px 16px;
+  border: 1px solid #b8deee;
+  border-radius: 8px;
+  background: #f1faff;
+  color: #143e72;
+  font-size: 1rem;
   font-weight: 800;
   line-height: 1.5;
   text-align: center;
 }
-.inet-troubles svg {
-  width: 70px;
-  height: 64px;
+.inet-troubles img {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  aspect-ratio: 4 / 3;
   margin: 0 auto 8px;
 }
 .inet-message {
@@ -5213,16 +5216,16 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   padding: 14px;
   border: 2px solid #e5cd4f;
   background: var(--inet-yellow-pale);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 800;
 }
 .inet-message__art {
   flex: none;
   width: 52px;
 }
-.inet-message__art svg {
-  width: 100%;
+.inet-message__art {
   height: auto;
+  aspect-ratio: 156 / 150;
 }
 
 /* 4. 質問 */
@@ -5364,13 +5367,11 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   text-align: center;
 }
 .inet-result__art {
-  width: 150px;
-  padding: 8px;
-  background: #fff;
-}
-.inet-result__art svg {
-  width: 100%;
+  width: 160px;
   height: auto;
+  aspect-ratio: 4 / 3;
+  padding: 6px;
+  background: #fff;
 }
 .inet-result__eyebrow {
   display: inline-block;
@@ -5519,9 +5520,9 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 .inet-empty__art {
   width: 90px;
 }
-.inet-empty__art svg {
-  width: 100%;
+.inet-empty__art {
   height: auto;
+  aspect-ratio: 156 / 150;
 }
 .inet-empty__label {
   display: inline-block;
@@ -5582,9 +5583,47 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   font-size: clamp(1.4rem, 1.2rem + 0.9vw, 1.8rem);
   letter-spacing: -0.02em;
 }
-.inet-offer__body > p {
-  margin-top: 10px;
-  font-size: 0.92rem;
+.inet-offer__kind {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.inet-offer__kind figure {
+  margin: 0;
+}
+.inet-offer__kind img {
+  display: block;
+  width: 96px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: var(--inet-sky-pale);
+}
+.inet-offer__kind figcaption {
+  margin-top: 2px;
+  color: var(--inet-muted);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+.inet-offer__line {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+.inet-offer__line strong {
+  color: var(--inet-navy);
+  font-size: 1.05rem;
+}
+.inet-offer__caution {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--inet-line);
+  background: #f6f9fb;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+.inet-offer__caution p:first-child {
+  color: var(--inet-navy);
+  font-weight: 900;
 }
 .inet-offer__for {
   margin-top: 14px;
@@ -5606,7 +5645,7 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 .inet-offer__for li {
   display: flex;
   gap: 8px;
-  font-size: 0.92rem;
+  font-size: 1rem;
   font-weight: 800;
 }
 .inet-offer__for li::before {
@@ -5636,12 +5675,12 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   width: 100%;
   min-height: 64px;
   padding: 12px 44px 12px 16px;
-  border: 2px solid #d55d00;
-  border-bottom-width: 6px;
-  border-radius: 9px;
-  background: var(--inet-orange);
+  border: 0;
+  border-bottom: 4px solid var(--inet-cta-dark);
+  border-radius: 8px;
+  background: var(--inet-cta);
   box-shadow: none;
-  color: #2b1d00;
+  color: #fff;
   font-weight: 900;
   line-height: 1.5;
   text-align: center;
@@ -5664,14 +5703,14 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   transform: translateY(-50%);
 }
 .inet .affiliate-ad a:hover {
-  background: #ffa94d;
+  background: #b04100;
   box-shadow: none;
-  color: #2b1d00;
+  color: #fff;
   transform: none;
 }
 .inet .affiliate-ad a:active {
-  border-bottom-width: 2px;
-  transform: translateY(4px);
+  border-bottom-width: 1px;
+  transform: translateY(3px);
 }
 .inet .affiliate-ad a:focus-visible {
   outline: 4px solid var(--inet-navy);
@@ -5772,20 +5811,6 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 }
 
 /* 6. 回線タイプ別の比較表 */
-.inet-types__arts {
-  display: grid;
-  grid-template-columns: 22% repeat(3, minmax(0, 1fr));
-  margin-top: 24px;
-}
-.inet-types__arts svg {
-  width: 100%;
-  max-width: 150px;
-  height: auto;
-  margin: 0 auto;
-}
-.inet-types__arts svg:first-child {
-  grid-column: 2;
-}
 .inet-table {
   width: 100%;
   border-collapse: collapse;
@@ -5800,10 +5825,30 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   border: 1px solid var(--inet-line);
   overflow-wrap: anywhere;
 }
+.inet-table {
+  margin-top: 24px;
+}
 .inet-table thead th {
+  padding-top: 8px;
   background: var(--inet-blue);
   color: #fff;
   font-size: 0.85rem;
+}
+.inet-table thead .is-home-router {
+  background: var(--inet-green);
+}
+.inet-table thead .is-mobile-wifi {
+  background: #a34a00;
+}
+.inet-table thead img {
+  display: block;
+  width: 100%;
+  max-width: 96px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto 4px;
+  border-radius: 6px;
+  background: #fff;
 }
 .inet-table thead th:first-child {
   width: 22%;
@@ -5855,6 +5900,10 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   margin-bottom: 4px;
   color: var(--inet-blue);
   font-size: 1.15rem;
+}
+.inet-tips__list p {
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 /* 8. 掲載中のサービス */
@@ -5914,18 +5963,16 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   width: 70px;
   margin: 0 auto 8px;
 }
-.inet-final__art svg {
-  width: 100%;
+.inet-final__art {
+  display: block;
   height: auto;
+  aspect-ratio: 156 / 150;
 }
 .inet-others {
   padding-block: 40px 56px;
 }
 
 @media (min-width: 480px) {
-  .inet-hero__art {
-    width: 104px;
-  }
   .inet-proof {
     gap: 8px;
   }
@@ -5997,18 +6044,8 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     padding: 68px 0;
   }
   .inet-hero {
-    padding: 34px 18px 150px;
-  }
-  .inet-hero__art {
-    top: 72px;
-    width: 170px;
-  }
-  .inet-hero__art--left {
-    left: 0;
-  }
-  .inet-hero__art--right {
-    top: 92px;
-    right: 0;
+    padding: 24px 18px 150px;
+    background-size: max(100%, 1280px) auto;
   }
   .inet-headline {
     max-width: 640px;
@@ -6016,7 +6053,7 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     border-radius: 75px 75px 20px 20px;
   }
   .inet-proof li {
-    padding: 12px 5px;
+    padding: 10px 5px;
     font-size: 1.3rem;
   }
   .inet-proof small {
@@ -6070,21 +6107,32 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   }
   .inet-final__art {
     position: absolute;
+    z-index: 0;
     bottom: -18px;
     left: max(24px, calc(50% - 520px));
     width: 130px;
     margin: 0;
   }
 }
+@media (min-width: 1024px) {
+  .inet-hero__top {
+    display: block;
+  }
+  .inet-hero__chara {
+    position: absolute;
+    top: 40px;
+    width: min(210px, calc(50% - 340px));
+  }
+  .inet-hero__chara--left {
+    right: calc(50% + 330px);
+  }
+  .inet-hero__chara--right {
+    left: calc(50% + 330px);
+  }
+}
 @media (min-width: 1100px) {
-  .inet-hero__art {
-    width: 210px;
-  }
-  .inet-hero__art--left {
-    left: 20px;
-  }
-  .inet-hero__art--right {
-    right: 20px;
+  .inet-hero {
+    padding-bottom: 170px;
   }
   .inet .inet-offers .affiliate-ad a {
     min-height: 82px;
@@ -6095,6 +6143,32 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   .inet-answers button:active,
   .inet .affiliate-ad a:active {
     transform: none;
+  }
+}
+
+/* 下部固定の CTA：診断前、最初の CTA が画面外にあるときだけ（スマホのみ） */
+.inet-sticky {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgb(21 62 115 / 0.96);
+  transform: translateY(110%);
+  transition: transform 0.2s;
+}
+.inet-sticky:not(.is-visible) {
+  visibility: hidden;
+}
+.inet-sticky.is-visible {
+  transform: none;
+}
+.inet-sticky .inet-cta {
+  min-height: 54px;
+  margin: 0 auto;
+}
+@media (min-width: 800px) {
+  .inet-sticky {
+    display: none;
   }
 }
 
