@@ -6495,3 +6495,59 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     width: 88px;
   }
 }
+
+/* バナー広告（A8.net）：広告コードは変えず、外側の枠だけで配置する */
+.inet-intro,
+.inet-diagnosis {
+  position: relative;
+}
+.ad-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 28px auto 0;
+}
+.ad-banner__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  color: #3f5568;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.ad-banner__pr {
+  padding: 0 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.ad-banner__frame {
+  position: relative;
+  max-width: none;
+  overflow: hidden;
+  background: #eef3f7;
+}
+.ad-banner__code {
+  line-height: 0;
+}
+.ad-banner__code a {
+  display: inline-block;
+}
+.ad-banner__code img {
+  max-width: none;
+  height: auto;
+}
+/* 1×1 の計測用画像は、枠の大きさに影響しないよう重ねて置く（タグ自体は変えない） */
+.ad-banner__code > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.ad-banner--side {
+  position: absolute;
+  top: 56px;
+  margin: 0;
+}

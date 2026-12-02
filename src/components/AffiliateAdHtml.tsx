@@ -5,6 +5,6 @@ import type { InternetOffer } from '../data/fixedCosts/internetOffers.ts'
  * 渡してよいのは、ソースコードに登録した A8.net の広告コードだけ（形式は npm run check で確認する）。
  * ユーザーの入力や外部から取得した HTML には使わない。
  */
-export function AffiliateAdHtml({ html }: { html: InternetOffer['affiliateHtml'] }) {
-  return <div className="affiliate-ad" dangerouslySetInnerHTML={{ __html: html }} />
+export function AffiliateAdHtml({ html, className = 'affiliate-ad' }: { html: InternetOffer['affiliateHtml']; className?: string }) {
+  return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />
 }

@@ -1,5 +1,6 @@
-import { Fragment, useEffect, useRef, useState, type MouseEvent, type RefObject } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, type MouseEvent, type RefObject } from 'react'
 import { AffiliateAdHtml } from '../components/AffiliateAdHtml.tsx'
+import { BannerSlot, type BannerEventName, type BannerEventParams } from '../components/BannerSlot.tsx'
 import { FixedCostCard } from '../components/FixedCostCard.tsx'
 import { Link } from '../components/Link.tsx'
 import { internetMeta, paidInternetMeta } from '../config/seo.ts'
@@ -11,8 +12,9 @@ import {
   type InternetDiagnosisType,
 } from '../data/fixedCosts/internetDiagnosis.ts'
 import { internetOfferCopy } from '../data/fixedCosts/internetOfferCopy.ts'
-import { internetOffers, paidLpOffers, type InternetOffer, type OfferConditions } from '../data/fixedCosts/internetOffers.ts'
-import { diagnoseInternet, selectInternetOfferGroups } from '../engine/internetDiagnosis.ts'
+import { internetOffers, paidLpOfferIds, paidLpOffers, type InternetOffer, type OfferConditions } from '../data/fixedCosts/internetOffers.ts'
+import { diagnoseInternet, isOfferCompatible, isOfferEligible, selectInternetOfferGroups } from '../engine/internetDiagnosis.ts'
+import { BANNER_MARGIN, selectBanners, type BannerSelection } from '../lib/banners.ts'
 import { trackInternet } from '../lib/internetEvents.ts'
 import { useSeo } from '../lib/seo.ts'
 
@@ -206,6 +208,57 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
   // 結果に出した案件は、下の「掲載中のサービス」には重ねて出さない（同じ広告を同時に2回表示しない）
   const listedOffers = selectAllOffers(offers).filter((o) => !resultOffers.some((r) => r.id === o.id))
 
+  // バナー広告：診断を始める前と結果だけ（質問の途中は出さない）。本文の幅は変えず、実測した余白に収まる素材だけを出す
+  const bannerPhase = finished ? 'result' : step === 0 ? 'entry' : null
+  const layout = useBannerLayout(bannerPhase)
+  const resultOfferKey = resultOffers.map((o) => o.id).join()
+  const banners = useMemo<BannerSelection>(() => {
+    if (!bannerPhase || !layout) return {}
+    return selectBanners({
+      category: 'internet',
+      page: paid ? 'paid' : 'organic',
+      phase: bannerPhase,
+      sideGutter: layout.sideGutter,
+      contentWidth: layout.contentWidth,
+      mobile: layout.mobile,
+      allowOfferIds: paid ? paidLpOfferIds : undefined,
+      // 結果カードと同じ案件のバナーは出さない
+      excludeOfferIds: resultOfferKey ? resultOfferKey.split(',') : [],
+      // 結果では、回答と明確に合わない案件（工事できないのに光回線など）や、条件の合わない案件のバナーも出さない
+      isOfferAllowed:
+        bannerPhase === 'result'
+          ? (id) => {
+              const o = internetOffers.find((x) => x.id === id)
+              return !!o && isOfferCompatible(o, answers) && isOfferEligible(o, conditions)
+            }
+          : undefined,
+    })
+  }, [bannerPhase, layout, paid, resultOfferKey, answers, conditions])
+  const sideBanners = (banners.side_left || banners.side_right) && layout && (
+    <>
+      {banners.side_left && (
+        <BannerSlot
+          key={`side_left-${banners.side_left.id}`}
+          creative={banners.side_left}
+          placement="side_left"
+          track={trackBanner}
+          className="ad-banner--side"
+          style={{ left: Math.max(BANNER_MARGIN / 2, (layout.sideGutter - banners.side_left.width) / 2) }}
+        />
+      )}
+      {banners.side_right && (
+        <BannerSlot
+          key={`side_right-${banners.side_right.id}`}
+          creative={banners.side_right}
+          placement="side_right"
+          track={trackBanner}
+          className="ad-banner--side"
+          style={{ right: Math.max(BANNER_MARGIN / 2, (layout.sideGutter - banners.side_right.width) / 2) }}
+        />
+      )}
+    </>
+  )
+
   return (
     <div className="inet">
       <div className="inet-crumb">
@@ -302,7 +355,11 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
           <a href="#diagnosis" className="inet-cta inet-intro__cta" onClick={startDiagnosis}>
             無料診断を始める<span aria-hidden="true">›</span>
           </a>
+          {banners.entry_inline && (
+            <BannerSlot key={`entry_inline-${banners.entry_inline.id}`} creative={banners.entry_inline} placement="entry_inline" track={trackBanner} />
+          )}
         </div>
+        {bannerPhase === 'entry' && sideBanners}
       </section>
 
       {/* 3. 質問と診断結果 */}
@@ -383,7 +440,11 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
               </div>
             )}
           </div>
+          {finished && banners.result_bottom && (
+            <BannerSlot key={`result_bottom-${banners.result_bottom.id}`} creative={banners.result_bottom} placement="result_bottom" track={trackBanner} />
+          )}
         </div>
+        {bannerPhase === 'result' && sideBanners}
       </section>
 
       {/* 4. 回線タイプ別の比較表（色とラベルの両方で区別する） */}
@@ -516,6 +577,60 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
       )}
     </div>
   )
+}
+
+/** バナーの計測。診断の種類・流入区分（広告専用ページでは paid_lp）は trackInternet が付ける */
+function trackBanner(name: BannerEventName, params: BannerEventParams) {
+  trackInternet(name, params)
+}
+
+/** スマホ（サイド枠なし・本文1枠まで）として扱う画面幅の上限 */
+const BANNER_MOBILE_MAX = 767
+
+interface BannerLayout {
+  sideGutter: number
+  contentWidth: number
+  mobile: boolean
+}
+
+/**
+ * バナーを置ける余白を実測する（本文の幅は変えない）。最初の表示（プリレンダリング）ではバナーを出さず、
+ * 表示後に測る。画面幅が変わっても、値が変わらなければ再描画しない
+ */
+function useBannerLayout(phase: 'entry' | 'result' | null): BannerLayout | null {
+  const [layout, setLayout] = useState<BannerLayout | null>(null)
+  useEffect(() => {
+    if (!phase) return
+    const measure = () => {
+      // サイド枠の余白は、ページ全体で最も広い本文（.inet-wrap）を基準にする。結果下部の幅は診断結果の本文で測る
+      const page = document.querySelector('.inet-intro .inet-wrap')
+      const body = document.querySelector(phase === 'result' ? '#diagnosis .inet-wrap' : '.inet-intro .inet-wrap')
+      if (!page || !body) return
+      const inner = (el: Element) => {
+        const r = el.getBoundingClientRect()
+        const s = getComputedStyle(el)
+        return { left: r.left + parseFloat(s.paddingLeft), right: r.right - parseFloat(s.paddingRight) }
+      }
+      const p = inner(page)
+      const b = inner(body)
+      const vw = document.documentElement.clientWidth
+      const next = {
+        sideGutter: Math.floor(Math.min(p.left, vw - p.right)),
+        contentWidth: Math.floor(b.right - b.left),
+        mobile: vw <= BANNER_MOBILE_MAX,
+      }
+      setLayout((prev) =>
+        prev && prev.sideGutter === next.sideGutter && prev.contentWidth === next.contentWidth && prev.mobile === next.mobile ? prev : next,
+      )
+    }
+    const frame = requestAnimationFrame(measure)
+    window.addEventListener('resize', measure)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('resize', measure)
+    }
+  }, [phase])
+  return phase ? layout : null
 }
 
 /** 公開中の案件すべて（広告コードが未登録のものは出さない）。並びは priority の高い順 */

@@ -3,6 +3,10 @@ import assert from 'node:assert/strict'
 import { electricityQuestions, prefectures, type ElectricityTypeId, type FixedCostAnswers } from '../src/data/fixedCosts/electricityDiagnosis.ts'
 import { electricityOffers, type ElectricityOffer } from '../src/data/fixedCosts/electricityOffers.ts'
 import { internetQuestions, internetTypeIds, type InternetAnswers, type InternetDiagnosisType } from '../src/data/fixedCosts/internetDiagnosis.ts'
+import { createHash } from 'node:crypto'
+import { bannerCreatives, bannerPrograms, type BannerPlacement } from '../src/data/banners/bannerCatalog.ts'
+import { selectBanners, type BannerContext } from '../src/lib/banners.ts'
+import { isOfferEligible } from '../src/engine/internetDiagnosis.ts'
 import { internetOfferCopy } from '../src/data/fixedCosts/internetOfferCopy.ts'
 import { internetOffers, paidLpOfferIds, paidLpOffers, type OfferConditions } from '../src/data/fixedCosts/internetOffers.ts'
 import { diagnoseInternet, isOfferCompatible, selectInternetOfferGroups } from '../src/engine/internetDiagnosis.ts'
@@ -285,3 +289,109 @@ for (const o of internetOffers) {
 }
 assert.deepEqual(Object.keys(internetOfferCopy).sort(), internetOffers.map((o) => o.id).sort())
 console.log('ネット回線の案件カード文言: OK')
+
+// バナー広告：素材データ（転記した広告コードの形式・ハッシュ・既存案件との一致）と、表示する枠の選び方
+/** 資料（banner-catalog.json）に記録された、転記した広告コードの SHA-256 */
+const bannerSha: Record<string, string> = {
+  'biglobe-hikari-006': 'd8e8fc3e047a7ed386f740fad256354de92e87ef527d73985f37e67b2fdabfea',
+  'biglobe-hikari-018': 'e07057fa489a22f8d8cd539f25293aa353672415a1f03ddd399fb21ac80d760c',
+  'biglobe-wimax-024': '98544e6f255480892fce79702478a91334833c6d964b0021608912f67e56899e',
+  'biglobe-wimax-074': '7cc495094c2024c2aa91240d71232968ff4335cd857cf65d593a8774cb3c39a2',
+  'au-next-004': '99b7a83c58f8551d2b48ed0bcbf618b646958a72e91e10b14e0f30a3b86f0106',
+  'au-next-006': 'def046c812ec2e93ce48a28b49fbdc80491657af99052972a774c7c831051201',
+  'otegaru-hikari-006': 'b6384e125520ec5e7bc88fc518ed956d40d2ed2a70488b46f79f1a05d74452f0',
+  'softbank-air-008': 'daf56b3c2acd87a354f909ede53bce386d940d5eeafc98eb64e839b7436b52c7',
+  'gmo-hikari-032': '3ecabe3d5419287efa870f6edf48e79405910e9ba864265804f5d2769c4449e6',
+  'gmo-wimax-192': '05dee09471c4d096206ed24df63626c169bc7151380a583d50dc716d851a33db',
+}
+assert.deepEqual(bannerCreatives.map((b) => b.id).sort(), Object.keys(bannerSha).sort())
+const a8matPrefix = (html: string) => html.match(/a8mat=([0-9A-Z]+\+[0-9A-Z]+\+[0-9A-Z]+)\+/)?.[1]
+for (const b of bannerCreatives) {
+  assert.equal(createHash('sha256').update(b.html).digest('hex'), bannerSha[b.id], `${b.id}: 広告コードが転記したものと一致しません`)
+  const m = b.html.match(
+    /^<a href="https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=([0-9A-Z+]+)" rel="nofollow">\n<img border="0" width="(\d+)" height="(\d+)" alt="" src="https:\/\/www\d+\.a8\.net\/svt\/bgt\?aid=\d+&wid=001&eno=01&mid=(s\d{14})(\d{3})000&mc=1"><\/a>\n<img border="0" width="1" height="1" src="https:\/\/www\d+\.a8\.net\/0\.gif\?a8mat=([0-9A-Z+]+)" alt="">$/,
+  )
+  assert.ok(m, `${b.id}: A8.net のバナー広告コードの形式ではありません`)
+  const [, mat, w, h, programId, materialId, pixelMat] = m
+  assert.equal(mat, pixelMat, `${b.id}: リンクと計測用画像の a8mat が違います`)
+  assert.deepEqual([Number(w), Number(h), programId, materialId], [b.width, b.height, b.programId, b.materialId], b.id)
+  assert.equal(b.id, `${b.id.slice(0, -4)}-${b.materialId}`)
+  // 既存の案件（承認済みのテキスト広告）と同じプログラム：a8mat の先頭3つが一致する
+  const offer = internetOffers.find((o) => o.id === b.offerId)
+  assert.ok(offer && a8matPrefix(offer.affiliateHtml) === a8matPrefix(b.html), `${b.id}: 既存の案件 ${b.offerId} とプログラムが一致しません`)
+  // 有料流入専用ページ：GMO の2案件は不可。有効にできるのは許可リストの案件だけ
+  if (b.paidEnabled) assert.ok(paidLpOfferIds.includes(b.offerId) && !b.offerId.startsWith('gmo-'), b.id)
+  if (!b.organicEnabled || !b.paidEnabled) assert.ok(b.organicEnabled || b.holdReason, `${b.id}: 無効の理由を記録してください`)
+}
+assert.equal(new Set(bannerCreatives.map((b) => b.id)).size, bannerCreatives.length)
+for (const id of ['gmo-hikari', 'gmo-wimax']) assert.equal(bannerPrograms[id].paid, false)
+
+// 表示する枠：画面幅・ページ・診断の段階ごと
+const bannerLayouts = [
+  { name: '320', sideGutter: 16, contentWidth: 288, mobile: true },
+  { name: '390', sideGutter: 16, contentWidth: 358, mobile: true },
+  { name: '768', sideGutter: 24, contentWidth: 720, mobile: false },
+  { name: '1280', sideGutter: 124, contentWidth: 952, mobile: false },
+  { name: '1440', sideGutter: 204, contentWidth: 952, mobile: false },
+  { name: '1920', sideGutter: 444, contentWidth: 952, mobile: false },
+]
+const bannerSummary: string[] = []
+for (const page of ['organic', 'paid'] as const) {
+  for (const layout of bannerLayouts) {
+    for (const phase of ['entry', 'result'] as const) {
+      const ctx: BannerContext = { category: 'internet', page, phase, ...layout, allowOfferIds: page === 'paid' ? paidLpOfferIds : undefined }
+      const sel = selectBanners(ctx)
+      const placed = Object.entries(sel) as [BannerPlacement, (typeof bannerCreatives)[number]][]
+      assert.ok(placed.length <= (layout.mobile ? 1 : 3))
+      assert.equal(new Set(placed.map(([, c]) => c.offerId)).size, placed.length, '同じ案件のバナーが重複しています')
+      for (const [placement, c] of placed) {
+        assert.ok(page === 'paid' ? c.paidEnabled && paidLpOfferIds.includes(c.offerId) : c.organicEnabled, c.id)
+        if (placement.startsWith('side')) assert.ok(!layout.mobile && layout.sideGutter >= c.width + 16, `${c.id} ${layout.name}`)
+        else assert.ok(layout.contentWidth >= c.width, `${c.id} ${layout.name}`)
+        if (layout.mobile) assert.ok(c.width === 300 && c.height === 250 && placement === 'result_bottom', `${c.id} ${layout.name}`)
+      }
+      if (page === 'paid') assert.equal(placed.length, 0, '有料流入専用ページのバナーは、掲載条件の確認まで表示しません')
+      bannerSummary.push(`${page}/${layout.name}/${phase}:${placed.map(([p, c]) => `${p}=${c.id}`).join('+') || '-'}`)
+    }
+  }
+}
+// 全回答パターン×任意条件で、結果下部・サイドのバナーが結果カードの案件と重ならず、回答と明確に合わない案件を出さない
+let bannerChecked = 0
+const walkBanners = (values: string[]) => {
+  const q = internetQuestions[values.length]
+  if (q) {
+    for (const o of q.options) walkBanners([...values, o.id])
+    return
+  }
+  const answers = Object.fromEntries(internetQuestions.map((qq, i) => [qq.id, values[i]])) as InternetAnswers
+  const { type } = diagnoseInternet(answers)
+  for (const conditions of conditionsList) {
+    for (const [page, offers] of [['organic', internetOffers], ['paid', paidLpOffers]] as const) {
+      const { matched, alternatives } = selectInternetOfferGroups(offers, type, answers, conditions)
+      const shown = [...matched, ...alternatives].map((o) => o.id)
+      for (const layout of [bannerLayouts[1], bannerLayouts[5]]) {
+        const sel = selectBanners({
+          category: 'internet',
+          page,
+          phase: 'result',
+          ...layout,
+          allowOfferIds: page === 'paid' ? paidLpOfferIds : undefined,
+          excludeOfferIds: shown,
+          isOfferAllowed: (id) => {
+            const o = internetOffers.find((x) => x.id === id)!
+            return isOfferCompatible(o, answers) && isOfferEligible(o, conditions)
+          },
+        })
+        for (const c of Object.values(sel)) {
+          assert.ok(!shown.includes(c.offerId), `${c.id}: 結果カードと同じ案件`)
+          assert.ok(isOfferCompatible(internetOffers.find((x) => x.id === c.offerId)!, answers), `${c.id}: 回答と合わない案件`)
+          if (page === 'paid') assert.fail('有料流入専用ページにバナー')
+        }
+        bannerChecked++
+      }
+    }
+  }
+}
+walkBanners([])
+console.log(`バナー広告: OK（素材${bannerCreatives.length}件、自然検索で有効 ${bannerCreatives.filter((b) => b.organicEnabled).length}件、広告専用ページで有効 ${bannerCreatives.filter((b) => b.paidEnabled).length}件、結果の組み合わせ ${bannerChecked}通り）`)
+console.log('バナーの枠: ' + bannerSummary.join(' '))

@@ -1,0 +1,94 @@
+import {
+  bannerCreatives,
+  bannerPlacements,
+  bannerPriority,
+  bannerPrograms,
+  type BannerCategory,
+  type BannerCreative,
+  type BannerPlacement,
+} from '../data/banners/bannerCatalog.ts'
+
+/** バナーの左右・上下に空ける最小の余白（px） */
+export const BANNER_MARGIN = 16
+
+export interface BannerContext {
+  category: BannerCategory
+  /** organic: 自然検索用ページ / paid: 有料広告からの流入専用ページ */
+  page: 'organic' | 'paid'
+  /** entry: 診断を始める前 / result: 診断結果。質問の途中ではバナーを出さない */
+  phase: 'entry' | 'result'
+  /** 中央の本文の左右それぞれの余白（実測。本文の幅は縮めない） */
+  sideGutter: number
+  /** 本文の中で使える幅（実測） */
+  contentWidth: number
+  /** スマホ表示（サイド枠なし・本文1枠まで） */
+  mobile: boolean
+  /** 表示してよい案件（ページの許可リスト）。undefined なら制限なし */
+  allowOfferIds?: readonly string[]
+  /** 同じページに出さない案件（診断結果カードの案件など） */
+  excludeOfferIds?: readonly string[]
+  /** 案件ごとの追加条件（回答と明確に合わない案件を除くなど）。false の案件は出さない */
+  isOfferAllowed?: (offerId: string) => boolean
+}
+
+export type BannerSelection = Partial<Record<BannerPlacement, BannerCreative>>
+
+const rank = (c: BannerCreative) => {
+  const i = bannerPriority.indexOf(c.id)
+  return i < 0 ? bannerPriority.length : i
+}
+
+/** ページ区分・素材・案件・掲載場所のスイッチがすべて有効で、条件に合う素材（優先順） */
+export function eligibleBanners(ctx: BannerContext, placement: BannerPlacement): BannerCreative[] {
+  if (!bannerPlacements[placement][ctx.page]) return []
+  return bannerCreatives
+    .filter((c) => c.category === ctx.category)
+    .filter((c) => (ctx.page === 'paid' ? c.paidEnabled : c.organicEnabled))
+    .filter((c) => bannerPrograms[c.offerId]?.[ctx.page] === true)
+    .filter((c) => !ctx.allowOfferIds || ctx.allowOfferIds.includes(c.offerId))
+    .filter((c) => !ctx.excludeOfferIds?.includes(c.offerId))
+    .filter((c) => !ctx.isOfferAllowed || ctx.isOfferAllowed(c.offerId))
+    .sort((a, b) => rank(a) - rank(b))
+}
+
+/** 枠ごとに置ける素材サイズ（大きい順）。置けない枠は空配列 */
+function sizesFor(ctx: BannerContext, placement: BannerPlacement): [number, number][] {
+  if (placement === 'side_left' || placement === 'side_right') {
+    if (ctx.mobile) return []
+    return ([[300, 250], [120, 120]] as [number, number][]).filter(([w]) => ctx.sideGutter >= w + BANNER_MARGIN)
+  }
+  if (placement === 'entry_inline') return ctx.phase === 'entry' && !ctx.mobile ? ([[468, 60]] as [number, number][]).filter(([w]) => ctx.contentWidth >= w) : []
+  // result_bottom：PC は 660×533 か 300×250、スマホは 300×250 が収まる場合だけ（縮小しない）
+  if (ctx.phase !== 'result') return []
+  const sizes: [number, number][] = ctx.mobile ? [[300, 250]] : [[660, 533], [300, 250]]
+  return sizes.filter(([w]) => ctx.contentWidth >= w)
+}
+
+/**
+ * 表示するバナーを選ぶ。同じ素材・同じ案件は同時に1つだけ。PC は最大3枠、スマホは最大1枠。
+ * 結果下部 → 入口の本文 → 左 → 右の順に、優先順の素材から決める（固定順。時間で入れ替えない）
+ */
+export function selectBanners(ctx: BannerContext): BannerSelection {
+  const order: BannerPlacement[] = ['result_bottom', 'entry_inline', 'side_left', 'side_right']
+  const max = ctx.mobile ? 1 : 3
+  const used = new Set<string>()
+  const selection: BannerSelection = {}
+  let count = 0
+  for (const placement of order) {
+    if (count >= max) break
+    const sizes = sizesFor(ctx, placement)
+    if (!sizes.length) continue
+    const candidates = eligibleBanners(ctx, placement).filter((c) => !used.has(c.offerId))
+    const pick = sizes.map(([w, h]) => candidates.find((c) => c.width === w && c.height === h)).find(Boolean)
+    if (!pick) continue
+    selection[placement] = pick
+    used.add(pick.offerId)
+    count++
+  }
+  // 左右のどちらか一方だけになったときは、見た目の釣り合いのため両方とも出さない
+  if (!!selection.side_left !== !!selection.side_right) {
+    delete selection.side_left
+    delete selection.side_right
+  }
+  return selection
+}

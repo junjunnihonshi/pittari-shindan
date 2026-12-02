@@ -1,0 +1,219 @@
+/**
+ * バナー広告（A8.net）の素材データ。表示する枠・順番の判定は src/lib/banners.ts。
+ * html は A8.net の管理画面の広告コード（通常広告用）を転記したもの。一文字も変えずに出力する（リンク・画像・計測用画像・属性を改変しない）。
+ * 公開の切り替えは3段階：素材（organicEnabled / paidEnabled）・案件（bannerPrograms）・掲載場所（bannerPlacements）。すべて true のときだけ表示する。
+ * クリック率・EPC などの数値は利用者に見せないため、ここには持たない。
+ */
+export type BannerCategory = 'internet'
+export type BannerPlacement = 'side_left' | 'side_right' | 'entry_inline' | 'result_bottom'
+
+export interface BannerCreative {
+  /** 案件キーと素材IDを合わせた一意のID */
+  id: string
+  /** 既存の案件ID（internetOffers の id）。同じ案件のバナーを同時に出さない判定にも使う */
+  offerId: string
+  category: BannerCategory
+  /** A8.net のプログラムID（広告コードの mid の先頭と一致する） */
+  programId: string
+  /** A8.net の素材ID（案件の中でだけ一意） */
+  materialId: string
+  width: number
+  height: number
+  html: string
+  /** 自然検索用ページで表示してよい（掲載条件を確認済み） */
+  organicEnabled: boolean
+  /** 有料広告からの流入専用ページで表示してよい（有料流入・バナー掲載の条件を確認済み） */
+  paidEnabled: boolean
+  /** 無効にしている理由（管理用。画面には出さない） */
+  holdReason?: string
+}
+
+export const bannerCreatives: BannerCreative[] = [
+  {
+    id: 'biglobe-hikari-006',
+    offerId: 'biglobe',
+    category: 'internet',
+    programId: 's00000000040016',
+    materialId: '006',
+    width: 300,
+    height: 250,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIGAZ+1SBLE+B4+2NAN35" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www20.a8.net/svt/bgt?aid=261201419003&wid=001&eno=01&mid=s00000000040016006000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIGAZ+1SBLE+B4+2NAN35" alt="">`,
+    organicEnabled: true,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+  },
+  {
+    id: 'biglobe-hikari-018',
+    offerId: 'biglobe',
+    category: 'internet',
+    programId: 's00000000040016',
+    materialId: '018',
+    width: 660,
+    height: 533,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIGAZ+1SBLE+B4+2ND7OH" rel="nofollow">
+<img border="0" width="660" height="533" alt="" src="https://www20.a8.net/svt/bgt?aid=261201419003&wid=001&eno=01&mid=s00000000040016018000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIGAZ+1SBLE+B4+2ND7OH" alt="">`,
+    organicEnabled: true,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+  },
+  {
+    id: 'biglobe-wimax-024',
+    offerId: 'biglobe-wimax',
+    category: 'internet',
+    programId: 's00000000040014',
+    materialId: '024',
+    width: 120,
+    height: 120,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+18NJ5E+B4+2BHTVL" rel="nofollow">
+<img border="0" width="120" height="120" alt="" src="https://www26.a8.net/svt/bgt?aid=261202444075&wid=001&eno=01&mid=s00000000040014024000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIH3G+18NJ5E+B4+2BHTVL" alt="">`,
+    organicEnabled: true,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+  },
+  {
+    id: 'biglobe-wimax-074',
+    offerId: 'biglobe-wimax',
+    category: 'internet',
+    programId: 's00000000040014',
+    materialId: '074',
+    width: 300,
+    height: 250,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+18NJ5E+B4+2BSJOH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261202444075&wid=001&eno=01&mid=s00000000040014074000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIH3G+18NJ5E+B4+2BSJOH" alt="">`,
+    organicEnabled: true,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+  },
+  {
+    id: 'au-next-004',
+    offerId: 'au-hikari',
+    category: 'internet',
+    programId: 's00000014546021',
+    materialId: '004',
+    width: 468,
+    height: 60,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+51L8AA+348K+3H1VWH" rel="nofollow">
+<img border="0" width="468" height="60" alt="" src="https://www27.a8.net/svt/bgt?aid=261202444305&wid=001&eno=01&mid=s00000014546021004000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIH3G+51L8AA+348K+3H1VWH" alt="">`,
+    organicEnabled: false,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+    holdReason: '結果カードでは au・UQ mobile 利用者だけに表示する案件のため。バナー枠では携帯会社の条件を判定できないので保留',
+  },
+  {
+    id: 'au-next-006',
+    offerId: 'au-hikari',
+    category: 'internet',
+    programId: 's00000014546021',
+    materialId: '006',
+    width: 300,
+    height: 250,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+51L8AA+348K+3H2BC1" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www22.a8.net/svt/bgt?aid=261202444305&wid=001&eno=01&mid=s00000014546021006000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIH3G+51L8AA+348K+3H2BC1" alt="">`,
+    organicEnabled: false,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+    holdReason: '結果カードでは au・UQ mobile 利用者だけに表示する案件のため。バナー枠では携帯会社の条件を判定できないので保留',
+  },
+  {
+    id: 'otegaru-hikari-006',
+    offerId: 'otegaru',
+    category: 'internet',
+    programId: 's00000022354001',
+    materialId: '006',
+    width: 300,
+    height: 250,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+2Z61O2+4SHG+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=261202444180&wid=001&eno=01&mid=s00000022354001006000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIH3G+2Z61O2+4SHG+5ZMCH" alt="">`,
+    organicEnabled: true,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+  },
+  {
+    id: 'softbank-air-008',
+    offerId: 'softbank-air',
+    category: 'internet',
+    programId: 's00000017059003',
+    materialId: '008',
+    width: 300,
+    height: 250,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIGAZ+28YZ1U+3NMM+HWPVL" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www23.a8.net/svt/bgt?aid=261201419136&wid=001&eno=01&mid=s00000017059003008000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIGAZ+28YZ1U+3NMM+HWPVL" alt="">`,
+    organicEnabled: true,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+  },
+  {
+    id: 'gmo-hikari-032',
+    offerId: 'gmo-hikari',
+    category: 'internet',
+    programId: 's00000000018040',
+    materialId: '032',
+    width: 300,
+    height: 250,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIGAZ+1ELV76+50+6MC8W1" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=261201419085&wid=001&eno=01&mid=s00000000018040032000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIGAZ+1ELV76+50+6MC8W1" alt="">`,
+    organicEnabled: false,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+    holdReason: '素材の商品が「とくとくBB光 mini」で、既存の GMO光アクセス案件と商品・適用条件の一致を確認できていないため保留',
+  },
+  {
+    id: 'gmo-wimax-192',
+    offerId: 'gmo-wimax',
+    category: 'internet',
+    programId: 's00000000018021',
+    materialId: '192',
+    width: 300,
+    height: 250,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIGAZ+1KK78Y+50+3I66IP" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261201419095&wid=001&eno=01&mid=s00000000018021192000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIGAZ+1KK78Y+50+3I66IP" alt="">`,
+    organicEnabled: true,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+  },
+]
+
+/** 案件ごとの公開スイッチ（素材が有効でも、ここが false なら出さない） */
+export const bannerPrograms: Record<string, { organic: boolean; paid: boolean }> = {
+  biglobe: { organic: true, paid: false },
+  'biglobe-wimax': { organic: true, paid: false },
+  'au-hikari': { organic: false, paid: false },
+  otegaru: { organic: true, paid: false },
+  'softbank-air': { organic: true, paid: false },
+  // GMO の2案件は有料広告からの流入専用ページに出さない（リスティング広告 NG）
+  'gmo-hikari': { organic: false, paid: false },
+  'gmo-wimax': { organic: true, paid: false },
+}
+
+/** 掲載場所ごとの公開スイッチ */
+export const bannerPlacements: Record<BannerPlacement, { organic: boolean; paid: boolean }> = {
+  side_left: { organic: true, paid: true },
+  side_right: { organic: true, paid: true },
+  entry_inline: { organic: true, paid: true },
+  result_bottom: { organic: true, paid: true },
+}
+
+/** 枠ごとに試す素材の順番（固定。表示のたびに入れ替えない）。許可・条件の確認が先で、この順は同じ条件のときだけ効く */
+export const bannerPriority: string[] = [
+  'biglobe-hikari-018',
+  'gmo-hikari-032',
+  'biglobe-wimax-074',
+  'otegaru-hikari-006',
+  'biglobe-hikari-006',
+  'softbank-air-008',
+  'au-next-006',
+  'gmo-wimax-192',
+  'biglobe-wimax-024',
+  'au-next-004',
+]
