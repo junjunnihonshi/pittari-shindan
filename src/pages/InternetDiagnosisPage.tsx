@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState, type MouseEvent, type RefObject 
 import { AffiliateAdHtml } from '../components/AffiliateAdHtml.tsx'
 import { FixedCostCard } from '../components/FixedCostCard.tsx'
 import { Link } from '../components/Link.tsx'
-import { internetMeta } from '../config/seo.ts'
+import { internetMeta, paidInternetMeta } from '../config/seo.ts'
 import { fixedCostCategories, internetPath } from '../data/fixedCosts/categories.ts'
 import {
   internetQuestions as questions,
@@ -10,7 +10,7 @@ import {
   type InternetAnswers,
   type InternetDiagnosisType,
 } from '../data/fixedCosts/internetDiagnosis.ts'
-import { internetOffers, type InternetOffer, type OfferConditions } from '../data/fixedCosts/internetOffers.ts'
+import { internetOffers, paidLpOffers, type InternetOffer, type OfferConditions } from '../data/fixedCosts/internetOffers.ts'
 import { diagnoseInternet, selectInternetOfferGroups } from '../engine/internetDiagnosis.ts'
 import { trackInternet } from '../lib/internetEvents.ts'
 import { useSeo } from '../lib/seo.ts'
@@ -113,8 +113,10 @@ function jumpTo(e: MouseEvent<HTMLAnchorElement>) {
   if (scrollToId(e.currentTarget.hash.slice(1))) e.preventDefault()
 }
 
-export function InternetDiagnosisPage() {
-  useSeo(internetMeta)
+/** paid: 有料広告からの流入専用ページ（/lp/internet/）。許可リストの案件だけを表示する */
+export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
+  useSeo(paid ? paidInternetMeta : internetMeta)
+  const offers = paid ? paidLpOffers : internetOffers
   /** 表示中の質問番号（0始まり）。質問数と同じになったら結果を表示する */
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<InternetAnswers>({})
@@ -130,7 +132,7 @@ export function InternetDiagnosisPage() {
 
   const finished = step >= questions.length
   const result = finished ? diagnoseInternet(answers) : null
-  const groups = result ? selectInternetOfferGroups(internetOffers, result.type, answers, conditions) : { matched: [], alternatives: [] }
+  const groups = result ? selectInternetOfferGroups(offers, result.type, answers, conditions) : { matched: [], alternatives: [] }
   const resultOffers = [...groups.matched, ...groups.alternatives]
 
   // 質問・結果が切り替わったら、見出しにフォーカスして診断エリアの先頭を見せる（最初の表示では動かさない）
@@ -187,7 +189,7 @@ export function InternetDiagnosisPage() {
   }
 
   // 結果に出した案件は、下の「掲載中のサービス」には重ねて出さない（同じ広告を同時に2回表示しない）
-  const listedOffers = selectAllOffers().filter((o) => !resultOffers.some((r) => r.id === o.id))
+  const listedOffers = selectAllOffers(offers).filter((o) => !resultOffers.some((r) => r.id === o.id))
 
   return (
     <div className="inet">
@@ -491,8 +493,8 @@ export function InternetDiagnosisPage() {
 }
 
 /** 公開中の案件すべて（広告コードが未登録のものは出さない）。並びは priority の高い順 */
-function selectAllOffers(): InternetOffer[] {
-  return internetOffers.filter((o) => o.enabled && o.affiliateHtml !== '').sort((a, b) => b.priority - a.priority)
+function selectAllOffers(offers: InternetOffer[]): InternetOffer[] {
+  return offers.filter((o) => o.enabled && o.affiliateHtml !== '').sort((a, b) => b.priority - a.priority)
 }
 
 interface InternetResultProps {

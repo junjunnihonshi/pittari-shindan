@@ -202,14 +202,15 @@ export const internetOffers: InternetOffer[] = [
 <img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIH3G+D15LGY+348K+2Z68LU" alt="">`,
     enabled: true,
     priority: 46,
-    description: '九州で提供されている光回線の候補です。提供エリアや建物条件、最新の料金・特典はリンク先で確認してください。',
-    labels: ['光回線', '九州エリア'],
+    description:
+      '九州7県（福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島）の一部地域が提供対象の光回線の候補です。お住まいが対象か、建物条件、最新の料金・特典はリンク先で確認してください。',
+    labels: ['光回線', '九州7県の一部地域'],
     points: ['九州にお住まいの方', '地域の光回線も比較したい方'],
     compare: {
       line: '光回線',
       construction: '必要な場合あり',
       usage: '自宅',
-      check: '提供エリア（九州）・月額料金・工事条件',
+      check: '提供エリア（九州7県の一部地域）・月額料金・工事条件',
     },
     requiresConstruction: true,
     portable: false,
@@ -320,3 +321,21 @@ export const internetOffers: InternetOffer[] = [
     lowCapacity: true,
   },
 ]
+
+/**
+ * 有料広告からの流入専用ページ（/lp/internet/）で表示してよい案件（許可リスト）。
+ * リスティング広告 NG の案件（GMO光アクセス・GMOとくとくBB WiMAX）は入れない。新しい案件は確認してから追加する。
+ */
+export const paidLpOfferIds: readonly string[] = [
+  'biglobe',
+  'softbank-air',
+  'au-hikari',
+  'nifty',
+  'bbiq',
+  'softbank-hikari',
+  'mec',
+  'otegaru',
+  'biglobe-wimax',
+  'monster-mobile',
+]
+export const paidLpOffers = internetOffers.filter((offer) => paidLpOfferIds.includes(offer.id))

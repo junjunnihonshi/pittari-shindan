@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { electricityQuestions, prefectures, type ElectricityTypeId, type FixedCostAnswers } from '../src/data/fixedCosts/electricityDiagnosis.ts'
 import { electricityOffers, type ElectricityOffer } from '../src/data/fixedCosts/electricityOffers.ts'
 import { internetQuestions, internetTypeIds, type InternetAnswers, type InternetDiagnosisType } from '../src/data/fixedCosts/internetDiagnosis.ts'
-import { internetOffers, type OfferConditions } from '../src/data/fixedCosts/internetOffers.ts'
+import { internetOffers, paidLpOfferIds, paidLpOffers, type OfferConditions } from '../src/data/fixedCosts/internetOffers.ts'
 import { diagnoseInternet, isOfferCompatible, selectInternetOfferGroups } from '../src/engine/internetDiagnosis.ts'
 import { diagnoseElectricity, getPriority, selectElectricityOffers } from '../src/engine/fixedCostDiagnosis.ts'
 
@@ -246,3 +246,32 @@ console.log(
   `固定費診断（ネット回線）のロジック確認: OK（回答パターン${patterns}通り×任意条件${conditionsList.length}通り、条件なしで案件1件 ${shownCount[1]}通り・2件 ${shownCount[2]}通り）`,
 )
 console.log(`案件別の表示パターン数（条件なし / 任意条件あり）: ${[...perOffer].map(([id, [a, b]]) => `${id} ${a}/${b}`).join(', ')}`)
+
+// 有料広告専用ページ（/lp/internet/）：許可リストの10案件だけ。リスティング広告NGの案件は、どの回答・条件でも出さない
+assert.deepEqual([...paidLpOfferIds].sort(), a8Codes.map(([id]) => id).filter((id) => id !== 'gmo-hikari' && id !== 'gmo-wimax').sort())
+assert.deepEqual(paidLpOffers.map((o) => o.id).sort(), [...paidLpOfferIds].sort())
+const paidShown = [0, 0, 0]
+const paidReach = new Set<string>()
+const walkPaid = (values: string[]) => {
+  const q = internetQuestions[values.length]
+  if (q) {
+    for (const o of q.options) walkPaid([...values, o.id])
+    return
+  }
+  const answers = Object.fromEntries(internetQuestions.map((qq, i) => [qq.id, values[i]])) as InternetAnswers
+  const { type } = diagnoseInternet(answers)
+  for (const [ci, conditions] of conditionsList.entries()) {
+    const { matched, alternatives } = selectInternetOfferGroups(paidLpOffers, type, answers, conditions)
+    const shown = [...matched, ...alternatives]
+    assert.ok(shown.length >= 1 && shown.length <= 2, values.join())
+    if (ci === 0) paidShown[shown.length]++
+    for (const o of shown) {
+      assert.ok(paidLpOfferIds.includes(o.id) && !o.id.startsWith('gmo-'), o.id)
+      assert.ok(isOfferCompatible(o, answers), o.id)
+      paidReach.add(o.id)
+    }
+  }
+}
+walkPaid([])
+assert.equal(paidReach.size, paidLpOfferIds.length)
+console.log(`有料広告専用ページ: OK（案件${paidLpOfferIds.length}件、条件なしで1件 ${paidShown[1]}通り・2件 ${paidShown[2]}通り、NG案件の表示 0）`)

@@ -17,7 +17,9 @@ import { AboutPage, AdsPage, ContactPage, DisclaimerPage, PrivacyPage } from './
 const staticRoutes: Record<string, () => ReactNode> = {
   '/': () => <HomePage />,
   '/diagnosis/electricity': () => <ElectricityDiagnosisPage />,
-  '/diagnosis/internet': () => <InternetDiagnosisPage />,
+  '/diagnosis/internet': () => <InternetDiagnosisPage key="organic" />,
+  // 有料広告からの流入専用（掲載する案件を許可リストで限定する）
+  '/lp/internet': () => <InternetDiagnosisPage key="paid" paid />,
   '/diagnosis': () => <ProductDiagnosisListPage />,
   '/about': () => <AboutPage />,
   '/privacy': () => <PrivacyPage />,

@@ -11,6 +11,8 @@ export interface FixedCostCategory {
 
 export const electricityPath = '/diagnosis/electricity/'
 export const internetPath = '/diagnosis/internet/'
+/** 有料広告からの流入専用のネット回線診断（noindex・sitemap 対象外。自然検索用ページへはリンクしない） */
+export const paidInternetPath = '/lp/internet/'
 
 export const fixedCostCategories: FixedCostCategory[] = [
   {

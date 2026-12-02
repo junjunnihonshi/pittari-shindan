@@ -1,3 +1,4 @@
+import { paidInternetPath } from '../data/fixedCosts/categories.ts'
 import { trackEvent } from './analytics.ts'
 
 /**
@@ -15,5 +16,7 @@ export interface InternetEventParams {
 }
 
 export function trackInternet(name: InternetEventName, params: InternetEventParams = {}) {
-  trackEvent(name, { diagnosis_kind: 'internet', ...params })
+  // 有料広告からの流入専用ページでは、流入区分 traffic_type: 'paid_lp' を加える（自然検索用ページの送信内容は変えない）
+  const paid = typeof location !== 'undefined' && location.pathname.startsWith(paidInternetPath)
+  trackEvent(name, { diagnosis_kind: 'internet', ...params, ...(paid ? { traffic_type: 'paid_lp' } : {}) })
 }
