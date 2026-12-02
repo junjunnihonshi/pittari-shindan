@@ -4,7 +4,14 @@ import { FixedCostCard } from '../components/FixedCostCard.tsx'
 import { Icon, type IconName } from '../components/Icon.tsx'
 import { Link } from '../components/Link.tsx'
 import { ProgressBar } from '../components/ProgressBar.tsx'
-import { FiberIllustration, HomeRouterIllustration, MobileWifiIllustration } from '../components/SiteIllustrations.tsx'
+import {
+  ChecklistIllustration,
+  FiberIllustration,
+  HomeRouterIllustration,
+  InternetHeroIllustration,
+  MobileWifiIllustration,
+  PreparingIllustration,
+} from '../components/SiteIllustrations.tsx'
 import { internetMeta } from '../config/seo.ts'
 import { fixedCostCategories, internetPath } from '../data/fixedCosts/categories.ts'
 import {
@@ -17,12 +24,13 @@ import { internetOffers, type InternetOffer } from '../data/fixedCosts/internetO
 import { diagnoseInternet, selectInternetOffers } from '../engine/internetDiagnosis.ts'
 import { useSeo } from '../lib/seo.ts'
 
-const illustrations: Record<InternetDiagnosisType, () => React.JSX.Element> = {
-  'speed-fiber': FiberIllustration,
-  'balanced-fiber': FiberIllustration,
-  'cost-fiber': FiberIllustration,
-  'home-router': HomeRouterIllustration,
-  'mobile-wifi': MobileWifiIllustration,
+/** タイプごとの見た目（判定には使わない） */
+const typeVisuals: Record<InternetDiagnosisType, { Illustration: () => React.JSX.Element; icon: IconName; focus?: string }> = {
+  'speed-fiber': { Illustration: FiberIllustration, icon: 'gauge', focus: '通信速度' },
+  'balanced-fiber': { Illustration: FiberIllustration, icon: 'wifi' },
+  'cost-fiber': { Illustration: FiberIllustration, icon: 'yen', focus: '月額料金' },
+  'home-router': { Illustration: HomeRouterIllustration, icon: 'home', focus: 'エリア・利用環境' },
+  'mobile-wifi': { Illustration: MobileWifiIllustration, icon: 'phone', focus: 'エリア・利用環境' },
 }
 
 /** 比較するときの見方。料金や速度の数値は変わりやすいため書かない */
@@ -100,10 +108,9 @@ export function InternetDiagnosisPage() {
         ) : (
           <header className="net-intro">
             <div className="net-intro__text">
-              {/* 下の見出しと同じ文言のため、読み上げは見出しだけにする */}
-              <p className="net-intro__label" aria-hidden="true">
+              <p className="net-intro__label">
                 <Icon name="wifi" size={16} />
-                ネット回線ピッタリ診断
+                回線タイプを診断
               </p>
               <h1>
                 <span className="phrase">ネット回線</span>
@@ -129,20 +136,14 @@ export function InternetDiagnosisPage() {
                 </li>
               </ul>
             </div>
-            <ul className="net-intro__visual" aria-label="診断でわかる回線の種類">
-              <li>
-                <FiberIllustration />
-                光回線
-              </li>
-              <li>
-                <HomeRouterIllustration />
-                ホームルーター
-              </li>
-              <li>
-                <MobileWifiIllustration />
-                モバイルWi-Fi
-              </li>
-            </ul>
+            <div className="net-intro__visual">
+              <InternetHeroIllustration />
+              <ul className="net-intro__types" aria-label="診断でわかる回線の種類">
+                <li>光回線</li>
+                <li>ホームルーター</li>
+                <li>モバイルWi-Fi</li>
+              </ul>
+            </div>
           </header>
         )}
 
@@ -231,7 +232,7 @@ function InternetResult({ answers, headingRef, onRestart }: InternetResultProps)
   const { type, reasons } = diagnoseInternet(answers)
   const { line, lead, label, description, features, checkPoints } = internetTypes[type]
   const offers = selectInternetOffers(internetOffers, type)
-  const Illustration = illustrations[type]
+  const { Illustration, icon, focus } = typeVisuals[type]
 
   return (
     <>
@@ -257,8 +258,12 @@ function InternetResult({ answers, headingRef, onRestart }: InternetResultProps)
             ))}
           </p>
           {offers.length > 0 && (
-            <a href="#internet-offers" className="button button--primary net-hero__jump" onClick={jumpTo}>
-              条件に合うサービスを見る
+            <a href="#internet-offers" className="net-hero__jump" onClick={jumpTo}>
+              <span className="net-hero__jump-count">掲載中 {offers.length}件</span>
+              <span className="net-hero__jump-label">条件に合うサービスを見る</span>
+              <span className="net-hero__jump-icon" aria-hidden="true">
+                <Icon name="arrow" size={18} />
+              </span>
             </a>
           )}
         </div>
@@ -266,6 +271,9 @@ function InternetResult({ answers, headingRef, onRestart }: InternetResultProps)
 
       <div className="net-summary">
         <section className="net-type" aria-labelledby="net-type-title">
+          <span className="net-type__emblem" aria-hidden="true">
+            <Icon name={icon} size={30} />
+          </span>
           <h3 id="net-type-title" className="net-type__name">
             <span className="net-type__you">あなたは</span>
             {label.map((phrase, i) => (
@@ -277,7 +285,7 @@ function InternetResult({ answers, headingRef, onRestart }: InternetResultProps)
             ))}
           </h3>
           <p>{description}</p>
-          <ul className="net-chips" aria-label="このタイプの特徴">
+          <ul className="net-pills" aria-label="このタイプの特徴">
             {features.map((f) => (
               <li key={f}>{f}</li>
             ))}
@@ -304,7 +312,7 @@ function InternetResult({ answers, headingRef, onRestart }: InternetResultProps)
         </section>
       </div>
 
-      <section className="net-section" aria-labelledby="net-axes-title">
+      <section className="net-axes-section" aria-labelledby="net-axes-title">
         <h3 id="net-axes-title" className="net-heading">
           <span>
             <span className="phrase">このタイプで比較したい</span>
@@ -313,14 +321,13 @@ function InternetResult({ answers, headingRef, onRestart }: InternetResultProps)
         </h3>
         <ul className="net-axes">
           {compareAxes.map((a) => (
-            <li key={a.title}>
+            <li key={a.title} className={a.title === focus ? 'is-focus' : undefined}>
               <span className="net-axes__icon">
-                <Icon name={a.icon} size={26} />
+                <Icon name={a.icon} size={28} />
               </span>
-              <div>
-                <h4>{a.title}</h4>
-                <p>{a.text}</p>
-              </div>
+              <h4>{a.title}</h4>
+              <p>{a.text}</p>
+              {a.title === focus && <span className="net-axes__tag">このタイプは特に確認</span>}
             </li>
           ))}
         </ul>
@@ -328,13 +335,11 @@ function InternetResult({ answers, headingRef, onRestart }: InternetResultProps)
 
       {offers.length === 0 ? (
         <section className="net-empty" aria-labelledby="net-empty-title">
-          <span className="net-empty__icon">
-            <Icon name="gauge" size={40} />
-            <span className="net-empty__clock">
-              <Icon name="clock" size={20} />
-            </span>
-          </span>
+          <div className="net-empty__visual">
+            <PreparingIllustration />
+          </div>
           <div>
+            <p className="net-empty__eyebrow">提携先を準備中</p>
             <h3 id="net-empty-title">
               <span className="phrase">現在、このタイプ向けの</span>
               <span className="phrase">提携先を準備しています</span>
@@ -371,29 +376,34 @@ function InternetResult({ answers, headingRef, onRestart }: InternetResultProps)
 
       {offers.length > 1 && <CompareTable offers={offers} />}
 
-      <section className="net-section" aria-labelledby="net-points-title">
-        <h3 id="net-points-title" className="net-heading">
-          <span>
-            <span className="phrase">申し込み前に</span>
-            <span className="phrase">確認したいポイント</span>
-          </span>
-        </h3>
-        <ul className="net-points">
-          {checkPoints.map((p) => (
-            <li key={p}>
-              <span className="net-points__icon">
-                <Icon name="check" size={20} />
-              </span>
-              {p}
-            </li>
-          ))}
-        </ul>
+      <section className="net-check" aria-labelledby="net-points-title">
+        <div className="net-check__visual">
+          <ChecklistIllustration />
+        </div>
+        <div>
+          <h3 id="net-points-title" className="net-heading">
+            <span>
+              <span className="phrase">申し込み前に</span>
+              <span className="phrase">確認したいポイント</span>
+            </span>
+          </h3>
+          <ul className="net-points">
+            {checkPoints.map((p) => (
+              <li key={p}>
+                <span className="net-points__icon">
+                  <Icon name="check" size={20} />
+                </span>
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <p className="note-box">
         <Icon name="info" size={20} />
         <span>
-          この診断は通信速度、料金、提供可否を保証するものではありません。実際の速度は利用環境や混雑状況などによって変わります。提供エリア、料金、工事条件、キャンペーン等は各サービスの公式サイトで最新情報をご確認ください。
+          この診断は通信速度、料金、提供可否を保証するものではありません。実際の速度は利用環境や混雑状況などによって変わります。提供エリア、料金、工事条件、キャンペーン等は、各サービスのリンク先で最新情報をご確認ください。
         </span>
       </p>
       <div className="result-actions">
@@ -409,29 +419,31 @@ function InternetResult({ answers, headingRef, onRestart }: InternetResultProps)
 function OfferCard({ offer, number }: { offer: InternetOffer; number: number }) {
   return (
     <article className="net-offer" id={`offer-${offer.id}`} tabIndex={-1} aria-labelledby={`offer-${offer.id}-name`}>
-      <div className="net-offer__top">
-        <span className="net-pr">PR</span>
-        <span className="net-offer__number">候補 {number}</span>
-      </div>
-      <div className="net-offer__body">
+      <div className="net-offer__head">
+        <p className="net-offer__meta">
+          <span className="net-pr">PR</span>
+          <span className="net-offer__number">候補 {number}</span>
+        </p>
         <h4 id={`offer-${offer.id}-name`}>{offer.name}</h4>
-        <ul className="net-chips" aria-label="特徴">
+        <ul className="net-pills" aria-label="特徴">
           {offer.labels.map((l) => (
             <li key={l}>{l}</li>
           ))}
         </ul>
         <p className="net-offer__desc">{offer.description}</p>
-        <div className="net-offer__for">
-          <p>こんな方に</p>
-          <ul>
-            {offer.points.map((p) => (
-              <li key={p}>
-                <Icon name="check" size={18} />
-                {p}
-              </li>
-            ))}
-          </ul>
-        </div>
+      </div>
+      <div className="net-offer__for">
+        <p>こんな方に</p>
+        <ul>
+          {offer.points.map((p) => (
+            <li key={p}>
+              <span className="net-offer__check">
+                <Icon name="check" size={14} />
+              </span>
+              {p}
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="net-offer__cta">
         <p>
@@ -474,7 +486,7 @@ function CompareTable({ offers }: { offers: InternetOffer[] }) {
                 {o.compare.line}
               </td>
               <td role="cell" data-label="工事">
-                {o.compare.construction}
+                <span className={`net-tag${o.compare.construction === '不要' ? ' net-tag--ok' : ''}`}>{o.compare.construction}</span>
               </td>
               <td role="cell" data-label="主な使い方">
                 {o.compare.usage}

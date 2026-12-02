@@ -32,7 +32,7 @@ export const internetOffers: InternetOffer[] = [
     affiliateHtml: '',
     enabled: false,
     priority: 50,
-    description: '光回線の候補です。提供エリアや建物条件、最新の料金・特典は公式サイトで確認してください。',
+    description: '光回線の候補です。提供エリアや建物条件、最新の料金・特典はリンク先で確認してください。',
     labels: ['光回線', '速度重視'],
     points: ['速度や安定性を重視したい方', '提供エリアや建物条件を確認して選びたい方'],
     compare: {
@@ -51,7 +51,7 @@ export const internetOffers: InternetOffer[] = [
 <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIGAZ+1SBLE+B4+2NC53M" alt="">`,
     enabled: true,
     priority: 50,
-    description: '光回線の候補です。月額料金や工事条件、最新の特典を公式サイトで確認してください。',
+    description: '光回線の候補です。月額料金や工事条件、最新の特典をリンク先で確認してください。',
     labels: ['光回線', 'バランス重視'],
     points: ['料金と安定性のバランスを確認したい方', '光回線を比較したい方'],
     compare: {
@@ -69,7 +69,7 @@ export const internetOffers: InternetOffer[] = [
 <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BIGAZ+1ELV76+50+6M7QUQ" alt="">`,
     enabled: true,
     priority: 45,
-    description: '光回線の候補です。料金や契約条件、提供エリアを公式サイトで確認してください。',
+    description: '光回線の候補です。料金や契約条件、提供エリアをリンク先で確認してください。',
     labels: ['光回線', '料金重視'],
     points: ['毎月の料金を重視したい方', '光回線をシンプルに比較したい方'],
     compare: {
@@ -88,8 +88,8 @@ export const internetOffers: InternetOffer[] = [
     enabled: true,
     priority: 45,
     description:
-      '工事をせずに利用できる通信サービスの候補です。利用可能エリアや端末、通信条件を公式サイトで確認してください。',
-    labels: ['工事不要', '持ち運びも可'],
+      '工事をせずに利用できる通信サービスの候補です。利用可能エリアや端末、通信条件をリンク先で確認してください。',
+    labels: ['工事不要', '端末により持ち運び可'],
     points: ['工事なしで始めたい方', '外出先でも使いたい方'],
     compare: {
       line: 'WiMAX',
