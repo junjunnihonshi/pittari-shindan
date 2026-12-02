@@ -1,4 +1,5 @@
-import { Fragment, useEffect, useRef, useState, type RefObject } from 'react'
+import { Fragment, useEffect, useRef, useState, type MouseEvent, type RefObject } from 'react'
+import { AffiliateAdHtml } from '../components/AffiliateAdHtml.tsx'
 import { FixedCostCard } from '../components/FixedCostCard.tsx'
 import { Icon } from '../components/Icon.tsx'
 import { Link } from '../components/Link.tsx'
@@ -9,6 +10,7 @@ import { electricityPath, fixedCostCategories } from '../data/fixedCosts/categor
 import { electricityQuestions as questions, electricityTypes, type FixedCostAnswers } from '../data/fixedCosts/electricityDiagnosis.ts'
 import { electricityOffers, type ElectricityOffer } from '../data/fixedCosts/electricityOffers.ts'
 import { diagnoseElectricity, priorityLabels, selectElectricityOffers, type PriorityLevel } from '../engine/fixedCostDiagnosis.ts'
+import { trackEvent } from '../lib/analytics.ts'
 import { useSeo } from '../lib/seo.ts'
 
 /** 質問文を、改行してよい位置（読点・中黒・助詞の後ろ）で分ける。文節改行に未対応の Safari でも、言葉の途中で改行させないため */
@@ -259,14 +261,14 @@ function ElectricityResult({ answers, headingRef }: { answers: FixedCostAnswers;
           <>
             <h3>あなたの条件で確認したい電力プラン</h3>
             {direct.map((o) => (
-              <OfferCard key={o.id} offer={o} cta="この条件で料金を確認する" />
+              <OfferCard key={o.id} offer={o} type={type} />
             ))}
           </>
         )}
         {comparison && (
           <>
             <h3>複数の電力プランを比較する</h3>
-            <OfferCard offer={comparison} cta="電力プランを比較する" />
+            <OfferCard offer={comparison} type={type} />
           </>
         )}
       </div>
@@ -281,22 +283,22 @@ function ElectricityResult({ answers, headingRef }: { answers: FixedCostAnswers;
   )
 }
 
-function OfferCard({ offer, cta }: { offer: ElectricityOffer; cta: string }) {
+function OfferCard({ offer, type }: { offer: ElectricityOffer; type: string }) {
+  // 広告コードの HTML は変えず、広告リンクそのもののクリックだけを計測する。回答内容（都道府県など）は送らない
+  const onClickCapture = (e: MouseEvent<HTMLElement>) => {
+    if ((e.target as Element).closest('.affiliate-ad a'))
+      trackEvent('offer_click', { diagnosis_kind: 'electricity', offer_id: offer.id, placement: 'result', result_type: type })
+  }
   return (
-    <div className="info-box">
+    <div className="info-box" onClickCapture={onClickCapture}>
       <h4>
         <span className="ad-notice__label">PR</span>
         {offer.name}
       </h4>
       {offer.description && <p>{offer.description}</p>}
-      <a
-        href={offer.affiliateUrl}
-        className="button button--primary cost-result__offer-cta"
-        target="_blank"
-        rel="sponsored nofollow noopener noreferrer"
-      >
-        {cta}
-      </a>
+      <div className="cost-result__offer-cta">
+        <AffiliateAdHtml html={offer.affiliateHtml} />
+      </div>
     </div>
   )
 }

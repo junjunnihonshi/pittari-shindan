@@ -4,7 +4,7 @@ import {
   type InternetAnswers,
   type InternetDiagnosisType,
 } from '../data/fixedCosts/internetDiagnosis.ts'
-import type { InternetOffer } from '../data/fixedCosts/internetOffers.ts'
+import type { InternetOffer, OfferConditions } from '../data/fixedCosts/internetOffers.ts'
 
 const MAX_REASONS = 3
 const MAX_OFFERS = 2
@@ -51,6 +51,23 @@ export function isOfferCompatible(o: InternetOffer, answers: InternetAnswers): b
   return true
 }
 
+/** 任意の条件（携帯会社・地域）で表示してよい案件か。セット割・提供地域が限られる案件は、条件が合う人にだけ出す */
+export function isOfferEligible(o: InternetOffer, conditions: OfferConditions): boolean {
+  if (o.carrierOnly && !(conditions.carrier && o.setCarriers?.includes(conditions.carrier))) return false
+  if (o.regions && !(conditions.region && o.regions.includes(conditions.region))) return false
+  return true
+}
+
+/** 条件に合うほど大きい（携帯会社・地域・少容量・引越し予定）。同じなら priority で並べる */
+function offerBoost(o: InternetOffer, answers: InternetAnswers, conditions: OfferConditions): number {
+  let boost = 0
+  if (conditions.carrier && o.setCarriers?.includes(conditions.carrier)) boost += 2
+  if (conditions.region && o.regions?.includes(conditions.region)) boost += 2
+  if (o.lowCapacity && answers.usage === 'web') boost += 2
+  if (o.movingFriendly && answers.moving !== undefined && answers.moving !== 'none') boost += 1
+  return boost
+}
+
 export interface InternetOfferGroups {
   /** 診断タイプに合う案件（priority の高い順） */
   matched: InternetOffer[]
@@ -62,24 +79,27 @@ export interface InternetOfferGroups {
  * 結果に表示する案件。公開中で、回答と明確に合わないものを除いたうえで、
  * 診断タイプに合う案件を優先し、2件に満たない分を性質の近い案件（比較候補）で補う。合計は最大2件。
  */
-export function selectInternetOfferGroups(offers: InternetOffer[], type: InternetDiagnosisType, answers: InternetAnswers): InternetOfferGroups {
-  const available = offers.filter((o) => o.enabled && o.affiliateHtml !== '' && isOfferCompatible(o, answers))
+export function selectInternetOfferGroups(
+  offers: InternetOffer[],
+  type: InternetDiagnosisType,
+  answers: InternetAnswers,
+  conditions: OfferConditions = {},
+): InternetOfferGroups {
+  const available = offers.filter(
+    (o) => o.enabled && o.affiliateHtml !== '' && isOfferCompatible(o, answers) && isOfferEligible(o, conditions),
+  )
+  const boost = (o: InternetOffer) => offerBoost(o, answers, conditions)
   const matched = available
     .filter((o) => o.supportedTypes.includes(type))
-    .sort((a, b) => b.priority - a.priority)
+    .sort((a, b) => boost(b) - boost(a) || b.priority - a.priority)
     .slice(0, MAX_OFFERS)
   const family = typeFamily[type]
   const alternatives = available
     .filter((o) => !o.supportedTypes.includes(type))
-    .sort((a, b) => familyAffinity[family][offerFamily(b)] - familyAffinity[family][offerFamily(a)] || b.priority - a.priority)
+    .sort(
+      (a, b) =>
+        familyAffinity[family][offerFamily(b)] - familyAffinity[family][offerFamily(a)] || boost(b) - boost(a) || b.priority - a.priority,
+    )
     .slice(0, MAX_OFFERS - matched.length)
   return { matched, alternatives }
-}
-
-/** タイプに合う公開中の案件を、priority の高い順に最大2件返す。広告コードが未登録の案件は enabled でも表示しない */
-export function selectInternetOffers(offers: InternetOffer[], type: InternetDiagnosisType): InternetOffer[] {
-  return offers
-    .filter((o) => o.enabled && o.affiliateHtml !== '' && o.supportedTypes.includes(type))
-    .sort((a, b) => b.priority - a.priority)
-    .slice(0, MAX_OFFERS)
 }

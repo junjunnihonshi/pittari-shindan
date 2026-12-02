@@ -5592,6 +5592,47 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   font-weight: 800;
   line-height: 1.6;
 }
+.inet-conditions {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border: 1px solid #cfe0ee;
+  border-radius: 6px;
+  background: #f6fbff;
+}
+.inet-conditions legend {
+  padding: 0 6px;
+  color: var(--inet-navy);
+  font-weight: 900;
+}
+.inet-conditions p {
+  color: var(--inet-muted);
+  font-size: 0.85rem;
+}
+.inet-conditions__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 10px;
+}
+.inet-conditions label {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--inet-navy);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.inet-conditions select {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 2px solid var(--inet-blue);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--inet-navy);
+  font: inherit;
+  font-weight: 700;
+}
 .inet-result__alt-note {
   margin: -8px 0 16px;
   padding: 8px 12px;

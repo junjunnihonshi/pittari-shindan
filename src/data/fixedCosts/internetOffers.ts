@@ -26,6 +26,24 @@ export type InternetOffer = {
   requiresConstruction: boolean
   /** 外出先へ持ち運んで使える。「外でも使いたい」と答えた人には、持ち運べない案件を表示しない */
   portable: boolean
+  /** スマホとのセット割に関係する携帯会社。その携帯会社を選んだ人には優先して表示する */
+  setCarriers?: OfferCarrier[]
+  /** true なら、setCarriers の携帯会社を選んだ人にだけ表示する（セット割の条件が合う人向けの案件） */
+  carrierOnly?: boolean
+  /** 提供地域が限られる案件。その地域を選んだ人にだけ表示する */
+  regions?: OfferRegion[]
+  /** 通信量が少ない使い方（Web・SNS中心）の人に優先して表示する */
+  lowCapacity?: boolean
+  /** 引越しの予定がある人に優先して表示する（契約条件の確認を促す） */
+  movingFriendly?: boolean
+}
+
+/** 結果画面で任意に選ぶ条件（診断の判定には使わない。計測にも送らない） */
+export type OfferCarrier = 'au' | 'softbank'
+export type OfferRegion = 'kyushu'
+export interface OfferConditions {
+  carrier?: OfferCarrier
+  region?: OfferRegion
 }
 
 export const internetOffers: InternetOffer[] = [
@@ -51,7 +69,7 @@ export const internetOffers: InternetOffer[] = [
   {
     id: 'biglobe',
     name: 'BIGLOBE光',
-    supportedTypes: ['balanced-fiber', 'cost-fiber'],
+    supportedTypes: ['balanced-fiber'],
     // eslint-disable-next-line no-irregular-whitespace -- A8.net が発行したリンク文字列の全角スペースを、そのまま残すため
     affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIGAZ+1SBLE+B4+2NC53M" rel="nofollow">【公式】BIGLOBE光　高速・高品質な光回線</a>
 <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIGAZ+1SBLE+B4+2NC53M" alt="">`,
@@ -68,6 +86,7 @@ export const internetOffers: InternetOffer[] = [
     },
     requiresConstruction: true,
     portable: false,
+    setCarriers: ['au'],
   },
   {
     id: 'gmo-hikari',
@@ -130,5 +149,174 @@ export const internetOffers: InternetOffer[] = [
     },
     requiresConstruction: false,
     portable: false,
+  },
+  {
+    id: 'au-hikari',
+    name: 'auひかり',
+    supportedTypes: ['speed-fiber', 'balanced-fiber'],
+    affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+51L8AA+348K+3H3676" rel="nofollow">★★★キャッシュバック還元が早いauひかりサイトはここ！★★★</a>
+<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIH3G+51L8AA+348K+3H3676" alt="">`,
+    enabled: true,
+    priority: 47,
+    description: '光回線の候補です。提供エリアや建物条件、auスマホ・UQ mobileとのセット割の条件、最新の料金・特典はリンク先で確認してください。',
+    labels: ['光回線', 'au・UQ mobile利用者向け'],
+    points: ['auスマホ・UQ mobileを使っている方', 'スマホとのセット割の条件も確認したい方'],
+    compare: {
+      line: '光回線',
+      construction: '必要な場合あり',
+      usage: '自宅',
+      check: '提供エリア・セット割の条件',
+    },
+    requiresConstruction: true,
+    portable: false,
+    setCarriers: ['au'],
+    carrierOnly: true,
+  },
+  {
+    id: 'nifty',
+    name: '@nifty光',
+    supportedTypes: ['balanced-fiber', 'cost-fiber'],
+    affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+AWY41E+348K+25GX8I" rel="nofollow">nifty光申込で高額キャッシュバック！</a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIH3G+AWY41E+348K+25GX8I" alt="">`,
+    enabled: true,
+    priority: 43,
+    description: '光回線の候補です。月額料金や工事条件、auスマホ・UQ mobileとのセット割の条件、最新の特典はリンク先で確認してください。',
+    labels: ['光回線', 'au・UQ mobile利用者向け'],
+    points: ['auスマホ・UQ mobileを使っている方', '料金とセット割の条件をあわせて確認したい方'],
+    compare: {
+      line: '光回線',
+      construction: '必要な場合あり',
+      usage: '自宅',
+      check: '提供エリア・月額料金・セット割の条件',
+    },
+    requiresConstruction: true,
+    portable: false,
+    setCarriers: ['au'],
+    carrierOnly: true,
+  },
+  {
+    id: 'bbiq',
+    name: 'BBIQ',
+    supportedTypes: ['speed-fiber', 'balanced-fiber', 'cost-fiber'],
+    affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+D15LGY+348K+2Z68LU" rel="nofollow">BBIQに新規申込すると現金キャッシュバック30,000円</a>
+<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIH3G+D15LGY+348K+2Z68LU" alt="">`,
+    enabled: true,
+    priority: 46,
+    description: '九州で提供されている光回線の候補です。提供エリアや建物条件、最新の料金・特典はリンク先で確認してください。',
+    labels: ['光回線', '九州エリア'],
+    points: ['九州にお住まいの方', '地域の光回線も比較したい方'],
+    compare: {
+      line: '光回線',
+      construction: '必要な場合あり',
+      usage: '自宅',
+      check: '提供エリア（九州）・月額料金・工事条件',
+    },
+    requiresConstruction: true,
+    portable: false,
+    regions: ['kyushu'],
+  },
+  {
+    id: 'softbank-hikari',
+    name: 'SoftBank光',
+    supportedTypes: ['speed-fiber', 'balanced-fiber', 'cost-fiber'],
+    affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+1Y965U+3NMM+61Z82" rel="nofollow">【最短1ヵ月キャッシュバック！】SoftBank光キャンペーン</a>
+<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BIH3G+1Y965U+3NMM+61Z82" alt="">`,
+    enabled: true,
+    priority: 44,
+    description: '光回線の候補です。提供エリアや工事条件、SoftBank・Y!mobileとのセット割の条件、最新の料金・特典はリンク先で確認してください。',
+    labels: ['光回線', 'SoftBank・Y!mobile利用者向け'],
+    points: ['SoftBank・Y!mobileのスマホを使っている方', 'スマホとのセット割の条件も確認したい方'],
+    compare: {
+      line: '光回線',
+      construction: '必要な場合あり',
+      usage: '自宅',
+      check: '提供エリア・セット割の条件',
+    },
+    requiresConstruction: true,
+    portable: false,
+    setCarriers: ['softbank'],
+    carrierOnly: true,
+  },
+  {
+    id: 'mec',
+    name: 'BB.excite光 MEC',
+    supportedTypes: ['cost-fiber'],
+    affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+3ITCMQ+7JY+2NCKJ6" rel="nofollow">【BB.excite光 MEC】初期・工事費無料のインターネット光回線光回線（IPv6 IPoE）</a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIH3G+3ITCMQ+7JY+2NCKJ6" alt="">`,
+    enabled: true,
+    priority: 42,
+    description: '光回線の候補です。月額料金や工事費、契約条件、提供エリアをリンク先で確認してください。',
+    labels: ['光回線', '料金重視'],
+    points: ['毎月の料金を重視したい方', '光回線の料金を比較したい方'],
+    compare: {
+      line: '光回線',
+      construction: '必要な場合あり',
+      usage: '自宅',
+      check: '提供エリア・料金・工事費',
+    },
+    requiresConstruction: true,
+    portable: false,
+  },
+  {
+    id: 'otegaru',
+    name: 'おてがる光',
+    supportedTypes: ['cost-fiber'],
+    affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+2Z61O2+4SHG+5YJRM" rel="nofollow">複雑な条件なし！契約期間しばりなし光回線【おてがる光】</a>
+<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIH3G+2Z61O2+4SHG+5YJRM" alt="">`,
+    enabled: true,
+    priority: 41,
+    description: '光回線の候補です。月額料金や契約期間、解約時の条件、提供エリアをリンク先で確認してください。',
+    labels: ['光回線', '料金重視'],
+    points: ['毎月の料金を重視したい方', '引越しの予定があり、契約条件も確認したい方'],
+    compare: {
+      line: '光回線',
+      construction: '必要な場合あり',
+      usage: '自宅',
+      check: '提供エリア・料金・契約期間',
+    },
+    requiresConstruction: true,
+    portable: false,
+    movingFriendly: true,
+  },
+  {
+    id: 'biglobe-wimax',
+    name: 'BIGLOBE WiMAX +5G',
+    supportedTypes: ['mobile-wifi', 'home-router'],
+    affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+18NJ5E+B4+2BKM6Q" rel="nofollow">WiMAX +5GをはじめるならBIGLOBE</a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIH3G+18NJ5E+B4+2BKM6Q" alt="">`,
+    enabled: true,
+    priority: 48,
+    description: '工事をせずに利用できる通信サービスの候補です。利用可能エリアや端末、通信条件をリンク先で確認してください。',
+    labels: ['工事不要', '端末により持ち運び可'],
+    points: ['工事なしで始めたい方', '外出先でも使いたい方'],
+    compare: {
+      line: 'WiMAX',
+      construction: '不要',
+      usage: '自宅・外出（端末による）',
+      check: 'エリア・端末・通信条件',
+    },
+    requiresConstruction: false,
+    portable: true,
+  },
+  {
+    id: 'monster-mobile',
+    name: 'MONSTER MOBILE',
+    supportedTypes: ['mobile-wifi'],
+    affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+4KX3CI+348K+3YW8WI" rel="nofollow">モンスターモバイル</a>
+<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIH3G+4KX3CI+348K+3YW8WI" alt="">`,
+    enabled: true,
+    priority: 30,
+    description: '工事をせずに利用できるモバイル通信の候補です。対応端末や通信容量、料金をリンク先で確認してください。',
+    labels: ['工事不要', 'モバイル通信'],
+    points: ['Web・SNSが中心の方', '外出先でも使いたい方'],
+    compare: {
+      line: 'モバイル通信',
+      construction: '不要',
+      usage: '端末・プランによる',
+      check: '対応端末・通信容量・料金',
+    },
+    requiresConstruction: false,
+    portable: true,
+    lowCapacity: true,
   },
 ]

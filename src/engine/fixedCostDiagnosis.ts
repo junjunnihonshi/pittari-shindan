@@ -47,7 +47,7 @@ export function selectElectricityOffers(
     .filter(
       (o) =>
         o.enabled &&
-        o.affiliateUrl !== '' &&
+        o.affiliateHtml !== '' &&
         !o.excludedPrefectures?.some((p) => p === prefecture) &&
         o.supportedTypes.includes(type),
     )

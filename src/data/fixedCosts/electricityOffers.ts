@@ -2,7 +2,7 @@ import type { ElectricityTypeId } from './electricityDiagnosis.ts'
 
 /**
  * 電気の提携案件。
- * 公開するには、ASP の承認後に affiliateUrl を入れて enabled を true にする（どちらか一方だけでは表示されない）。
+ * 公開するには、ASP の承認後に A8.net の広告コードを affiliateHtml に入れて enabled を true にする（どちらか一方だけでは表示されない）。
  * 成果報酬額は登録しない。将来管理用に追加する場合も、表示する案件や順番の判定には使わない。
  */
 export type ElectricityOffer = {
@@ -15,7 +15,8 @@ export type ElectricityOffer = {
   supportedTypes: ElectricityTypeId[]
   /** 対象外の都道府県名（例: '沖縄県'） */
   excludedPrefectures?: string[]
-  affiliateUrl: string
+  /** A8.net が発行した広告コードの全体。リンク・リンク文字列・計測用の画像を含め、一文字も変えずに貼り付ける */
+  affiliateHtml: string
   enabled: boolean
   /** 同じ kind の中で、大きいほど先に表示する。おすすめ順位ではなく、報酬額とも連動させない */
   priority: number
@@ -29,7 +30,7 @@ export const electricityOffers: ElectricityOffer[] = [
     name: 'エネチェンジ',
     kind: 'comparison',
     supportedTypes: ['standard', 'daytime-home', 'all-electric', 'night-power-heavy', 'ev-home', 'solar-storage'],
-    affiliateUrl: '',
+    affiliateHtml: '',
     enabled: false,
     priority: 50,
     note: '全タイプ共通の比較出口。',
@@ -41,7 +42,7 @@ export const electricityOffers: ElectricityOffer[] = [
     description:
       '30分ごとの市場価格などに応じて料金が変動するプランです。電気を使う時間帯によって料金が変わるため、公式サイトで最新の料金条件をご確認ください。',
     supportedTypes: ['daytime-home'],
-    affiliateUrl: '',
+    affiliateHtml: '',
     enabled: false,
     priority: 40,
     note: '市場連動型。料金単価は時間帯・市場価格によって変動するため、必ず安くなるとは表示しない。',
@@ -52,7 +53,7 @@ export const electricityOffers: ElectricityOffer[] = [
     kind: 'direct',
     supportedTypes: ['standard', 'daytime-home', 'all-electric', 'night-power-heavy', 'ev-home'],
     excludedPrefectures: ['沖縄県'],
-    affiliateUrl: '',
+    affiliateHtml: '',
     enabled: false,
     priority: 30,
     note: '',
@@ -63,7 +64,7 @@ export const electricityOffers: ElectricityOffer[] = [
     kind: 'direct',
     supportedTypes: ['all-electric', 'night-power-heavy', 'ev-home'],
     excludedPrefectures: ['沖縄県'],
-    affiliateUrl: '',
+    affiliateHtml: '',
     enabled: false,
     priority: 20,
     note: '',
@@ -76,8 +77,9 @@ export const electricityOffers: ElectricityOffer[] = [
       '市場価格などに応じて電源調達調整費が変動する料金プランがあります。料金条件は公式サイトで最新情報をご確認ください。',
     supportedTypes: ['standard'],
     excludedPrefectures: ['沖縄県'],
-    affiliateUrl: '',
-    enabled: false,
+    affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIO+6F07HU+4KIS+BWVTE" rel="nofollow">	全世帯対象！毎月の電気代をおトクに！【リミックスでんき】</a>
+<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BGXIO+6F07HU+4KIS+BWVTE" alt="">`,
+    enabled: true,
     priority: 10,
     note: '料金が市場価格等の影響を受ける可能性があるため、節約を保証する表現は禁止。',
   },

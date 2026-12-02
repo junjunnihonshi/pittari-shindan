@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { electricityQuestions, prefectures, type ElectricityTypeId, type FixedCostAnswers } from '../src/data/fixedCosts/electricityDiagnosis.ts'
 import { electricityOffers, type ElectricityOffer } from '../src/data/fixedCosts/electricityOffers.ts'
 import { internetQuestions, internetTypeIds, type InternetAnswers, type InternetDiagnosisType } from '../src/data/fixedCosts/internetDiagnosis.ts'
-import { internetOffers } from '../src/data/fixedCosts/internetOffers.ts'
-import { diagnoseInternet, isOfferCompatible, selectInternetOfferGroups, selectInternetOffers } from '../src/engine/internetDiagnosis.ts'
+import { internetOffers, type OfferConditions } from '../src/data/fixedCosts/internetOffers.ts'
+import { diagnoseInternet, isOfferCompatible, selectInternetOfferGroups } from '../src/engine/internetDiagnosis.ts'
 import { diagnoseElectricity, getPriority, selectElectricityOffers } from '../src/engine/fixedCostDiagnosis.ts'
 
 assert.equal(electricityQuestions.length, 8)
@@ -50,12 +50,12 @@ assert.equal(run({ allElectric: 'unknown', daytime: 'half' }).type, 'standard')
 // 登録済みの提携案件
 assert.deepEqual(electricityOffers.map((o) => o.id), ['enechange', 'looop', 'octopus', 'idemitsu', 'remix'])
 for (const o of electricityOffers) {
-  assert.ok(!o.enabled || o.affiliateUrl !== '', `${o.id}: enabled にするには affiliateUrl が必要です`)
+  assert.ok(!o.enabled || o.affiliateHtml !== '', `${o.id}: enabled にするには affiliateHtml が必要です`)
   for (const p of o.excludedPrefectures ?? []) assert.ok(prefectures.includes(p), `${o.id}: 都道府県名が正しくありません（${p}）`)
 }
 
 // 登録済みの案件をすべて公開したと仮定したときの、タイプ・地域ごとの表示（URL は確認用で、画面には出ない）
-const published = electricityOffers.map((o) => ({ ...o, enabled: true, affiliateUrl: '#test' }))
+const published = electricityOffers.map((o) => ({ ...o, enabled: true, affiliateHtml: '#test' }))
 const select = (offers: ElectricityOffer[], prefecture: string, type: ElectricityTypeId) => {
   const { direct, comparison } = selectElectricityOffers(offers, prefecture, type)
   return { direct: direct.map((o) => o.id), comparison: comparison?.id }
@@ -72,9 +72,9 @@ const none = { direct: [], comparison: undefined }
 for (const [type, { tokyo, okinawa }] of Object.entries(expected) as [ElectricityTypeId, { tokyo: string[]; okinawa: string[] }][]) {
   assert.deepEqual(select(published, '東京都', type), { direct: tokyo, comparison: 'enechange' })
   assert.deepEqual(select(published, '沖縄県', type), { direct: okinawa, comparison: 'enechange' })
-  // enabled と affiliateUrl の両方がそろうまで表示しない
+  // enabled と affiliateHtml の両方がそろうまで表示しない
   assert.deepEqual(select(published.map((o) => ({ ...o, enabled: false })), '東京都', type), none)
-  assert.deepEqual(select(published.map((o) => ({ ...o, affiliateUrl: '' })), '東京都', type), none)
+  assert.deepEqual(select(published.map((o) => ({ ...o, affiliateHtml: '' })), '東京都', type), none)
 }
 
 // 件数の上限：direct は最大2件、comparison は別枠で最大1件（それぞれ priority の高い順）
@@ -146,88 +146,103 @@ visit([])
 assert.equal(patterns, 4608)
 assert.equal(reached.size, internetTypeIds.length)
 
-// 提携案件：登録内容と、すべて公開したと仮定したときの表示（URL は確認用で、画面には出ない）
-assert.deepEqual(internetOffers.map((o) => o.id), ['nuro', 'biglobe', 'gmo-hikari', 'gmo-wimax', 'softbank-air'])
-/** 公開中の案件の A8.net 広告コード（案件ID、a8mat、計測用画像のサーバー、リンク文字列）。発行されたコードから変わっていないことを確認する */
+// 提携案件：登録内容。A8.net の広告コード（a8mat、計測用画像のサーバー、リンク文字列）が発行されたままか確認する
+const a8 = (mat: string, server: string, text: string) =>
+  `<a href="https://px.a8.net/svt/ejp?a8mat=${mat}" rel="nofollow">${text}</a>\n<img border="0" width="1" height="1" src="https://${server}.a8.net/0.gif?a8mat=${mat}" alt="">`
 const a8Codes: [id: string, a8mat: string, server: string, text: string][] = [
   ['biglobe', '4BIGAZ+1SBLE+B4+2NC53M', 'www17', '【公式】BIGLOBE光　高速・高品質な光回線'],
   ['gmo-hikari', '4BIGAZ+1ELV76+50+6M7QUQ', 'www12', 'シンプルに安い速いGMOとくとくBB光！高性能なWi-Fiルーターレンタル無料！'],
   ['gmo-wimax', '4BIGAZ+1KK78Y+50+3H4VXE', 'www17', 'おトクなインターネットは【GMOとくとくBB】'],
   ['softbank-air', '4BIGAZ+28YZ1U+3NMM+HY06A', 'www15', 'SoftBank Air キャンペーン'],
+  ['au-hikari', '4BIH3G+51L8AA+348K+3H3676', 'www19', '★★★キャッシュバック還元が早いauひかりサイトはここ！★★★'],
+  ['nifty', '4BIH3G+AWY41E+348K+25GX8I', 'www17', 'nifty光申込で高額キャッシュバック！'],
+  ['bbiq', '4BIH3G+D15LGY+348K+2Z68LU', 'www19', 'BBIQに新規申込すると現金キャッシュバック30,000円'],
+  ['softbank-hikari', '4BIH3G+1Y965U+3NMM+61Z82', 'www12', '【最短1ヵ月キャッシュバック！】SoftBank光キャンペーン'],
+  ['mec', '4BIH3G+3ITCMQ+7JY+2NCKJ6', 'www10', '【BB.excite光 MEC】初期・工事費無料のインターネット光回線光回線（IPv6 IPoE）'],
+  ['otegaru', '4BIH3G+2Z61O2+4SHG+5YJRM', 'www16', '複雑な条件なし！契約期間しばりなし光回線【おてがる光】'],
+  ['biglobe-wimax', '4BIH3G+18NJ5E+B4+2BKM6Q', 'www10', 'WiMAX +5GをはじめるならBIGLOBE'],
+  ['monster-mobile', '4BIH3G+4KX3CI+348K+3YW8WI', 'www16', 'モンスターモバイル'],
 ]
+assert.deepEqual(internetOffers.map((o) => o.id), ['nuro', ...a8Codes.map(([id]) => id)])
 for (const o of internetOffers) {
   assert.ok(!o.enabled || o.affiliateHtml !== '', `${o.id}: enabled にするには affiliateHtml が必要です`)
   const code = a8Codes.find(([id]) => id === o.id)
-  const html = code
-    ? `<a href="https://px.a8.net/svt/ejp?a8mat=${code[1]}" rel="nofollow">${code[3]}</a>\n` +
-      `<img border="0" width="1" height="1" src="https://${code[2]}.a8.net/0.gif?a8mat=${code[1]}" alt="">`
-    : ''
-  assert.equal(o.affiliateHtml, html, `${o.id}: A8.net の広告コードが、確認用に登録したコードと一致しません`)
+  assert.equal(o.affiliateHtml, code ? a8(code[1], code[2], code[3]) : '', `${o.id}: A8.net の広告コードが、確認用に登録したコードと一致しません`)
 }
 assert.deepEqual(internetOffers.filter((o) => o.enabled).map((o) => o.id), a8Codes.map(([id]) => id))
-
-// 現在の表示（NURO光は未承認のため非公開）と、すべて公開したと仮定したときの表示
-const currentInternet: Record<InternetDiagnosisType, string[]> = {
-  'speed-fiber': [],
-  'balanced-fiber': ['biglobe', 'gmo-hikari'],
-  'cost-fiber': ['biglobe', 'gmo-hikari'],
-  'home-router': ['softbank-air', 'gmo-wimax'],
-  'mobile-wifi': ['gmo-wimax'],
-}
-const publishedInternet = internetOffers.map((o) => ({ ...o, enabled: true, affiliateHtml: 'test' }))
-const expectedInternet: Record<InternetDiagnosisType, string[]> = {
-  ...currentInternet,
-  'speed-fiber': ['nuro'],
-  'balanced-fiber': ['nuro', 'biglobe'],
-}
-for (const type of internetTypeIds) {
-  assert.deepEqual(selectInternetOffers(internetOffers, type).map((o) => o.id), currentInternet[type])
-  assert.deepEqual(selectInternetOffers(publishedInternet, type).map((o) => o.id), expectedInternet[type])
-  // enabled と affiliateHtml の両方がそろうまで表示しない
-  assert.deepEqual(selectInternetOffers(publishedInternet.map((o) => ({ ...o, enabled: false })), type), [])
-  assert.deepEqual(selectInternetOffers(publishedInternet.map((o) => ({ ...o, affiliateHtml: '' })), type), [])
+// 計測用画像（a8mat）は案件ごとに別のもの
+assert.equal(new Set(a8Codes.map(([, mat]) => mat)).size, a8Codes.length)
+// 電気：有効なのはリミックスでんきだけ（リンク文字列の先頭のタブも発行されたまま）
+assert.deepEqual(electricityOffers.filter((o) => o.enabled).map((o) => o.id), ['remix'])
+assert.equal(
+  electricityOffers.find((o) => o.id === 'remix')!.affiliateHtml,
+  a8('4BGXIO+6F07HU+4KIS+BWVTE', 'www19', '\t全世帯対象！毎月の電気代をおトクに！【リミックスでんき】'),
+)
+for (const type of Object.keys(expected) as ElectricityTypeId[]) {
+  assert.deepEqual(select(electricityOffers, '東京都', type), { direct: type === 'standard' ? ['remix'] : [], comparison: undefined })
+  assert.deepEqual(select(electricityOffers, '沖縄県', type), none)
 }
 
-// 結果に出す案件：全パターンで有効な案件を最低1件（できれば2件）。明確な不適合・重複・無効案件は出さない
+// 結果に出す案件：全4,608パターン × 任意条件（携帯会社・地域）で確認する
+const conditionsList: OfferConditions[] = [
+  {},
+  { carrier: 'au' },
+  { carrier: 'softbank' },
+  { region: 'kyushu' },
+  { carrier: 'au', region: 'kyushu' },
+  { carrier: 'softbank', region: 'kyushu' },
+]
+const fiberTypes: InternetDiagnosisType[] = ['speed-fiber', 'balanced-fiber', 'cost-fiber']
 const shownCount = [0, 0, 0]
+const perOffer = new Map<string, [plain: number, withConditions: number]>(a8Codes.map(([id]) => [id, [0, 0]]))
+let checked = 0
 const walkOffers = (values: string[]) => {
   const q = internetQuestions[values.length]
-  if (!q) {
-    const answers = Object.fromEntries(internetQuestions.map((qq, i) => [qq.id, values[i]])) as InternetAnswers
-    const { type } = diagnoseInternet(answers)
-    const { matched, alternatives } = selectInternetOfferGroups(internetOffers, type, answers)
-    const shown = [...matched, ...alternatives]
-    assert.ok(shown.length >= 1 && shown.length <= 2, values.join())
-    shownCount[shown.length]++
-    assert.equal(new Set(shown.map((o) => o.id)).size, shown.length)
-    for (const o of shown) {
-      assert.ok(o.enabled && o.affiliateHtml !== '', o.id)
-      assert.ok(isOfferCompatible(o, answers), `${o.id} ${values.join()}`)
-      if (answers.construction === 'no') assert.ok(!o.requiresConstruction, values.join())
-      if (answers.outside === 'yes') assert.ok(o.portable, values.join())
-    }
-    // 診断タイプ向けの案件は「最適」側、それ以外は必ず比較候補として扱う
-    for (const o of matched) assert.ok(o.supportedTypes.includes(type))
-    for (const o of alternatives) assert.ok(!o.supportedTypes.includes(type))
-    // タイプ向けの案件があれば先に出す（従来の振り分けから、明確な不適合だけを除いたもの）
-    assert.deepEqual(
-      matched.map((o) => o.id),
-      selectInternetOffers(internetOffers, type).filter((o) => isOfferCompatible(o, answers)).map((o) => o.id),
-    )
+  if (q) {
+    for (const o of q.options) walkOffers([...values, o.id])
     return
   }
-  for (const o of q.options) walkOffers([...values, o.id])
+  const answers = Object.fromEntries(internetQuestions.map((qq, i) => [qq.id, values[i]])) as InternetAnswers
+  const { type } = diagnoseInternet(answers)
+  for (const [ci, conditions] of conditionsList.entries()) {
+    const at = `${values.join()} ${JSON.stringify(conditions)}`
+    const { matched, alternatives } = selectInternetOfferGroups(internetOffers, type, answers, conditions)
+    const shown = [...matched, ...alternatives]
+    const ids = shown.map((o) => o.id)
+    checked++
+    assert.ok(shown.length >= 1 && shown.length <= 2, at)
+    if (ci === 0) shownCount[shown.length]++
+    assert.equal(new Set(ids).size, ids.length, at)
+    for (const o of shown) {
+      perOffer.get(o.id)![ci === 0 ? 0 : 1]++
+      assert.ok(o.enabled && o.affiliateHtml !== '', o.id)
+      assert.ok(isOfferCompatible(o, answers), `${o.id} ${at}`)
+      if (answers.construction === 'no') assert.ok(!o.requiresConstruction, at)
+      if (answers.outside === 'yes') assert.ok(o.portable, at)
+      // セット割・提供地域の条件が合わない案件は出さない
+      if (o.carrierOnly) assert.ok(conditions.carrier && o.setCarriers?.includes(conditions.carrier), `${o.id} ${at}`)
+      if (o.regions) assert.ok(conditions.region && o.regions.includes(conditions.region), `${o.id} ${at}`)
+    }
+    // 診断タイプ向けの案件は「候補」、それ以外は必ず比較候補として扱う
+    for (const o of matched) assert.ok(o.supportedTypes.includes(type), at)
+    for (const o of alternatives) assert.ok(!o.supportedTypes.includes(type), at)
+    // 外でも使いたい人には光回線を出さないため、光回線向けの振り分けは自宅だけで使う人が対象
+    const fiber = fiberTypes.includes(type) && answers.outside !== 'yes'
+    if (ci === 0 && fiber && type === 'balanced-fiber') assert.equal(ids[0], 'biglobe', at)
+    if (ci === 0 && fiber && type === 'cost-fiber') for (const id of ids) assert.ok(['gmo-hikari', 'otegaru', 'mec'].includes(id), at)
+    if (fiber && conditions.carrier === 'au') assert.ok(shown.some((o) => o.setCarriers?.includes('au')), at)
+    if (fiber && conditions.carrier === 'softbank') assert.ok(ids.includes('softbank-hikari'), at)
+    if (fiber && conditions.region === 'kyushu' && !conditions.carrier) assert.ok(ids.includes('bbiq'), at)
+    if (type === 'mobile-wifi' && answers.usage === 'web') assert.equal(ids[0], 'monster-mobile', at)
+  }
 }
 walkOffers([])
 assert.equal(shownCount[0], 0)
-// speed-fiber は提携先が準備中のため、光回線を比較候補として出す
-assert.deepEqual(
-  selectInternetOfferGroups(internetOffers, 'speed-fiber', { construction: 'yes', outside: 'no' }).alternatives.map((o) => o.id),
-  ['biglobe', 'gmo-hikari'],
-)
-assert.deepEqual(selectInternetOfferGroups(internetOffers, 'mobile-wifi', { construction: 'no', outside: 'yes' }), {
-  matched: [internetOffers.find((o) => o.id === 'gmo-wimax')!],
-  alternatives: [],
-})
+assert.equal(checked, patterns * conditionsList.length)
+// 追加した案件を含め、すべての有効な案件が結果に表示されうる
+for (const [id, [plain, withConditions]] of perOffer) assert.ok(plain + withConditions > 0, `${id}: 結果に表示されるパターンがありません`)
 
-console.log(`固定費診断（ネット回線）のロジック確認: OK（回答パターン${patterns}通り、案件1件 ${shownCount[1]}通り・2件 ${shownCount[2]}通り）`)
+console.log(
+  `固定費診断（ネット回線）のロジック確認: OK（回答パターン${patterns}通り×任意条件${conditionsList.length}通り、条件なしで案件1件 ${shownCount[1]}通り・2件 ${shownCount[2]}通り）`,
+)
+console.log(`案件別の表示パターン数（条件なし / 任意条件あり）: ${[...perOffer].map(([id, [a, b]]) => `${id} ${a}/${b}`).join(', ')}`)

@@ -10,7 +10,7 @@ import {
   type InternetAnswers,
   type InternetDiagnosisType,
 } from '../data/fixedCosts/internetDiagnosis.ts'
-import { internetOffers, type InternetOffer } from '../data/fixedCosts/internetOffers.ts'
+import { internetOffers, type InternetOffer, type OfferConditions } from '../data/fixedCosts/internetOffers.ts'
 import { diagnoseInternet, selectInternetOfferGroups } from '../engine/internetDiagnosis.ts'
 import { trackInternet } from '../lib/internetEvents.ts'
 import { useSeo } from '../lib/seo.ts'
@@ -34,7 +34,7 @@ const resultKind: Record<InternetDiagnosisType, LineKind> = {
 }
 /** 案件の回線種別（比較表の表記）から汎用イメージを選ぶ */
 const offerKind = (o: InternetOffer): LineKind =>
-  o.compare.line === '光回線' ? 'fiber' : o.compare.line === 'ホームルーター' ? 'home-router' : 'mobile-wifi'
+  o.requiresConstruction ? 'fiber' : o.portable ? 'mobile-wifi' : 'home-router'
 
 const troubles = [
   { image: 'concern-cost.svg', text: '毎月の料金が高い' },
@@ -118,6 +118,8 @@ export function InternetDiagnosisPage() {
   /** 表示中の質問番号（0始まり）。質問数と同じになったら結果を表示する */
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<InternetAnswers>({})
+  /** 結果画面で任意に選ぶ携帯会社・地域（判定には使わず、計測にも送らない） */
+  const [conditions, setConditions] = useState<OfferConditions>({})
   /** 計測：開始・完了は1回の診断（再診断までの間）につき1回だけ送る */
   const attempt = useRef({ started: false, completed: false })
   const panelRef = useRef<HTMLDivElement>(null)
@@ -128,7 +130,7 @@ export function InternetDiagnosisPage() {
 
   const finished = step >= questions.length
   const result = finished ? diagnoseInternet(answers) : null
-  const groups = result ? selectInternetOfferGroups(internetOffers, result.type, answers) : { matched: [], alternatives: [] }
+  const groups = result ? selectInternetOfferGroups(internetOffers, result.type, answers, conditions) : { matched: [], alternatives: [] }
   const resultOffers = [...groups.matched, ...groups.alternatives]
 
   // 質問・結果が切り替わったら、見出しにフォーカスして診断エリアの先頭を見せる（最初の表示では動かさない）
@@ -175,6 +177,7 @@ export function InternetDiagnosisPage() {
   const restart = () => {
     attempt.current = { started: false, completed: false }
     setAnswers({})
+    setConditions({})
     setStep(0)
   }
   const startDiagnosis = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -291,6 +294,8 @@ export function InternetDiagnosisPage() {
                 reasons={result.reasons}
                 matched={groups.matched}
                 alternatives={groups.alternatives}
+                conditions={conditions}
+                onConditionsChange={setConditions}
                 headingRef={headingRef}
                 onRestart={restart}
               />
@@ -495,11 +500,13 @@ interface InternetResultProps {
   reasons: string[]
   matched: InternetOffer[]
   alternatives: InternetOffer[]
+  conditions: OfferConditions
+  onConditionsChange: (c: OfferConditions) => void
   headingRef: RefObject<HTMLHeadingElement | null>
   onRestart: () => void
 }
 
-function InternetResult({ type, reasons, matched, alternatives, headingRef, onRestart }: InternetResultProps) {
+function InternetResult({ type, reasons, matched, alternatives, conditions, onConditionsChange, headingRef, onRestart }: InternetResultProps) {
   const { line, lead, label, description, features, checkPoints } = internetTypes[type]
   const offers = [...matched, ...alternatives]
   const alternativeIds = new Set(alternatives.map((o) => o.id))
@@ -575,6 +582,8 @@ function InternetResult({ type, reasons, matched, alternatives, headingRef, onRe
         </ul>
       </section>
 
+      {resultKind[type] === 'fiber' && <OfferConditionsForm conditions={conditions} onChange={onConditionsChange} />}
+
       {offers.length === 0 ? (
         <section className="inet-empty" aria-labelledby="inet-empty-title">
           <img className="inet-empty__art" src={img('guide.svg')} alt="" width="156" height="150" />
@@ -627,6 +636,39 @@ function InternetResult({ type, reasons, matched, alternatives, headingRef, onRe
         </button>
       </div>
     </div>
+  )
+}
+
+/** 光回線タイプの結果で、任意に選べる条件（セット割・提供地域が限られるサービスを、条件が合う人にだけ表示する） */
+function OfferConditionsForm({ conditions, onChange }: { conditions: OfferConditions; onChange: (c: OfferConditions) => void }) {
+  return (
+    <fieldset className="inet-conditions">
+      <legend>あてはまる条件を選ぶ（任意）</legend>
+      <p>スマホとのセット割や、提供地域が限られるサービスも候補に加えます。選んだ内容は保存・送信しません。</p>
+      <div className="inet-conditions__fields">
+        <label>
+          <span>お使いのスマホ</span>
+          <select
+            value={conditions.carrier ?? ''}
+            onChange={(e) => onChange({ ...conditions, carrier: (e.target.value || undefined) as OfferConditions['carrier'] })}
+          >
+            <option value="">選択しない・その他</option>
+            <option value="au">au・UQ mobile</option>
+            <option value="softbank">SoftBank・Y!mobile</option>
+          </select>
+        </label>
+        <label>
+          <span>お住まいの地域</span>
+          <select
+            value={conditions.region ?? ''}
+            onChange={(e) => onChange({ ...conditions, region: (e.target.value || undefined) as OfferConditions['region'] })}
+          >
+            <option value="">選択しない・九州以外</option>
+            <option value="kyushu">九州</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
   )
 }
 
