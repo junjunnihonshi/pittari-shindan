@@ -223,7 +223,11 @@ export function InternetDiagnosisPage() {
               <small>8つの質問で</small>約1分
             </li>
           </ul>
-          <p className="inet-hero__copy">光回線・ホームルーター・モバイルWi-Fiから診断</p>
+          <p className="inet-hero__copy">
+            8つの質問で、<span className="phrase">あなたの暮らしに合った</span>
+            <span className="phrase">ネット回線がわかる！</span>
+          </p>
+          <p className="inet-hero__types">光回線・ホームルーター・モバイルWi-Fiの3種類から診断</p>
           <a ref={heroCtaRef} href="#diagnosis" className="inet-cta" onClick={startDiagnosis}>
             無料で診断する<span aria-hidden="true">▶</span>
           </a>
