@@ -8,11 +8,9 @@ export interface InternetOfferCopy {
   label: string
   /** サービス名の下の短い説明 */
   tagline: string
-  /** 広告リンクの直前に出す、リンク先で確認できる内容 */
-  beforeCta: string
 }
 
-const fiber = { label: '自宅でのネット利用を見直したい方へ', beforeCta: '最新の料金・提供エリア・特典はリンク先で確認' }
+const fiber = { label: '自宅でのネット利用を見直したい方へ' }
 
 export const internetOfferCopy: Record<string, InternetOfferCopy> = {
   nuro: { ...fiber, tagline: '光回線の提供条件を確認' },
@@ -24,12 +22,11 @@ export const internetOfferCopy: Record<string, InternetOfferCopy> = {
   bbiq: { ...fiber, label: '九州にお住まいの方へ', tagline: '九州7県の一部地域が対象の光回線' },
   mec: { ...fiber, tagline: '光回線の料金・工事費を確認' },
   otegaru: { ...fiber, tagline: '光回線の料金・契約期間を確認' },
-  'softbank-air': { label: '自宅中心で使いたい方へ', tagline: '回線工事なしで自宅にWi-Fi', beforeCta: '最新の料金・キャンペーンはリンク先で確認' },
-  'gmo-wimax': { label: '端末の選択肢を確認したい方へ', tagline: '使い方に合わせて端末を選ぶ', beforeCta: '最新の料金・端末情報はリンク先で確認' },
-  'biglobe-wimax': { label: '端末の選択肢を確認したい方へ', tagline: '使い方に合わせて端末を選ぶ', beforeCta: '最新の料金・端末情報はリンク先で確認' },
+  'softbank-air': { label: '自宅中心で使いたい方へ', tagline: '回線工事なしで自宅にWi-Fi' },
+  'gmo-wimax': { label: '端末の選択肢を確認したい方へ', tagline: '使い方に合わせて端末を選ぶ' },
+  'biglobe-wimax': { label: '端末の選択肢を確認したい方へ', tagline: '使い方に合わせて端末を選ぶ' },
   'monster-mobile': {
     label: '外出先でのネット利用を検討している方へ',
     tagline: 'モバイル通信の選択肢',
-    beforeCta: '最新の料金・データ容量・対応端末はリンク先で確認',
   },
 }

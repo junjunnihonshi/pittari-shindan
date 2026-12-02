@@ -110,6 +110,12 @@ function scrollToId(id: string) {
   target.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' })
   return true
 }
+/** 画面上部に固定されているサイトのヘッダーの下端（固定されていなければ 0） */
+function fixedHeaderBottom(): number {
+  const header = document.querySelector('.site-header')
+  if (!header || !/fixed|sticky/.test(getComputedStyle(header).position)) return 0
+  return Math.max(0, header.getBoundingClientRect().bottom)
+}
 function jumpTo(e: MouseEvent<HTMLAnchorElement>) {
   if (scrollToId(e.currentTarget.hash.slice(1))) e.preventDefault()
 }
@@ -145,8 +151,10 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
     shownStep.current = step
     headingRef.current?.focus({ preventScroll: true })
     const el = panelRef.current
-    const top = el?.getBoundingClientRect().top ?? 0
-    if (el && (finished || top < 80 || top > window.innerHeight * 0.45)) el.scrollIntoView({ block: 'start' })
+    if (!el) return
+    const top = el.getBoundingClientRect().top
+    const offset = fixedHeaderBottom() + 12
+    if (finished || top < offset || top > window.innerHeight * 0.45) window.scrollTo({ top: top + window.scrollY - offset })
   }, [step, finished])
 
   // 下部の固定CTA（スマホ・診断を始める前だけ）：最初のCTAが画面外に出たときだけ表示し、診断・掲載サービス・下部CTA・フッターが見えている間は隠す
@@ -443,7 +451,7 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
             </h2>
             <p className="inet-disclosure">
               <span className="inet-pr">PR</span>
-              広告リンクのあるサービスを掲載しています。掲載順はおすすめの順位ではありません。どれが合いやすいかは、上の診断で確認できます。
+              広告リンクのあるサービスを掲載しています。掲載順はおすすめの順位ではありません。どれが合いやすいかは、上の診断で確認できます。画像は回線タイプのイメージで、実際の製品ではありません。
             </p>
             <div className="inet-cards">
               {listedOffers.map((o) => (
@@ -608,7 +616,7 @@ function InternetResult({ type, reasons, matched, alternatives, conditions, onCo
           </div>
           <p className="inet-disclosure">
             <span className="inet-pr">PR</span>
-            広告リンクのあるサービスを掲載しています。掲載順はおすすめの順位ではありません。
+            広告リンクのあるサービスを掲載しています。掲載順はおすすめの順位ではありません。画像は回線タイプのイメージで、実際の製品ではありません。
           </p>
           {alternatives.length > 0 && matched.length > 0 && (
             <p className="inet-result__alt-note">
@@ -697,9 +705,13 @@ interface OfferCardProps {
   type?: InternetDiagnosisType
 }
 
+/** カードのタグに出すラベル。回線種別・工事は別に出し、ヘッダーのラベルと重なるもの（携帯会社向け）や、分類だけのものは出さない */
+const conditionLabels = new Set(['九州7県の一部地域', '端末により持ち運び可'])
+
 /**
- * 案件カード：ラベル → サービス名・短い説明 → 特徴 → 申し込み前に確認 → A8 の広告リンク。
- * 広告リンクは A8.net の広告コードをそのまま出す（文言・href・計測用画像は変えない。カード全体はリンクにしない）
+ * 案件カード：ラベル → サービス名・短い説明・回線の種類と条件 → 特徴 → 申し込み前に確認 → A8 の広告リンク → 補足説明（折りたたみ）。
+ * 広告リンクは A8.net の広告コードをそのまま出す（文言・href・計測用画像は変えない。カード全体はリンクにしない）。
+ * 提供条件・制限（申し込み前に確認・工事・地域）は折りたたまない
  */
 function OfferCard({ offer, alternative, placement, type }: OfferCardProps) {
   // 広告コードの HTML は変えず、広告リンクそのもののクリックだけを計測する（カードの他の場所では送らない）
@@ -716,40 +728,41 @@ function OfferCard({ offer, alternative, placement, type }: OfferCardProps) {
         <span className="inet-pr">PR</span>
       </div>
       <div className="inet-card__body">
-        <div>
-          <h4 id={`${id}-name`}>{offer.name}</h4>
-          {copy && <p className="inet-card__tagline">{copy.tagline}</p>}
-        </div>
-        <div className="inet-card__visual">
+        <div className="inet-card__top">
           <figure>
             <img src={lineImage[offerKind(offer)]} alt="" width="200" height="150" loading="lazy" />
+            <figcaption>イメージ</figcaption>
           </figure>
           <div>
-            <ul className="inet-card__points" aria-label="こんな方に合いやすい">
-              {offer.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-            <ul className="inet-tags" aria-label="特徴">
+            <h4 id={`${id}-name`}>{offer.name}</h4>
+            {copy && <p className="inet-card__tagline">{copy.tagline}</p>}
+            <ul className="inet-card__chips" aria-label="回線の種類と条件">
               <li>{offer.compare.line}</li>
+              <li>工事：{offer.compare.construction}</li>
               {offer.labels
-                .filter((l) => l !== offer.compare.line)
+                .filter((l) => conditionLabels.has(l))
                 .map((l) => (
                   <li key={l}>{l}</li>
                 ))}
             </ul>
           </div>
         </div>
-        <p className="inet-card__imgnote">回線タイプのイメージ（実際の製品ではありません）</p>
-        <div className="inet-card__checks">
-          <b>申し込み前に確認</b>
-          <p>{offer.compare.check}</p>
-          <p className="inet-card__desc">{offer.description}</p>
-        </div>
+        <ul className="inet-card__points" aria-label="こんな方に合いやすい">
+          {offer.points.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+        <p className="inet-card__check">
+          <b>申し込み前に確認：</b>
+          {offer.compare.check}
+        </p>
         <div className="inet-card__action">
-          <p>{copy?.beforeCta ?? '最新の料金・提供条件はリンク先で確認'}</p>
           <AffiliateAdHtml html={offer.affiliateHtml} />
           <p className="inet-card__dest">最新の料金・提供エリア・契約条件はリンク先でご確認ください。</p>
+          <details className="inet-card__more">
+            <summary>サービスの補足説明</summary>
+            <p>{offer.description}</p>
+          </details>
         </div>
       </div>
     </article>

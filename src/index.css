@@ -5011,23 +5011,6 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   line-height: 1.6;
   vertical-align: 2px;
 }
-.inet-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.inet-tags li {
-  padding: 2px 10px;
-  border: 1.5px solid var(--inet-blue);
-  border-radius: 3px;
-  background: #fff;
-  color: var(--inet-blue);
-  font-size: 0.82rem;
-  font-weight: 800;
-}
 .inet-section {
   padding: 52px 0;
 }
@@ -6237,23 +6220,6 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   font-size: 1rem;
   font-weight: 800;
 }
-.inet-card__visual {
-  display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
-  gap: 12px;
-  align-items: start;
-}
-.inet-card__visual figure {
-  margin: 0;
-  padding: 6px;
-  border-radius: 15px;
-  background: #edf7fc;
-}
-.inet-card__visual img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 .inet-card__points {
   margin: 0 0 8px;
   padding: 0;
@@ -6273,32 +6239,6 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   font-weight: 900;
   content: '✓';
 }
-.inet-card__imgnote {
-  margin-top: -6px;
-  color: var(--inet-muted);
-  font-size: 0.7rem;
-}
-.inet-card__checks {
-  padding: 12px;
-  border-radius: 10px;
-  background: #f5f8fb;
-  color: #43566a;
-  font-size: 0.85rem;
-  line-height: 1.6;
-}
-.inet-card__checks b {
-  display: block;
-  margin-bottom: 2px;
-  color: var(--inet-ink);
-}
-.inet-card__checks > p:first-of-type {
-  color: var(--inet-ink);
-  font-weight: 700;
-}
-.inet-card__desc {
-  margin-top: 4px;
-  font-size: 0.78rem;
-}
 .inet-card__action {
   margin-top: auto;
 }
@@ -6310,7 +6250,7 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   text-align: center;
 }
 .inet-card__action > p.inet-card__dest {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   font-weight: 500;
 }
 .inet-card__alt {
@@ -6414,9 +6354,6 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     padding: 18px;
     gap: 14px;
   }
-  .inet-card__visual {
-    grid-template-columns: 104px minmax(0, 1fr);
-  }
 }
 @media (min-width: 800px) {
   .inet-fv__inner {
@@ -6450,5 +6387,111 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 @media (prefers-reduced-motion: reduce) {
   .inet-quiz {
     animation: none;
+  }
+}
+
+/* 広告カード（コンパクト版）：重複文言を除き、広告ボタンをメリットの近くに置く */
+.inet-card__body {
+  gap: 8px;
+  padding: 12px 15px 10px;
+}
+.inet-card__top {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.inet-card__top figure {
+  margin: 0;
+}
+.inet-card__top img {
+  display: block;
+  width: 72px;
+  height: auto;
+  padding: 4px;
+  border-radius: 12px;
+  background: #edf7fc;
+}
+.inet-card__top figcaption {
+  margin-top: 4px;
+  color: var(--inet-muted);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+.inet-card__tagline {
+  margin-top: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.inet-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.inet-card__chips li {
+  padding: 1px 8px;
+  border: 1px solid #9fbcd4;
+  border-radius: 4px;
+  color: var(--inet-navy);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.inet-card__points {
+  margin: 0;
+}
+.inet-card__points li {
+  margin: 1px 0;
+}
+.inet-card__head {
+  padding: 7px 14px;
+}
+.inet-card__check {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f5f8fb;
+  color: var(--inet-ink);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.inet-card__check b {
+  color: var(--inet-ink);
+}
+.inet-card__dest {
+  margin: 6px 0 0;
+  color: var(--inet-muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+.inet-card__more {
+  margin-top: 2px;
+  color: var(--inet-muted);
+  font-size: 0.8rem;
+}
+.inet-card__more summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--inet-blue);
+  font-weight: 700;
+  cursor: pointer;
+}
+.inet-card__more p {
+  padding: 0 4px 4px;
+  line-height: 1.6;
+}
+@media (min-width: 640px) {
+  .inet-card__body {
+    gap: 12px;
+    padding: 18px 18px 12px;
+  }
+  .inet-card__top {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+  .inet-card__top img {
+    width: 88px;
   }
 }
