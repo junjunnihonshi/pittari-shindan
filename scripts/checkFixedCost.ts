@@ -331,8 +331,11 @@ const bannerLayouts = [
   { name: '320', sideGutter: 16, contentWidth: 288, mobile: true },
   { name: '390', sideGutter: 16, contentWidth: 358, mobile: true },
   { name: '768', sideGutter: 24, contentWidth: 720, mobile: false },
-  { name: '1280', sideGutter: 124, contentWidth: 952, mobile: false },
-  { name: '1440', sideGutter: 204, contentWidth: 952, mobile: false },
+  { name: '1024', sideGutter: 24, contentWidth: 976, mobile: false },
+  { name: '1280', sideGutter: 224, contentWidth: 832, mobile: false },
+  { name: '1366', sideGutter: 267, contentWidth: 832, mobile: false },
+  { name: '1440', sideGutter: 284, contentWidth: 872, mobile: false },
+  { name: '1600', sideGutter: 344, contentWidth: 912, mobile: false },
   { name: '1920', sideGutter: 444, contentWidth: 952, mobile: false },
 ]
 const bannerSummary: string[] = []
@@ -348,7 +351,8 @@ for (const page of ['organic', 'paid'] as const) {
         assert.ok(page === 'paid' ? c.paidEnabled && paidLpOfferIds.includes(c.offerId) : c.organicEnabled, c.id)
         if (placement.startsWith('side')) assert.ok(!layout.mobile && layout.sideGutter >= c.width + 16, `${c.id} ${layout.name}`)
         else assert.ok(layout.contentWidth >= c.width, `${c.id} ${layout.name}`)
-        if (layout.mobile) assert.ok(c.width === 300 && c.height === 250 && placement === 'result_bottom', `${c.id} ${layout.name}`)
+        if (layout.mobile) assert.ok(c.width === 300 && c.height === 250 && (placement === 'result_bottom' || placement === 'entry_inline'), `${c.id} ${layout.name}`)
+        if (placement === 'entry_inline') assert.ok(phase === 'entry' && !sel.side_left && !sel.side_right, `${c.id} ${layout.name}`)
       }
       if (page === 'paid') assert.equal(placed.length, 0, '有料流入専用ページのバナーは、掲載条件の確認まで表示しません')
       bannerSummary.push(`${page}/${layout.name}/${phase}:${placed.map(([p, c]) => `${p}=${c.id}`).join('+') || '-'}`)
@@ -369,7 +373,7 @@ const walkBanners = (values: string[]) => {
     for (const [page, offers] of [['organic', internetOffers], ['paid', paidLpOffers]] as const) {
       const { matched, alternatives } = selectInternetOfferGroups(offers, type, answers, conditions)
       const shown = [...matched, ...alternatives].map((o) => o.id)
-      for (const layout of [bannerLayouts[1], bannerLayouts[5]]) {
+      for (const layout of [bannerLayouts[1], bannerLayouts[8]]) {
         const sel = selectBanners({
           category: 'internet',
           page,

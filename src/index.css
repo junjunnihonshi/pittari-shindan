@@ -6551,3 +6551,20 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   top: 56px;
   margin: 0;
 }
+
+/* サイドバナー用の余白：中央の本文の最大幅（質問パネルは従来どおり） */
+@media (min-width: 1025px) and (max-width: 1439px) {
+  .inet .inet-wrap:not(.inet-wrap--quiz) {
+    max-width: 880px;
+  }
+}
+@media (min-width: 1440px) and (max-width: 1599px) {
+  .inet .inet-wrap:not(.inet-wrap--quiz) {
+    max-width: 920px;
+  }
+}
+@media (min-width: 1600px) and (max-width: 1919px) {
+  .inet .inet-wrap:not(.inet-wrap--quiz) {
+    max-width: 960px;
+  }
+}

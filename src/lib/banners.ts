@@ -57,7 +57,12 @@ function sizesFor(ctx: BannerContext, placement: BannerPlacement): [number, numb
     if (ctx.mobile) return []
     return ([[300, 250], [120, 120]] as [number, number][]).filter(([w]) => ctx.sideGutter >= w + BANNER_MARGIN)
   }
-  if (placement === 'entry_inline') return ctx.phase === 'entry' && !ctx.mobile ? ([[468, 60]] as [number, number][]).filter(([w]) => ctx.contentWidth >= w) : []
+  // 入口の本文（診断開始CTAより下の説明セクション）：サイド枠を置けないときの代わり。スマホは 300×250 だけ
+  if (placement === 'entry_inline') {
+    if (ctx.phase !== 'entry') return []
+    const sizes: [number, number][] = ctx.mobile ? [[300, 250]] : [[468, 60], [300, 250]]
+    return sizes.filter(([w]) => ctx.contentWidth >= w)
+  }
   // result_bottom：PC は 660×533 か 300×250、スマホは 300×250 が収まる場合だけ（縮小しない）
   if (ctx.phase !== 'result') return []
   const sizes: [number, number][] = ctx.mobile ? [[300, 250]] : [[660, 533], [300, 250]]
@@ -66,16 +71,18 @@ function sizesFor(ctx: BannerContext, placement: BannerPlacement): [number, numb
 
 /**
  * 表示するバナーを選ぶ。同じ素材・同じ案件は同時に1つだけ。PC は最大3枠、スマホは最大1枠。
- * 結果下部 → 入口の本文 → 左 → 右の順に、優先順の素材から決める（固定順。時間で入れ替えない）
+ * 結果下部 → 右 → 左の順に、優先順の素材から決める（固定順。時間で入れ替えない）。左右は片側だけでもよい。
+ * 入口でサイド枠を1つも置けないときだけ、入口の本文に1枠置く
  */
 export function selectBanners(ctx: BannerContext): BannerSelection {
-  const order: BannerPlacement[] = ['result_bottom', 'entry_inline', 'side_left', 'side_right']
+  const order: BannerPlacement[] = ['result_bottom', 'side_right', 'side_left', 'entry_inline']
   const max = ctx.mobile ? 1 : 3
   const used = new Set<string>()
   const selection: BannerSelection = {}
   let count = 0
   for (const placement of order) {
     if (count >= max) break
+    if (placement === 'entry_inline' && (selection.side_left || selection.side_right)) continue
     const sizes = sizesFor(ctx, placement)
     if (!sizes.length) continue
     const candidates = eligibleBanners(ctx, placement).filter((c) => !used.has(c.offerId))
@@ -84,11 +91,6 @@ export function selectBanners(ctx: BannerContext): BannerSelection {
     selection[placement] = pick
     used.add(pick.offerId)
     count++
-  }
-  // 左右のどちらか一方だけになったときは、見た目の釣り合いのため両方とも出さない
-  if (!!selection.side_left !== !!selection.side_right) {
-    delete selection.side_left
-    delete selection.side_right
   }
   return selection
 }
