@@ -1,17 +1,8 @@
 import { Fragment, useEffect, useRef, useState, type MouseEvent, type RefObject } from 'react'
 import { AffiliateAdHtml } from '../components/AffiliateAdHtml.tsx'
 import { FixedCostCard } from '../components/FixedCostCard.tsx'
-import { Icon, type IconName } from '../components/Icon.tsx'
+import { GuideCharacter, LineTypeArt, RouterCharacter, TownSkyline, TroubleIcon } from '../components/InternetLpArt.tsx'
 import { Link } from '../components/Link.tsx'
-import { ProgressBar } from '../components/ProgressBar.tsx'
-import {
-  ChecklistIllustration,
-  FiberIllustration,
-  HomeRouterIllustration,
-  InternetHeroIllustration,
-  MobileWifiIllustration,
-  PreparingIllustration,
-} from '../components/SiteIllustrations.tsx'
 import { internetMeta } from '../config/seo.ts'
 import { fixedCostCategories, internetPath } from '../data/fixedCosts/categories.ts'
 import {
@@ -22,26 +13,72 @@ import {
 } from '../data/fixedCosts/internetDiagnosis.ts'
 import { internetOffers, type InternetOffer } from '../data/fixedCosts/internetOffers.ts'
 import { diagnoseInternet, selectInternetOffers } from '../engine/internetDiagnosis.ts'
+import { emitInternetEvent } from '../lib/internetEvents.ts'
 import { useSeo } from '../lib/seo.ts'
 
-/** タイプごとの見た目（判定には使わない） */
-const typeVisuals: Record<InternetDiagnosisType, { Illustration: () => React.JSX.Element; icon: IconName; focus?: string }> = {
-  'speed-fiber': { Illustration: FiberIllustration, icon: 'gauge', focus: '通信速度' },
-  'balanced-fiber': { Illustration: FiberIllustration, icon: 'wifi' },
-  'cost-fiber': { Illustration: FiberIllustration, icon: 'yen', focus: '月額料金' },
-  'home-router': { Illustration: HomeRouterIllustration, icon: 'home', focus: 'エリア・利用環境' },
-  'mobile-wifi': { Illustration: MobileWifiIllustration, icon: 'phone', focus: 'エリア・利用環境' },
+/** 結果のイラスト（判定には使わない） */
+const lineArt: Record<InternetDiagnosisType, 'fiber' | 'router' | 'mobile'> = {
+  'speed-fiber': 'fiber',
+  'balanced-fiber': 'fiber',
+  'cost-fiber': 'fiber',
+  'home-router': 'router',
+  'mobile-wifi': 'mobile',
 }
 
-/** 比較するときの見方。料金や速度の数値は変わりやすいため書かない */
-const compareAxes: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'yen', title: '月額料金', text: '通常の月額だけでなく、初期費用や特典条件も確認' },
-  { icon: 'gauge', title: '通信速度', text: '最大速度だけでなく、利用環境による違いも確認' },
-  { icon: 'pin', title: 'エリア・利用環境', text: '住所や建物、電波状況によって利用可否が変わります' },
-  { icon: 'document', title: '契約条件', text: '契約期間・解約条件・端末条件などを確認' },
+const troubles = [
+  { icon: 'cost', text: '毎月の料金が高い' },
+  { icon: 'slow', text: 'Wi-Fiが遅い・途切れる' },
+  { icon: 'construction', text: '工事をしたくない' },
+  { icon: 'unknown', text: 'どの回線がいいかわからない' },
+] as const
+
+/** 回線の種類ごとの一般的な特徴（サービス・契約内容によって異なる。料金や速度の数値は載せない） */
+const lineTypes = ['光回線', 'ホームルーター', 'モバイルWi-Fi']
+const lineRows: { label: string; cells: { mark?: string; text: string; good?: boolean }[] }[] = [
+  {
+    label: '通信の安定性',
+    cells: [
+      { mark: '◎', text: '安定しやすい', good: true },
+      { mark: '○', text: '電波環境による' },
+      { mark: '○', text: '電波環境による' },
+    ],
+  },
+  {
+    label: '開通工事',
+    cells: [{ text: '必要な場合あり' }, { text: '原則不要', good: true }, { text: '原則不要', good: true }],
+  },
+  {
+    label: '外出先での利用',
+    cells: [{ text: 'できない' }, { text: '原則自宅で利用' }, { text: '持ち運べる', good: true }],
+  },
+  {
+    label: '向いている人',
+    cells: [{ text: '自宅で動画やゲーム、在宅勤務をよくする' }, { text: '工事を避けて自宅で使いたい' }, { text: '外出先でも使いたい' }],
+  },
 ]
 
-/** 進捗バーの下に出す一言（step は0始まり。残りの問数には表示中の質問を含む） */
+const tips = [
+  { title: '月額料金だけで決めない', text: '工事費や端末代、契約期間中の総額、解約時の費用もあわせて確認しましょう。' },
+  { title: '自宅で使えるか確認する', text: '提供エリアや建物の設備、室内の電波状況によって、使える回線は変わります。' },
+  { title: 'スマホとのセット割も確認する', text: '適用条件を確認し、スマホ代を含めた毎月の支出で比べましょう。' },
+  { title: '引越しの予定も考える', text: '近いうちに引越す場合は、移転の手続きや解約時の条件も確認しておくと安心です。' },
+]
+
+const faqs = [
+  { q: '診断に料金はかかりますか？', a: 'かかりません。会員登録や、氏名・電話番号などの入力も必要ありません。' },
+  { q: '回答した内容は保存されますか？', a: '保存しません。回答と結果の計算はお使いのブラウザ内だけで行い、当サイトのサーバーにも送信しません。' },
+  { q: '診断結果の回線を必ず契約する必要はありますか？', a: 'ありません。回線選びの参考にしていただくための診断です。' },
+  {
+    q: '診断すれば必ず料金が安くなりますか？',
+    a: 'いいえ。契約状況や利用条件によっては、今の回線を続けるほうが合っている場合もあります。',
+  },
+  {
+    q: '掲載しているサービスの順番は、おすすめ順ですか？',
+    a: 'おすすめ順位ではありません。診断タイプに合う、広告リンクのあるサービスを掲載しています。',
+  },
+]
+
+/** 進捗の一言（step は0始まり。残りの問数には表示中の質問を含む） */
 function progressNote(step: number): string {
   if (step === 0) return '約1分で診断できます'
   if (step === questions.length - 1) return 'これが最後の質問です'
@@ -49,13 +86,16 @@ function progressNote(step: number): string {
 }
 
 /** ページ内リンクの移動先まで、なめらかにスクロールする（固定ヘッダーの分は html の scroll-padding-top で空ける） */
-function jumpTo(e: MouseEvent<HTMLAnchorElement>) {
-  const target = document.getElementById(e.currentTarget.hash.slice(1))
-  if (!target) return
-  e.preventDefault()
+function scrollToId(id: string) {
+  const target = document.getElementById(id)
+  if (!target) return false
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   target.focus({ preventScroll: true })
   target.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' })
+  return true
+}
+function jumpTo(e: MouseEvent<HTMLAnchorElement>) {
+  if (scrollToId(e.currentTarget.hash.slice(1))) e.preventDefault()
 }
 
 export function InternetDiagnosisPage() {
@@ -67,6 +107,10 @@ export function InternetDiagnosisPage() {
   const headingRef = useRef<HTMLHeadingElement>(null)
   const shownStep = useRef(0)
 
+  const finished = step >= questions.length
+  const result = finished ? diagnoseInternet(answers) : null
+  const resultOffers = result ? selectInternetOffers(internetOffers, result.type) : []
+
   // 質問・結果が切り替わったら、見出しにフォーカスして診断エリアの先頭を見せる（最初の表示では動かさない）
   useEffect(() => {
     if (shownStep.current === step) return
@@ -74,21 +118,34 @@ export function InternetDiagnosisPage() {
     headingRef.current?.focus({ preventScroll: true })
     const el = panelRef.current
     const top = el?.getBoundingClientRect().top ?? 0
-    // 固定表示のヘッダーに隠れるときと、上の紹介で診断エリアが下に押されているときだけ動かす
-    if (el && (top < 80 || top > 240)) el.scrollIntoView({ block: 'start' })
+    if (el && (top < 80 || top > window.innerHeight * 0.45)) el.scrollIntoView({ block: 'start' })
   }, [step])
 
-  const finished = step >= questions.length
   const question = questions[step]
+  const answer = (id: string) => {
+    if (step === 0 && Object.keys(answers).length === 0) emitInternetEvent('internet_diagnosis_start')
+    const next = { ...answers, [question.id]: id }
+    setAnswers(next)
+    if (step + 1 === questions.length) emitInternetEvent('internet_diagnosis_complete', { type: diagnoseInternet(next).type })
+    setStep(step + 1)
+  }
   const restart = () => {
     setAnswers({})
     setStep(0)
   }
+  const startDiagnosis = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    if (!scrollToId('diagnosis')) return
+    headingRef.current?.focus({ preventScroll: true })
+  }
+
+  // 結果に出した案件は、下の「掲載中のサービス」には重ねて出さない（同じ広告を同時に2回表示しない）
+  const listedOffers = selectAllOffers().filter((o) => !resultOffers.some((r) => r.id === o.id))
 
   return (
-    <div className="net-bg">
-      <div className="container page net-page">
-        <nav className="breadcrumb" aria-label="パンくずリスト">
+    <div className="inet">
+      <div className="inet-crumb">
+        <nav className="inet-wrap breadcrumb" aria-label="パンくずリスト">
           <ol>
             <li>
               <Link to="/">ホーム</Link>
@@ -96,161 +153,322 @@ export function InternetDiagnosisPage() {
             <li aria-current="page">ネット回線診断</li>
           </ol>
         </nav>
-
-        {/* 結果画面では、診断結果を主役にするため見出しだけにする */}
-        {finished ? (
-          <header className="net-title">
-            <h1>
-              <Icon name="wifi" size={22} />
-              ネット回線ピッタリ診断
-            </h1>
-          </header>
-        ) : (
-          <header className="net-intro">
-            <div className="net-intro__text">
-              <p className="net-intro__label">
-                <Icon name="wifi" size={16} />
-                回線タイプを診断
-              </p>
-              <h1>
-                <span className="phrase">ネット回線</span>
-                <span className="phrase">ピッタリ診断</span>
-              </h1>
-              <p className="net-intro__lead">
-                <span className="phrase">8つの質問で、</span>
-                <span className="phrase">あなたに合いやすい</span>
-                <span className="phrase">回線タイプをチェック</span>
-              </p>
-              <ul className="net-intro__badges">
-                <li>
-                  <Icon name="clock" size={16} />
-                  約1分
-                </li>
-                <li>
-                  <Icon name="check" size={16} />
-                  無料
-                </li>
-                <li>
-                  <Icon name="user" size={16} />
-                  会員登録不要
-                </li>
-              </ul>
-            </div>
-            <div className="net-intro__visual">
-              <InternetHeroIllustration />
-              <ul className="net-intro__types" aria-label="診断でわかる回線の種類">
-                <li>光回線</li>
-                <li>ホームルーター</li>
-                <li>モバイルWi-Fi</li>
-              </ul>
-            </div>
-          </header>
-        )}
-
-        <div className={finished ? 'net-result' : 'net-quiz'} ref={panelRef}>
-          {finished ? (
-            <InternetResult answers={answers} headingRef={headingRef} onRestart={restart} />
-          ) : (
-            <>
-              <ProgressBar current={step + 1} total={questions.length} />
-              <p className="net-quiz__note">
-                <Icon name="clock" size={16} />
-                {progressNote(step)}
-              </p>
-              <h2 className="question__text question__text--phrases" id="question-title" ref={headingRef} tabIndex={-1}>
-                {question.phrases.map((phrase, i) => (
-                  <Fragment key={phrase}>
-                    {i > 0 && <wbr />}
-                    {phrase}
-                  </Fragment>
-                ))}
-              </h2>
-              <div className="question__options" role="group" aria-labelledby="question-title">
-                {question.options.map((o) => {
-                  const selected = answers[question.id] === o.id
-                  return (
-                    <button
-                      key={`${question.id}-${o.id}`}
-                      type="button"
-                      className={`option-button${selected ? ' is-selected' : ''}`}
-                      aria-pressed={selected}
-                      onClick={() => {
-                        setAnswers((prev) => ({ ...prev, [question.id]: o.id }))
-                        setStep(step + 1)
-                      }}
-                    >
-                      <span className="option-button__check" aria-hidden="true">
-                        {selected ? '✓' : ''}
-                      </span>
-                      <span className="option-button__body">
-                        <span className="option-button__label">{o.label}</span>
-                      </span>
-                      <span className="net-quiz__arrow">
-                        <Icon name="arrow" size={18} />
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
-              {step > 0 && (
-                <div className="question__nav">
-                  <button type="button" className="button button--ghost" onClick={() => setStep(step - 1)}>
-                    ← 戻る
-                  </button>
-                </div>
-              )}
-            </>
-          )}
-        </div>
-
-        {finished && (
-          <section id="other-costs" className="section" tabIndex={-1} aria-labelledby="other-costs-title">
-            <h2 id="other-costs-title" className="section__title section__title--small">
-              ほかの固定費もチェック
-            </h2>
-            <div className="cost-grid cost-grid--three">
-              {fixedCostCategories
-                .filter((c) => c.path !== internetPath)
-                .map((c) => (
-                  <FixedCostCard key={c.id} category={c} />
-                ))}
-            </div>
-          </section>
-        )}
       </div>
+
+      {/* 1. ファーストビュー */}
+      <section className="inet-hero" aria-labelledby="inet-title">
+        <TownSkyline />
+        <div className="inet-hero__inner">
+          <p className="inet-ribbon">暮らしに合わせて、かしこく選ぶ</p>
+          <div className="inet-headline">
+            <p className="inet-headline__lead">もう迷わない！</p>
+            <h1 id="inet-title">
+              ネット回線<span>ピッタリ診断</span>
+            </h1>
+          </div>
+          <div className="inet-hero__art inet-hero__art--left">
+            <GuideCharacter />
+          </div>
+          <div className="inet-hero__art inet-hero__art--right">
+            <RouterCharacter />
+          </div>
+          <ul className="inet-proof">
+            <li>
+              <small>料金はかかりません</small>完全無料
+            </li>
+            <li>
+              <small>個人情報の入力なし</small>登録不要
+            </li>
+            <li>
+              <small>8つの質問で</small>約1分
+            </li>
+          </ul>
+          <p className="inet-hero__copy">光回線・ホームルーター・モバイルWi-Fiから診断</p>
+          <a href="#diagnosis" className="inet-cta" onClick={startDiagnosis} data-track="internet_diagnosis_cta">
+            無料で診断する<span aria-hidden="true">▶</span>
+          </a>
+          <p className="inet-hero__sub">診断だけのご利用もできます。</p>
+        </div>
+      </section>
+
+      {/* 2. 診断開始への導線 */}
+      <section className="inet-flow" aria-label="診断の流れ">
+        <ol className="inet-wrap">
+          <li>
+            <b>1</b>
+            <span>8つの質問に答える</span>
+          </li>
+          <li>
+            <b>2</b>
+            <span>合いやすい回線タイプがわかる</span>
+          </li>
+          <li>
+            <b>3</b>
+            <span>確認ポイントとサービスをチェック</span>
+          </li>
+        </ol>
+      </section>
+
+      {/* 3. よくある悩み */}
+      <section className="inet-section" aria-labelledby="inet-troubles-title">
+        <div className="inet-wrap">
+          <h2 id="inet-troubles-title" className="inet-h2">
+            ネット回線、<span className="phrase">こんなお悩みありませんか？</span>
+          </h2>
+          <ul className="inet-troubles">
+            {troubles.map((t) => (
+              <li key={t.icon}>
+                <TroubleIcon name={t.icon} />
+                {t.text}
+              </li>
+            ))}
+          </ul>
+          <div className="inet-message">
+            <div className="inet-message__art">
+              <GuideCharacter />
+            </div>
+            <p>
+              料金だけで選ぶと、使い方に合わないこともあります。まずは、ご自宅の環境やインターネットの使い方から、合いやすい回線タイプを確認してみましょう。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 4・5. 質問と診断結果 */}
+      <section id="diagnosis" className="inet-diagnosis" tabIndex={-1} aria-labelledby="inet-diagnosis-title">
+        <div className="inet-wrap">
+          <p className="inet-label">無料・登録不要</p>
+          <h2 id="inet-diagnosis-title" className="inet-h2">
+            {finished ? 'あなたの診断結果' : 'あなたに合うネット回線を診断'}
+          </h2>
+          <div ref={panelRef} className="inet-panel">
+            {result ? (
+              <InternetResult
+                type={result.type}
+                reasons={result.reasons}
+                offers={resultOffers}
+                headingRef={headingRef}
+                onRestart={restart}
+              />
+            ) : (
+              <div className="inet-quiz">
+                <div className="inet-quiz__step">
+                  <span>
+                    質問 <b>{step + 1}</b> / {questions.length}
+                  </span>
+                  <span>{progressNote(step)}</span>
+                </div>
+                <div
+                  className="inet-quiz__track"
+                  role="progressbar"
+                  aria-label="診断の進み具合"
+                  aria-valuemin={0}
+                  aria-valuemax={questions.length}
+                  aria-valuenow={step + 1}
+                  aria-valuetext={`全${questions.length}問中${step + 1}問目`}
+                >
+                  <span style={{ width: `${((step + 1) / questions.length) * 100}%` }} />
+                </div>
+                <h3 id="inet-question" ref={headingRef} tabIndex={-1}>
+                  {question.phrases.map((phrase, i) => (
+                    <Fragment key={phrase}>
+                      {i > 0 && <wbr />}
+                      {phrase}
+                    </Fragment>
+                  ))}
+                </h3>
+                <div className="inet-answers" role="group" aria-labelledby="inet-question">
+                  {question.options.map((o) => {
+                    const selected = answers[question.id] === o.id
+                    return (
+                      <button
+                        key={`${question.id}-${o.id}`}
+                        type="button"
+                        className={selected ? 'is-selected' : undefined}
+                        aria-pressed={selected}
+                        onClick={() => answer(o.id)}
+                      >
+                        {o.label}
+                      </button>
+                    )
+                  })}
+                </div>
+                <div className="inet-quiz__foot">
+                  {step > 0 ? (
+                    <button type="button" className="inet-back" onClick={() => setStep(step - 1)}>
+                      ← 前の質問に戻る
+                    </button>
+                  ) : (
+                    <span />
+                  )}
+                  <span className="inet-quiz__hint">回答は保存されません</span>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. 回線タイプ別の比較表 */}
+      <section className="inet-section" aria-labelledby="inet-types-title">
+        <div className="inet-wrap">
+          <h2 id="inet-types-title" className="inet-h2">
+            3種類のネット回線、<span className="phrase">何が違う？</span>
+          </h2>
+          <div className="inet-types__arts" aria-hidden="true">
+            <LineTypeArt kind="fiber" />
+            <LineTypeArt kind="router" />
+            <LineTypeArt kind="mobile" />
+          </div>
+          <table className="inet-table">
+            <thead>
+              <tr>
+                <th scope="col">比較項目</th>
+                {lineTypes.map((t) => (
+                  <th key={t} scope="col">
+                    {t}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {lineRows.map((r) => (
+                <tr key={r.label}>
+                  <th scope="row">{r.label}</th>
+                  {r.cells.map((c, i) => (
+                    <td key={lineTypes[i]} className={c.good ? 'is-good' : undefined}>
+                      {c.mark && <strong aria-hidden="true">{c.mark}</strong>}
+                      {c.text}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="inet-note">一般的な特徴です。速度・容量・利用場所・工事の条件は、サービスや契約内容によって異なります。</p>
+        </div>
+      </section>
+
+      {/* 7. 回線選びの解説 */}
+      <section className="inet-tips" aria-labelledby="inet-tips-title">
+        <div className="inet-wrap">
+          <h2 id="inet-tips-title" className="inet-h2">
+            契約前に確認したい<span className="phrase">4つのポイント</span>
+          </h2>
+          <ol className="inet-tips__list">
+            {tips.map((t, i) => (
+              <li key={t.title}>
+                <b aria-hidden="true">{String(i + 1).padStart(2, '0')}</b>
+                <div>
+                  <h3>{t.title}</h3>
+                  <p>{t.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 8. 掲載中のサービス（診断結果に出したものは除く） */}
+      {listedOffers.length > 0 && (
+        <section className="inet-section inet-services" aria-labelledby="inet-services-title">
+          <div className="inet-wrap">
+            <h2 id="inet-services-title" className="inet-h2">
+              {finished ? 'そのほかの掲載サービス' : '掲載中のネット回線サービス'}
+            </h2>
+            <p className="inet-services__lead">
+              <span className="inet-pr">PR</span>
+              広告リンクのあるサービスを掲載しています。掲載順はおすすめ順位ではありません。どれが合いやすいかは、上の診断で確認できます。
+            </p>
+            <div className="inet-offers">
+              {listedOffers.map((o) => (
+                <OfferCard key={o.id} offer={o} placement="list" />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 9. よくある質問 */}
+      <section className="inet-section inet-faq" aria-labelledby="inet-faq-title">
+        <div className="inet-wrap">
+          <h2 id="inet-faq-title" className="inet-h2">
+            よくある質問
+          </h2>
+          {faqs.map((f) => (
+            <details key={f.q}>
+              <summary>
+                <span aria-hidden="true">Q</span>
+                {f.q}
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* 10. ページ下部の診断誘導 */}
+      <section className="inet-final" aria-labelledby="inet-final-title">
+        <div className="inet-final__art" aria-hidden="true">
+          <RouterCharacter />
+        </div>
+        <h2 id="inet-final-title">
+          自分に合ったネット回線を<span className="phrase">見つけよう</span>
+        </h2>
+        <p>{finished ? '回答を変えて、もう一度試すこともできます。' : 'まずは無料診断から。約1分で終わります。'}</p>
+        <a href="#diagnosis" className="inet-cta" onClick={startDiagnosis} data-track="internet_diagnosis_cta">
+          {finished ? '診断結果を見る' : '無料で診断する'}
+          <span aria-hidden="true">▶</span>
+        </a>
+      </section>
+
+      <section id="other-costs" className="inet-wrap inet-others" tabIndex={-1} aria-labelledby="other-costs-title">
+        <h2 id="other-costs-title" className="section__title section__title--small">
+          ほかの固定費もチェック
+        </h2>
+        <div className="cost-grid cost-grid--three">
+          {fixedCostCategories
+            .filter((c) => c.path !== internetPath)
+            .map((c) => (
+              <FixedCostCard key={c.id} category={c} />
+            ))}
+        </div>
+      </section>
     </div>
   )
 }
 
+/** 公開中の案件すべて（広告コードが未登録のものは出さない）。並びは priority の高い順 */
+function selectAllOffers(): InternetOffer[] {
+  return internetOffers.filter((o) => o.enabled && o.affiliateHtml !== '').sort((a, b) => b.priority - a.priority)
+}
+
 interface InternetResultProps {
-  answers: InternetAnswers
+  type: InternetDiagnosisType
+  reasons: string[]
+  offers: InternetOffer[]
   headingRef: RefObject<HTMLHeadingElement | null>
   onRestart: () => void
 }
 
-function InternetResult({ answers, headingRef, onRestart }: InternetResultProps) {
-  const { type, reasons } = diagnoseInternet(answers)
+function InternetResult({ type, reasons, offers, headingRef, onRestart }: InternetResultProps) {
   const { line, lead, label, description, features, checkPoints } = internetTypes[type]
-  const offers = selectInternetOffers(internetOffers, type)
-  const { Illustration, icon, focus } = typeVisuals[type]
 
   return (
-    <>
-      <div className="net-hero">
-        <div className="net-hero__visual">
-          <Illustration />
+    <div className="inet-result">
+      <div className="inet-result__head">
+        <div className="inet-result__art">
+          <LineTypeArt kind={lineArt[type]} />
         </div>
-        <div className="net-hero__text">
-          <p className="net-hero__eyebrow" lang="en">
-            DIAGNOSIS RESULT
-          </p>
-          <h2 className="net-hero__title" ref={headingRef} tabIndex={-1}>
+        <div>
+          <p className="inet-result__eyebrow">診断結果</p>
+          <h3 ref={headingRef} tabIndex={-1}>
             <span>
-              あなたに合いやすい回線<span className="visually-hidden">：</span>
+              あなたに合いやすい回線は<span className="visually-hidden">：</span>
             </span>
             <strong>{line}</strong>
-          </h2>
-          <p className="net-hero__lead">
+          </h3>
+          <p className="inet-result__lead">
             {lead.map((phrase) => (
               <span key={phrase} className="phrase">
                 {phrase}
@@ -258,194 +476,145 @@ function InternetResult({ answers, headingRef, onRestart }: InternetResultProps)
             ))}
           </p>
           {offers.length > 0 && (
-            <a href="#internet-offers" className="net-hero__jump" onClick={jumpTo}>
-              <span className="net-hero__jump-count">掲載中 {offers.length}件</span>
-              <span className="net-hero__jump-label">条件に合うサービスを見る</span>
-              <span className="net-hero__jump-icon" aria-hidden="true">
-                <Icon name="arrow" size={18} />
-              </span>
+            <a href="#inet-offers" className="inet-cta inet-cta--small" onClick={jumpTo}>
+              条件に合うサービスを見る<span aria-hidden="true">▼</span>
             </a>
           )}
         </div>
       </div>
 
-      <div className="net-summary">
-        <section className="net-type" aria-labelledby="net-type-title">
-          <span className="net-type__emblem" aria-hidden="true">
-            <Icon name={icon} size={30} />
-          </span>
-          <h3 id="net-type-title" className="net-type__name">
-            <span className="net-type__you">あなたは</span>
+      <div className="inet-result__grid">
+        <section className="inet-box" aria-labelledby="inet-type-title">
+          <h4 id="inet-type-title" className="inet-box__title">
+            あなたは
             {label.map((phrase, i) => (
               <span key={phrase} className="phrase">
                 {i === 0 && '「'}
                 {phrase}
-                {i === label.length - 1 && '」です'}
+                {i === label.length - 1 && '」'}
               </span>
             ))}
-          </h3>
+          </h4>
           <p>{description}</p>
-          <ul className="net-pills" aria-label="このタイプの特徴">
+          <ul className="inet-tags" aria-label="このタイプの特徴">
             {features.map((f) => (
               <li key={f}>{f}</li>
             ))}
           </ul>
         </section>
-
-        <section className="net-why" aria-labelledby="net-reasons-title">
-          <h3 id="net-reasons-title" className="net-heading">
+        <section className="inet-box" aria-labelledby="inet-reasons-title">
+          <h4 id="inet-reasons-title" className="inet-box__title">
             この結果になった理由
-          </h3>
-          <ol className="net-reasons">
+          </h4>
+          <ol className="inet-reasons">
             {reasons.map((r, i) => (
               <li key={r}>
-                <span className="net-reasons__num" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span>
-                  <small>診断に影響した条件</small>
-                  {r}
-                </span>
+                <b aria-hidden="true">{i + 1}</b>
+                {r}
               </li>
             ))}
           </ol>
         </section>
       </div>
 
-      <section className="net-axes-section" aria-labelledby="net-axes-title">
-        <h3 id="net-axes-title" className="net-heading">
-          <span>
-            <span className="phrase">このタイプで比較したい</span>
-            <span className="phrase">4つのポイント</span>
-          </span>
-        </h3>
-        <ul className="net-axes">
-          {compareAxes.map((a) => (
-            <li key={a.title} className={a.title === focus ? 'is-focus' : undefined}>
-              <span className="net-axes__icon">
-                <Icon name={a.icon} size={28} />
-              </span>
-              <h4>{a.title}</h4>
-              <p>{a.text}</p>
-              {a.title === focus && <span className="net-axes__tag">このタイプは特に確認</span>}
-            </li>
+      <section className="inet-checks" aria-labelledby="inet-checks-title">
+        <h4 id="inet-checks-title">申し込み前に確認したいポイント</h4>
+        <ul>
+          {checkPoints.map((p) => (
+            <li key={p}>{p}</li>
           ))}
         </ul>
       </section>
 
       {offers.length === 0 ? (
-        <section className="net-empty" aria-labelledby="net-empty-title">
-          <div className="net-empty__visual">
-            <PreparingIllustration />
+        <section className="inet-empty" aria-labelledby="inet-empty-title">
+          <div className="inet-empty__art" aria-hidden="true">
+            <GuideCharacter />
           </div>
           <div>
-            <p className="net-empty__eyebrow">提携先を準備中</p>
-            <h3 id="net-empty-title">
+            <p className="inet-empty__label">提携先を準備中</p>
+            <h4 id="inet-empty-title">
               <span className="phrase">現在、このタイプ向けの</span>
               <span className="phrase">提携先を準備しています</span>
-            </h3>
+            </h4>
             <p>速度重視の場合は、提供エリアや建物条件を確認しながら光回線を比較するのがおすすめです。</p>
-            <div className="net-empty__actions">
-              <a href="#other-costs" className="button button--primary" onClick={jumpTo}>
+            <div className="inet-empty__actions">
+              <a href="#other-costs" className="inet-cta inet-cta--small" onClick={jumpTo}>
                 他の固定費診断を見る
               </a>
-              <Link to="/" className="button button--ghost">
+              <Link to="/" className="inet-textlink">
                 トップへ戻る
               </Link>
             </div>
           </div>
         </section>
       ) : (
-        <section id="internet-offers" className="net-offers" tabIndex={-1} aria-labelledby="net-offers-title">
-          <h3 id="net-offers-title" className="net-heading">
-            <span>
-              <span className="phrase">あなたの条件で</span>
-              <span className="phrase">確認したいネット回線</span>
-            </span>
-          </h3>
-          <p className="net-offers__lead">
+        <section id="inet-offers" className="inet-result__offers" tabIndex={-1} aria-labelledby="inet-offers-title">
+          <h4 id="inet-offers-title">あなたの条件で確認したいネット回線</h4>
+          <p className="inet-result__offers-lead">
+            <span className="inet-pr">PR</span>
             診断タイプに合わせて、広告リンクのあるサービスを掲載しています。掲載順はおすすめ順位ではありません。
           </p>
-          <div className={`net-offers__list${offers.length > 1 ? ' net-offers__list--two' : ''}`}>
+          <div className="inet-offers">
             {offers.map((o, i) => (
-              <OfferCard key={o.id} offer={o} number={i + 1} />
+              <OfferCard key={o.id} offer={o} number={i + 1} placement="result" type={type} />
             ))}
           </div>
+          {offers.length > 1 && <CompareTable offers={offers} />}
         </section>
       )}
 
-      {offers.length > 1 && <CompareTable offers={offers} />}
-
-      <section className="net-check" aria-labelledby="net-points-title">
-        <div className="net-check__visual">
-          <ChecklistIllustration />
-        </div>
-        <div>
-          <h3 id="net-points-title" className="net-heading">
-            <span>
-              <span className="phrase">申し込み前に</span>
-              <span className="phrase">確認したいポイント</span>
-            </span>
-          </h3>
-          <ul className="net-points">
-            {checkPoints.map((p) => (
-              <li key={p}>
-                <span className="net-points__icon">
-                  <Icon name="check" size={20} />
-                </span>
-                {p}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <p className="note-box">
-        <Icon name="info" size={20} />
-        <span>
-          この診断は通信速度、料金、提供可否を保証するものではありません。実際の速度は利用環境や混雑状況などによって変わります。提供エリア、料金、工事条件、キャンペーン等は、各サービスのリンク先で最新情報をご確認ください。
-        </span>
+      <p className="inet-disclaimer">
+        この診断は通信速度、料金、提供可否を保証するものではありません。実際の速度は利用環境や混雑状況などによって変わります。提供エリア、料金、工事条件、キャンペーン等は、各サービスのリンク先で最新情報をご確認ください。
       </p>
-      <div className="result-actions">
-        <button type="button" className="button button--ghost" onClick={onRestart}>
+      <div className="inet-result__actions">
+        <button type="button" className="inet-back" onClick={onRestart}>
           もう一度診断する
         </button>
       </div>
-    </>
+    </div>
   )
 }
 
-/** number は画面上の並びを示すだけの番号（おすすめ順位ではない） */
-function OfferCard({ offer, number }: { offer: InternetOffer; number: number }) {
+interface OfferCardProps {
+  offer: InternetOffer
+  /** 画面上の並びを示すだけの番号（おすすめ順位ではない） */
+  number?: number
+  placement: 'result' | 'list'
+  type?: InternetDiagnosisType
+}
+
+function OfferCard({ offer, number, placement, type }: OfferCardProps) {
+  // 広告コードの HTML は変えず、カード内のリンクのクリックだけを捕まえる
+  const onClickCapture = (e: MouseEvent<HTMLElement>) => {
+    if ((e.target as Element).closest('.affiliate-ad a'))
+      emitInternetEvent('internet_offer_click', { offer_id: offer.id, placement, ...(type ? { type } : {}) })
+  }
+  const id = placement === 'result' ? `offer-${offer.id}` : `listed-${offer.id}`
   return (
-    <article className="net-offer" id={`offer-${offer.id}`} tabIndex={-1} aria-labelledby={`offer-${offer.id}-name`}>
-      <div className="net-offer__head">
-        <p className="net-offer__meta">
-          <span className="net-pr">PR</span>
-          <span className="net-offer__number">候補 {number}</span>
-        </p>
-        <h4 id={`offer-${offer.id}-name`}>{offer.name}</h4>
-        <ul className="net-pills" aria-label="特徴">
+    <article className="inet-offer" id={id} tabIndex={-1} aria-labelledby={`${id}-name`} onClickCapture={onClickCapture}>
+      <div className="inet-offer__top">
+        <span className="inet-pr">PR</span>
+        {number !== undefined && <span className="inet-offer__no">候補 {number}</span>}
+      </div>
+      <div className="inet-offer__body">
+        <h4 id={`${id}-name`}>{offer.name}</h4>
+        <ul className="inet-tags" aria-label="特徴">
           {offer.labels.map((l) => (
             <li key={l}>{l}</li>
           ))}
         </ul>
-        <p className="net-offer__desc">{offer.description}</p>
+        <p>{offer.description}</p>
+        <div className="inet-offer__for">
+          <p>こんな方に</p>
+          <ul>
+            {offer.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <div className="net-offer__for">
-        <p>こんな方に</p>
-        <ul>
-          {offer.points.map((p) => (
-            <li key={p}>
-              <span className="net-offer__check">
-                <Icon name="check" size={14} />
-              </span>
-              {p}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="net-offer__cta">
+      <div className="inet-offer__cta">
         <p>
           料金・提供エリア・契約条件・特典の最新情報は、<span className="phrase">リンク先で確認できます。</span>
         </p>
@@ -455,18 +624,12 @@ function OfferCard({ offer, number }: { offer: InternetOffer; number: number }) 
   )
 }
 
-/**
- * 候補の比較表。狭い画面では CSS で1件ずつの縦並びに変える
- * （display を変えると表として読み上げられなくなるため、role も指定する）。
- * 広告リンクは上のカードだけに置き、「詳細」からはカードに移動する。
- */
+/** 結果の候補の比較表。狭い画面では CSS で1件ずつの縦並びに変える（表として読み上げられるよう role も指定する） */
 function CompareTable({ offers }: { offers: InternetOffer[] }) {
   return (
-    <section className="net-compare" aria-labelledby="net-compare-title">
-      <h3 id="net-compare-title" className="net-heading">
-        候補をかんたん比較
-      </h3>
-      <table role="table" aria-labelledby="net-compare-title">
+    <div className="inet-compare">
+      <h4 id="inet-compare-title">候補をかんたん比較</h4>
+      <table role="table" aria-labelledby="inet-compare-title">
         <thead role="rowgroup">
           <tr role="row">
             {['サービス', '回線タイプ', '工事', '主な使い方', '確認したいポイント', '詳細'].map((h) => (
@@ -480,13 +643,13 @@ function CompareTable({ offers }: { offers: InternetOffer[] }) {
           {offers.map((o) => (
             <tr key={o.id} role="row">
               <th role="rowheader" scope="row">
-                <span className="net-pr">PR</span> {o.name}
+                <span className="inet-pr">PR</span> {o.name}
               </th>
               <td role="cell" data-label="回線タイプ">
                 {o.compare.line}
               </td>
               <td role="cell" data-label="工事">
-                <span className={`net-tag${o.compare.construction === '不要' ? ' net-tag--ok' : ''}`}>{o.compare.construction}</span>
+                {o.compare.construction}
               </td>
               <td role="cell" data-label="主な使い方">
                 {o.compare.usage}
@@ -494,8 +657,8 @@ function CompareTable({ offers }: { offers: InternetOffer[] }) {
               <td role="cell" data-label={'確認したい\nポイント'}>
                 {o.compare.check}
               </td>
-              <td role="cell" className="net-compare__action">
-                <a href={`#offer-${o.id}`} className="button button--ghost" onClick={jumpTo}>
+              <td role="cell" className="inet-compare__action">
+                <a href={`#offer-${o.id}`} className="inet-textlink" onClick={jumpTo}>
                   カードを見る<span className="visually-hidden">（{o.name}）</span>
                 </a>
               </td>
@@ -503,9 +666,6 @@ function CompareTable({ offers }: { offers: InternetOffer[] }) {
           ))}
         </tbody>
       </table>
-      <p className="net-compare__note">
-        料金や速度は変わりやすいため、この表には載せていません。最新の条件は、各カードのリンク先で確認してください。
-      </p>
-    </section>
+    </div>
   )
 }
