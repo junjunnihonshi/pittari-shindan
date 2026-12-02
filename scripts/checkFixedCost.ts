@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { electricityQuestions, prefectures, type ElectricityTypeId, type FixedCostAnswers } from '../src/data/fixedCosts/electricityDiagnosis.ts'
 import { electricityOffers, type ElectricityOffer } from '../src/data/fixedCosts/electricityOffers.ts'
 import { internetQuestions, internetTypeIds, type InternetAnswers, type InternetDiagnosisType } from '../src/data/fixedCosts/internetDiagnosis.ts'
+import { internetOfferCopy } from '../src/data/fixedCosts/internetOfferCopy.ts'
 import { internetOffers, paidLpOfferIds, paidLpOffers, type OfferConditions } from '../src/data/fixedCosts/internetOffers.ts'
 import { diagnoseInternet, isOfferCompatible, selectInternetOfferGroups } from '../src/engine/internetDiagnosis.ts'
 import { diagnoseElectricity, getPriority, selectElectricityOffers } from '../src/engine/fixedCostDiagnosis.ts'
@@ -275,3 +276,12 @@ const walkPaid = (values: string[]) => {
 walkPaid([])
 assert.equal(paidReach.size, paidLpOfferIds.length)
 console.log(`有料広告専用ページ: OK（案件${paidLpOfferIds.length}件、条件なしで1件 ${paidShown[1]}通り・2件 ${paidShown[2]}通り、NG案件の表示 0）`)
+
+// 案件カードの文言：すべての案件にあり、順位・「公式」・未確認の料金や特典などの表現を含まない
+for (const o of internetOffers) {
+  const copy = internetOfferCopy[o.id]
+  assert.ok(copy, `${o.id}: 案件カードの文言がありません`)
+  for (const text of Object.values(copy)) assert.doesNotMatch(text, /公式|No.?1|一番|最安|人気|限定|おすすめ|円|割引|無料|キャッシュバック|速い|最大/, `${o.id}: ${text}`)
+}
+assert.deepEqual(Object.keys(internetOfferCopy).sort(), internetOffers.map((o) => o.id).sort())
+console.log('ネット回線の案件カード文言: OK')

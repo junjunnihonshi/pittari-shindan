@@ -1,0 +1,35 @@
+/**
+ * ネット回線の案件カードに出す短い文言（表示専用。案件の選定・順番には使わない）。
+ * 各案件の既存データ（回線種別・工事・利用場所・確認事項）と矛盾しない範囲で書く。
+ * 料金・キャンペーン・速度・順位・「公式」など、確認していない内容や広告主が禁止する表現は書かない。
+ */
+export interface InternetOfferCopy {
+  /** カード上部の短いラベル（適合条件に基づく。比較候補のときは表示しない） */
+  label: string
+  /** サービス名の下の短い説明 */
+  tagline: string
+  /** 広告リンクの直前に出す、リンク先で確認できる内容 */
+  beforeCta: string
+}
+
+const fiber = { label: '自宅でのネット利用を見直したい方へ', beforeCta: '最新の料金・提供エリア・特典はリンク先で確認' }
+
+export const internetOfferCopy: Record<string, InternetOfferCopy> = {
+  nuro: { ...fiber, tagline: '光回線の提供条件を確認' },
+  biglobe: { ...fiber, tagline: '光回線の提供条件を確認' },
+  'gmo-hikari': { ...fiber, tagline: '光回線の料金・契約条件を確認' },
+  'au-hikari': { ...fiber, label: 'au・UQ mobileを使っている方へ', tagline: '光回線とセット割の条件を確認' },
+  nifty: { ...fiber, label: 'au・UQ mobileを使っている方へ', tagline: '光回線とセット割の条件を確認' },
+  'softbank-hikari': { ...fiber, label: 'SoftBank・Y!mobileを使っている方へ', tagline: '光回線とセット割の条件を確認' },
+  bbiq: { ...fiber, label: '九州にお住まいの方へ', tagline: '九州7県の一部地域が対象の光回線' },
+  mec: { ...fiber, tagline: '光回線の料金・工事費を確認' },
+  otegaru: { ...fiber, tagline: '光回線の料金・契約期間を確認' },
+  'softbank-air': { label: '自宅中心で使いたい方へ', tagline: '回線工事なしで自宅にWi-Fi', beforeCta: '最新の料金・キャンペーンはリンク先で確認' },
+  'gmo-wimax': { label: '端末の選択肢を確認したい方へ', tagline: '使い方に合わせて端末を選ぶ', beforeCta: '最新の料金・端末情報はリンク先で確認' },
+  'biglobe-wimax': { label: '端末の選択肢を確認したい方へ', tagline: '使い方に合わせて端末を選ぶ', beforeCta: '最新の料金・端末情報はリンク先で確認' },
+  'monster-mobile': {
+    label: '外出先でのネット利用を検討している方へ',
+    tagline: 'モバイル通信の選択肢',
+    beforeCta: '最新の料金・データ容量・対応端末はリンク先で確認',
+  },
+}

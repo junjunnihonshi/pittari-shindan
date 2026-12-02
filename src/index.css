@@ -5038,158 +5038,8 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 }
 
 /* 1. ファーストビュー */
-.inet-hero {
-  position: relative;
-  overflow: hidden;
-  padding: 16px 12px 72px;
-  background: #43c2fe url('/images/internet/hero-town.webp') center bottom / max(100%, 900px) auto no-repeat;
-  text-align: center;
-}
-.inet-hero__inner {
-  position: relative;
-  z-index: 1;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-.inet-hero__top {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 6px;
-}
-.inet-hero__chara {
-  flex: none;
-  width: clamp(48px, 26vw - 34px, 112px);
-  height: auto;
-  aspect-ratio: 156 / 150;
-}
-.inet-ribbon {
-  display: inline-block;
-  margin-bottom: 4px;
-  padding: 4px 16px;
-  background: var(--inet-yellow);
-  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
-  color: var(--inet-blue);
-  font-size: 0.76rem;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-}
-.inet-headline {
-  position: relative;
-  max-width: 88%;
-  margin: 8px auto 0;
-  padding: 14px 6px 24px;
-  border-radius: 32px 32px 10px 10px;
-  background: var(--inet-yellow);
-}
-.inet-headline__lead {
-  color: #086c59;
-  font-size: clamp(1.1rem, 0.8rem + 1.8vw, 2.5rem);
-  font-weight: 900;
-}
-.inet-hero h1 {
-  color: var(--inet-blue);
-  /* 白縁は見出しの1行目だけ（文字の外側に描く） */
-  paint-order: stroke fill;
-  -webkit-text-stroke: 5px #fff;
-  font-size: clamp(1.9rem, 1rem + 4.6vw, 4.4rem);
-  letter-spacing: -0.06em;
-}
-.inet-hero h1 span {
-  display: block;
-  width: max-content;
-  max-width: 100%;
-  margin: 4px auto 0;
-  padding: 2px 14px;
-  background: var(--inet-green);
-  color: #fff;
-  -webkit-text-stroke: 0;
-  transform: rotate(-1deg);
-}
-.inet-proof {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  gap: 4px;
-  max-width: 690px;
-  margin: -14px auto 0;
-  padding: 0;
-  list-style: none;
-}
-.inet-proof li {
-  flex: 1;
-  padding: 8px 3px;
-  border-radius: 36px;
-  background: var(--inet-blue);
-  color: var(--inet-yellow);
-  font-size: 1rem;
-  font-weight: 900;
-  line-height: 1.3;
-}
-.inet-proof small {
-  display: block;
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.45;
-}
-.inet-hero__copy {
-  display: table;
-  margin: 14px auto 0;
-  padding: 3px 12px;
-  background: #fff;
-  color: #143e72;
-  font-size: 0.95rem;
-  font-weight: 900;
-  line-height: 1.6;
-}
-.inet-hero__types {
-  display: table;
-  margin: 6px auto 4px;
-  padding: 0 10px;
-  background: rgb(255 255 255 / 0.85);
-  color: #0f2f4f;
-  font-size: 0.8rem;
-  font-weight: 800;
-}
-.inet-hero__sub {
-  display: table;
-  margin: 10px auto 0;
-  padding: 1px 10px;
-  background: #fff;
-  color: #0f2f4f;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
 
 /* 2. 診断の流れ */
-.inet-flow {
-  background: var(--inet-navy);
-  color: #fff;
-}
-.inet-flow ol {
-  display: grid;
-  gap: 8px;
-  margin: 0 auto;
-  padding-block: 16px;
-  list-style: none;
-}
-.inet-flow li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 800;
-}
-.inet-flow b {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 34px;
-  height: 34px;
-  background: var(--inet-yellow);
-  color: var(--inet-navy);
-  font-size: 1.1rem;
-}
 
 /* 3. よくある悩み */
 .inet-troubles {
@@ -5219,25 +5069,6 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   aspect-ratio: 4 / 3;
   margin: 0 auto 8px;
 }
-.inet-message {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 26px;
-  padding: 14px;
-  border: 2px solid #e5cd4f;
-  background: var(--inet-yellow-pale);
-  font-size: 1rem;
-  font-weight: 800;
-}
-.inet-message__art {
-  flex: none;
-  width: 52px;
-}
-.inet-message__art {
-  height: auto;
-  aspect-ratio: 156 / 150;
-}
 
 /* 4. 質問 */
 .inet-diagnosis {
@@ -5245,25 +5076,12 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   border-block: 4px solid #85c8f2;
   background: var(--inet-sky-pale);
 }
-.inet-label {
-  display: table;
-  margin: 0 auto 10px;
-  padding: 2px 18px;
-  background: var(--inet-blue);
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 800;
-}
 .inet-panel {
   margin-top: 26px;
 }
 .inet-quiz {
   max-width: 780px;
   margin: 0 auto;
-  padding: 20px 14px 18px;
-  border: 2px solid var(--inet-blue);
-  background: #fff;
-  box-shadow: 6px 6px 0 #c7e2f7;
 }
 .inet-quiz__step {
   display: flex;
@@ -5366,66 +5184,6 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   max-width: 980px;
   margin: 0 auto;
 }
-.inet-result__head {
-  display: grid;
-  gap: 8px;
-  justify-items: center;
-  padding: 20px 16px 26px;
-  border: 3px solid var(--inet-navy);
-  background: var(--inet-blue);
-  box-shadow: 6px 6px 0 var(--inet-navy);
-  color: #fff;
-  text-align: center;
-}
-.inet-result__art {
-  width: 160px;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  padding: 6px;
-  background: #fff;
-}
-.inet-result__eyebrow {
-  display: inline-block;
-  padding: 1px 14px;
-  background: var(--inet-yellow);
-  color: var(--inet-navy);
-  font-size: 0.85rem;
-  font-weight: 900;
-}
-.inet-result__head h3 {
-  display: grid;
-  color: #fff;
-  margin-top: 8px;
-  font-size: 1rem;
-}
-.inet-result__head h3 strong {
-  color: var(--inet-yellow);
-  font-size: clamp(2.2rem, 1.2rem + 5vw, 4.4rem);
-  letter-spacing: -0.05em;
-  line-height: 1.2;
-}
-.inet-result__lead {
-  margin-top: 6px;
-  font-weight: 700;
-}
-.inet-result__grid {
-  display: grid;
-  gap: 16px;
-  margin-top: 24px;
-}
-.inet-box {
-  padding: 20px 16px;
-  border: 2px solid var(--inet-blue);
-  background: #fff;
-}
-.inet-box__title {
-  margin-bottom: 10px;
-  color: var(--inet-blue);
-  font-size: 1.2rem;
-}
-.inet-box > p {
-  margin-bottom: 14px;
-}
 .inet-reasons {
   display: grid;
   gap: 10px;
@@ -5451,58 +5209,6 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   background: var(--inet-green);
   color: #fff;
   font-size: 1.1rem;
-}
-.inet-checks {
-  margin-top: 16px;
-  padding: 18px 16px;
-  border: 2px solid #e5cd4f;
-  background: var(--inet-yellow-pale);
-}
-.inet-checks h4 {
-  color: var(--inet-navy);
-  font-size: 1.1rem;
-}
-.inet-checks ul {
-  display: grid;
-  gap: 6px;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.inet-checks li {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-weight: 800;
-}
-.inet-checks li::before {
-  content: '';
-  flex: none;
-  width: 14px;
-  height: 8px;
-  margin-top: 8px;
-  border: solid var(--inet-green);
-  border-width: 0 0 3px 3px;
-  transform: rotate(-45deg);
-}
-.inet-result__offers {
-  margin-top: 32px;
-}
-.inet-result__offers > h4 {
-  color: var(--inet-blue);
-  font-size: clamp(1.3rem, 1.05rem + 1.1vw, 1.8rem);
-  text-align: center;
-}
-.inet-result__offers-lead,
-.inet-services__lead {
-  margin: 10px 0 18px;
-  color: var(--inet-muted);
-  font-size: 0.86rem;
-  text-align: center;
-}
-.inet-result__offers-lead .inet-pr,
-.inet-services__lead .inet-pr {
-  margin-right: 6px;
 }
 .inet-disclaimer {
   margin-top: 24px;
@@ -5560,38 +5266,6 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 }
 
 /* 案件カード（結果・掲載サービス共通） */
-.inet-offers {
-  display: grid;
-  gap: 16px;
-}
-.inet-offer {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid #cfe0ee;
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 4px 0 #e2edf6;
-}
-.inet-offer__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 14px;
-  background: #f6fbff;
-  border-bottom: 1px solid #e2edf6;
-}
-.inet-offer__alt {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 0 8px;
-  border: 1.5px solid var(--inet-muted);
-  border-radius: 3px;
-  color: var(--inet-muted);
-  font-size: 0.78rem;
-  font-weight: 800;
-  line-height: 1.6;
-}
 .inet-conditions {
   margin: 0 0 20px;
   padding: 14px 16px;
@@ -5640,106 +5314,6 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   background: #fff;
   color: var(--inet-muted);
   font-size: 0.85rem;
-}
-.inet-offer__no {
-  color: var(--inet-blue);
-  font-size: 0.85rem;
-  font-weight: 800;
-}
-.inet-offer__body {
-  flex: 1;
-  padding: 16px 16px 18px;
-}
-.inet-offer h4 {
-  display: inline-block;
-  margin-bottom: 12px;
-  padding-bottom: 2px;
-  border-bottom: 5px solid var(--inet-yellow);
-  color: var(--inet-navy);
-  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.15rem);
-  letter-spacing: -0.03em;
-}
-.inet-offer__kind {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
-}
-.inet-offer__kind figure {
-  margin: 0;
-}
-.inet-offer__kind img {
-  display: block;
-  width: 96px;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  background: var(--inet-sky-pale);
-}
-.inet-offer__kind figcaption {
-  margin-top: 2px;
-  color: var(--inet-muted);
-  font-size: 0.68rem;
-  line-height: 1.4;
-}
-.inet-offer__line {
-  margin-bottom: 6px;
-  font-size: 0.9rem;
-}
-.inet-offer__line strong {
-  color: var(--inet-navy);
-  font-size: 1.05rem;
-}
-.inet-offer__caution {
-  margin-top: 12px;
-  padding: 10px 12px;
-  border-left: 4px solid var(--inet-line);
-  background: #f6f9fb;
-  font-size: 0.88rem;
-  line-height: 1.65;
-}
-.inet-offer__caution p:first-child {
-  color: var(--inet-navy);
-  font-weight: 900;
-}
-.inet-offer__for {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border-left: 5px solid var(--inet-green);
-  background: #effaf6;
-}
-.inet-offer__for p {
-  color: var(--inet-green-text);
-  font-size: 0.88rem;
-  font-weight: 900;
-}
-.inet-offer__for ul {
-  display: grid;
-  gap: 4px;
-  margin: 4px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.inet-offer__for li {
-  display: flex;
-  gap: 8px;
-  color: var(--inet-navy);
-  font-size: 1.05rem;
-  font-weight: 800;
-}
-.inet-offer__for li::before {
-  content: '✓';
-  color: var(--inet-green-text);
-  font-weight: 900;
-}
-.inet-offer__cta {
-  padding: 14px 16px 18px;
-  border-top: 1px solid #e2edf6;
-  background: #f6fbff;
-}
-.inet-offer__cta p {
-  margin-bottom: 10px;
-  font-size: 0.8rem;
-  text-align: center;
 }
 /* A8.net の広告コード：HTML は変えず、このページの中だけ見た目を整える */
 .inet .affiliate-ad {
@@ -6051,18 +5625,6 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 }
 
 @media (min-width: 480px) {
-  .inet-proof {
-    gap: 8px;
-  }
-  .inet-proof li {
-    font-size: 1.15rem;
-  }
-  .inet-proof small {
-    font-size: 0.72rem;
-  }
-  .inet-message__art {
-    width: 64px;
-  }
   .inet-table {
     font-size: 0.88rem;
   }
@@ -6071,33 +5633,12 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   .inet-wrap {
     padding-inline: 24px;
   }
-  .inet-flow ol {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .inet-flow li {
-    justify-content: center;
-  }
-  .inet-quiz {
-    padding: 26px 36px 24px;
-  }
   .inet-answers {
     gap: 12px;
   }
   .inet-answers button {
     min-height: 76px;
     font-size: 1.08rem;
-  }
-  .inet-result__head {
-    grid-template-columns: 200px minmax(0, 1fr);
-    align-items: center;
-    justify-items: start;
-    gap: 28px;
-    padding: 28px 36px;
-    text-align: left;
-  }
-  .inet-result__art {
-    width: 200px;
   }
   .inet-empty {
     grid-template-columns: 120px minmax(0, 1fr);
@@ -6121,35 +5662,6 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   .inet-tips {
     padding: 68px 0;
   }
-  .inet-ribbon {
-    padding: 4px 22px;
-    font-size: 0.82rem;
-  }
-  .inet-hero__copy {
-    font-size: 1.15rem;
-  }
-  .inet-hero__types {
-    font-size: 0.9rem;
-  }
-  .inet-hero {
-    padding: 14px 18px 96px;
-    background-size: max(100%, 1280px) auto;
-  }
-  .inet-headline {
-    max-width: 640px;
-    padding: 14px 30px 24px;
-    border-radius: 64px 64px 18px 18px;
-  }
-  .inet-proof li {
-    padding: 8px 5px;
-    font-size: 1.3rem;
-  }
-  .inet-proof small {
-    font-size: 0.76rem;
-  }
-  .inet-hero__copy {
-    font-size: 1.1rem;
-  }
   .inet-troubles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
@@ -6157,35 +5669,7 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   .inet-troubles li {
     font-size: 1.05rem;
   }
-  .inet-message {
-    gap: 20px;
-    padding: 18px 24px;
-    font-size: 1.02rem;
-  }
-  .inet-message__art {
-    width: 72px;
-  }
-  .inet-result__grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .inet-box {
-    padding: 24px;
-  }
-  .inet-checks {
-    padding: 20px 24px;
-  }
-  .inet-checks ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .inet-offers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
   /* 文の長さが違っても、横に並ぶボタンの高さと位置をそろえる */
-  .inet .inet-offers .affiliate-ad a {
-    min-height: 100px;
-  }
   .inet-tips__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 40px;
@@ -6200,33 +5684,6 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     left: max(24px, calc(50% - 520px));
     width: 130px;
     margin: 0;
-  }
-}
-@media (min-width: 1024px) {
-  .inet-hero__top {
-    display: block;
-  }
-  .inet-hero__chara {
-    position: absolute;
-    top: 30px;
-    width: min(210px, calc(50% - 340px));
-  }
-  .inet-hero__chara--left {
-    right: calc(50% + 330px);
-  }
-  .inet-hero__chara--right {
-    left: calc(50% + 330px);
-  }
-}
-@media (min-width: 1100px) {
-  .inet-hero {
-    padding-bottom: 84px;
-  }
-  .inet-hero h1 {
-    font-size: 3.7rem;
-  }
-  .inet .inet-offers .affiliate-ad a {
-    min-height: 82px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -6279,5 +5736,719 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   .button--primary:hover,
   .shop-button:hover {
     transform: none;
+  }
+}
+
+/* ============================================================
+   ネット回線診断 CRO 改修（.inet の中だけに適用する）
+   入口 → 質問 → 結果ヘッダー → 案件カードの順で上書きする
+   ============================================================ */
+.inet {
+  --inet-blue: #1554a0;
+  --inet-navy: #123866;
+  --inet-ink: #132e4b;
+  --inet-muted: #526477;
+  --inet-line: #cddde8;
+  --inet-green: #08796d;
+  --inet-green-text: #08796d;
+  --inet-yellow: #ffe353;
+  --inet-cta: #bf5000;
+  --inet-cta-dark: #8c3900;
+  --inet-bg: #f4f8fb;
+  background: var(--inet-bg);
+}
+.inet-cta {
+  gap: 10px;
+  border-bottom: 0;
+  border-radius: 13px;
+  box-shadow: 0 4px 0 var(--inet-cta-dark);
+}
+.inet-cta:active {
+  box-shadow: 0 1px 0 var(--inet-cta-dark);
+  transform: translateY(3px);
+}
+.inet-cta > span[aria-hidden] {
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+/* 1. ファーストビュー */
+.inet-fv {
+  border-bottom: 1px solid #c4e6f4;
+  background:
+    radial-gradient(ellipse at 85% 15%, #fff 0, transparent 46%),
+    linear-gradient(135deg, #e0f5ff, #b9e8fc);
+}
+.inet-fv__inner {
+  display: grid;
+  gap: 22px;
+  padding-block: 22px 26px;
+}
+.inet-fv__brand {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--inet-navy);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.inet-fv__eyebrow {
+  margin-bottom: 6px;
+  color: #125287;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.inet-fv h1 {
+  color: var(--inet-ink);
+  font-size: clamp(1.85rem, 1.2rem + 3.4vw, 3.6rem);
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+.inet-fv h1 em {
+  background: linear-gradient(transparent 65%, var(--inet-yellow) 65%);
+  color: var(--inet-blue);
+  font-style: normal;
+}
+.inet-fv__lead {
+  margin: 12px 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.inet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.inet-chips li {
+  padding: 4px 10px;
+  border: 1px solid #b7d9e9;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.inet-chips li::before {
+  margin-right: 4px;
+  color: var(--inet-green);
+  content: '✓';
+}
+.inet-fv__cta {
+  max-width: 480px;
+  min-height: 58px;
+  margin: 0;
+  font-size: 1.08rem;
+}
+.inet-fv__sub {
+  max-width: 480px;
+  margin-top: 10px;
+  color: var(--inet-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+.inet-fv__art {
+  padding: 15px;
+  border: 1px solid #c5dfeb;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 15px 45px rgb(21 84 160 / 0.09);
+}
+.inet-fv__art-title {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  text-align: center;
+}
+.inet-fv__art ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.inet-fv__art li {
+  display: grid;
+  justify-items: center;
+  padding: 8px 3px;
+  border-radius: 14px;
+  background: #f0f8fc;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.inet-fv__art img {
+  width: 100%;
+  max-width: 96px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+.inet-fv__art small {
+  color: var(--inet-muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+.inet-fv__art-note {
+  margin-top: 8px;
+  color: var(--inet-muted);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+/* 2. 悩み・診断の流れ */
+.inet-intro__lead {
+  margin-top: 8px;
+  color: var(--inet-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+.inet-intro .inet-troubles {
+  margin-top: 20px;
+}
+.inet-steps {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.inet-steps li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border: 1px solid var(--inet-line);
+  border-radius: 16px;
+  background: #fff;
+}
+.inet-steps b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--inet-yellow);
+  font-weight: 900;
+}
+.inet-steps strong {
+  display: block;
+  color: var(--inet-navy);
+}
+.inet-steps span {
+  color: var(--inet-muted);
+  font-size: 0.85rem;
+}
+.inet-intro__cta {
+  max-width: 480px;
+  margin-top: 24px;
+}
+
+/* 3. 質問 */
+.inet-diagnosis {
+  border-block: 1px solid var(--inet-line);
+  background: #e5f5ff;
+}
+.inet-diagnosis.is-result {
+  padding-top: 18px;
+  background: var(--inet-bg);
+}
+.inet-wrap--quiz {
+  max-width: 700px;
+}
+.inet-wrap--result {
+  max-width: 1000px;
+}
+.inet-diagnosis__title {
+  color: var(--inet-navy);
+  font-size: clamp(1.3rem, 1rem + 1.6vw, 1.8rem);
+  text-align: center;
+}
+.inet-panel {
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid var(--inet-line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 10px 35px rgb(18 56 102 / 0.05);
+}
+.inet-quiz {
+  animation: inet-fade 0.2s ease-out;
+}
+@keyframes inet-fade {
+  from {
+    opacity: 0;
+  }
+}
+.inet-quiz__step b {
+  font-size: 1.25rem;
+}
+.inet-quiz__track {
+  height: 9px;
+  margin: 8px 0 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dfebf3;
+}
+.inet-quiz__track span {
+  border-radius: 999px;
+  background: var(--inet-green);
+}
+.inet-quiz__note {
+  margin-bottom: 14px;
+  color: var(--inet-muted);
+  font-size: 0.82rem;
+}
+.inet-quiz h3 {
+  color: var(--inet-ink);
+  font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.7rem);
+}
+.inet-answers {
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 18px 0;
+}
+.inet-answers button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 62px;
+  padding: 14px 16px;
+  border: 2px solid var(--inet-line);
+  border-radius: 13px;
+  text-align: left;
+}
+.inet-answers button.is-selected {
+  border-color: var(--inet-green);
+  background: #e8f7f2;
+}
+.inet-answers__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #9fb6c8;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 900;
+}
+.is-selected .inet-answers__mark {
+  border-color: var(--inet-green);
+  background: var(--inet-green);
+}
+.inet-quiz__hint {
+  color: var(--inet-muted);
+  font-size: 0.78rem;
+}
+
+/* 4. 結果ヘッダー（コンパクトにして、すぐに候補カードを見せる） */
+.inet-result-wrap {
+  margin-top: 0;
+}
+.inet-rhead {
+  display: grid;
+  grid-template-columns: 1fr 76px;
+  gap: 8px;
+  align-items: center;
+  padding: 18px;
+  border-radius: 17px;
+  background: linear-gradient(125deg, #123866, #1554a0);
+  box-shadow: 0 8px 28px rgb(18 56 102 / 0.1);
+  color: #fff;
+}
+.inet-rhead__eyebrow {
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.inet-rhead h3 {
+  margin-top: 4px;
+  color: #fff;
+  outline-offset: 4px;
+}
+.inet-rhead__pre {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.inet-rhead strong {
+  display: block;
+  color: var(--inet-yellow);
+  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem);
+  line-height: 1.25;
+}
+.inet-rhead__type {
+  margin-top: 2px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.inet-rhead__lead {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.inet-rhead__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.inet-rhead__tags li {
+  padding: 2px 8px;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.inet-rhead__art {
+  align-self: start;
+  width: 76px;
+  height: auto;
+  padding: 5px;
+  border-radius: 12px;
+  background: #eaf7ff;
+}
+
+/* 5. 候補カードの見出し */
+.inet-roffers {
+  margin-top: 18px;
+}
+.inet-next {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.inet-next__num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--inet-green);
+  color: #fff;
+  font-weight: 900;
+}
+.inet-next h4 {
+  color: var(--inet-navy);
+  font-size: clamp(1.2rem, 1rem + 1.2vw, 1.7rem);
+}
+.inet-next p {
+  margin-top: 2px;
+  color: var(--inet-muted);
+  font-size: 0.85rem;
+}
+.inet-disclosure {
+  margin: 10px 0 12px;
+  color: var(--inet-muted);
+  font-size: 0.78rem;
+}
+.inet-disclosure .inet-pr {
+  margin-right: 6px;
+}
+.inet-services .inet-disclosure {
+  text-align: center;
+}
+.inet-result__alt-note {
+  margin: 0 0 12px;
+}
+
+/* 任意条件（折りたたみ。選んでいるときは開いておく） */
+.inet-conditions {
+  margin: 0 0 14px;
+  padding: 0;
+}
+.inet-conditions summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--inet-navy);
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.inet-conditions > p,
+.inet-conditions__fields {
+  margin-inline: 14px;
+}
+.inet-conditions__fields {
+  margin-bottom: 14px;
+}
+
+/* 6. 案件カード */
+.inet-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.inet-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #b8cedd;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgb(18 56 102 / 0.05);
+  scroll-margin-top: calc(var(--header-offset, 0px) + 12px);
+}
+.inet-card:focus {
+  outline: none;
+}
+.inet-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 14px;
+  background: #eaf4fc;
+  color: #165386;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.inet-card__head.is-alt {
+  background: #f3f3f3;
+  color: #4a4a4a;
+}
+.inet-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+}
+.inet-card h4 {
+  color: var(--inet-ink);
+  font-size: clamp(1.4rem, 1.2rem + 1vw, 1.8rem);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.inet-card__tagline {
+  margin-top: 2px;
+  color: var(--inet-blue);
+  font-size: 1rem;
+  font-weight: 800;
+}
+.inet-card__visual {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.inet-card__visual figure {
+  margin: 0;
+  padding: 6px;
+  border-radius: 15px;
+  background: #edf7fc;
+}
+.inet-card__visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.inet-card__points {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.inet-card__points li {
+  display: flex;
+  gap: 6px;
+  margin: 3px 0;
+}
+.inet-card__points li::before {
+  flex: none;
+  color: var(--inet-green);
+  font-weight: 900;
+  content: '✓';
+}
+.inet-card__imgnote {
+  margin-top: -6px;
+  color: var(--inet-muted);
+  font-size: 0.7rem;
+}
+.inet-card__checks {
+  padding: 12px;
+  border-radius: 10px;
+  background: #f5f8fb;
+  color: #43566a;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.inet-card__checks b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--inet-ink);
+}
+.inet-card__checks > p:first-of-type {
+  color: var(--inet-ink);
+  font-weight: 700;
+}
+.inet-card__desc {
+  margin-top: 4px;
+  font-size: 0.78rem;
+}
+.inet-card__action {
+  margin-top: auto;
+}
+.inet-card__action > p {
+  margin-bottom: 8px;
+  color: var(--inet-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+.inet-card__action > p.inet-card__dest {
+  margin: 8px 0 0;
+  font-weight: 500;
+}
+.inet-card__alt {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid #8a8a8a;
+  border-radius: 4px;
+  color: #4a4a4a;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.inet .inet-card .affiliate-ad a {
+  min-height: 58px;
+  border-bottom: 0;
+  border-radius: 13px;
+  box-shadow: 0 4px 0 var(--inet-cta-dark);
+  font-size: 1rem;
+}
+.inet .inet-card .affiliate-ad a:active {
+  box-shadow: 0 1px 0 var(--inet-cta-dark);
+  transform: translateY(3px);
+}
+
+/* 7. 短い比較・詳しい理由 */
+.inet-compare {
+  padding: 16px;
+  border: 1px solid var(--inet-line);
+  border-radius: 16px;
+  background: #fff;
+}
+.inet-compare h4 {
+  color: var(--inet-navy);
+  font-size: 1.1rem;
+}
+.inet-rdetails {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--inet-line);
+  border-radius: 16px;
+  background: #fff;
+}
+.inet-rdetails h4 {
+  margin-bottom: 10px;
+  color: var(--inet-navy);
+  font-size: 1.1rem;
+}
+.inet-rdetails h4 + .inet-rdetails__checks {
+  margin-top: 0;
+}
+.inet-rdetails__desc {
+  margin: 12px 0 18px;
+  font-size: 0.9rem;
+}
+.inet-rdetails__checks {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 0.92rem;
+}
+.inet-rdetails__checks li {
+  margin: 4px 0;
+}
+
+/* 追従CTA：診断前のみ。safe-area を空け、本文を覆いすぎない高さにする */
+.inet-sticky {
+  padding: 8px 14px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--inet-line);
+  background: rgb(255 255 255 / 0.97);
+}
+.inet-sticky .inet-cta {
+  max-width: 480px;
+  min-height: 50px;
+  font-size: 1rem;
+}
+
+@media (min-width: 640px) {
+  .inet-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .inet-panel {
+    padding: 30px;
+  }
+  .inet-rhead {
+    grid-template-columns: 1fr 150px;
+    gap: 15px;
+    padding: 24px 28px;
+    border-radius: 22px;
+  }
+  .inet-rhead__art {
+    width: 136px;
+    padding: 10px;
+    border-radius: 20px;
+  }
+  .inet-rhead__lead {
+    font-size: 0.95rem;
+  }
+  .inet-rhead__tags li {
+    font-size: 0.8rem;
+  }
+  .inet-card__body {
+    padding: 18px;
+    gap: 14px;
+  }
+  .inet-card__visual {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+}
+@media (min-width: 800px) {
+  .inet-fv__inner {
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 40px;
+    align-items: center;
+    padding-block: 48px;
+  }
+  .inet-fv__lead {
+    font-size: 1.06rem;
+  }
+  .inet-fv__art {
+    padding: 24px;
+    border-radius: 28px;
+  }
+  .inet-fv__art li {
+    padding: 14px 4px;
+  }
+  .inet-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .inet-cards.is-single {
+    grid-template-columns: minmax(0, 560px);
+    justify-content: center;
+  }
+  .inet-card .affiliate-ad a {
+    min-height: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inet-quiz {
+    animation: none;
   }
 }
