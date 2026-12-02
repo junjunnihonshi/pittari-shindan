@@ -11,7 +11,7 @@ import {
   type InternetDiagnosisType,
 } from '../data/fixedCosts/internetDiagnosis.ts'
 import { internetOffers, type InternetOffer } from '../data/fixedCosts/internetOffers.ts'
-import { diagnoseInternet, selectInternetOffers } from '../engine/internetDiagnosis.ts'
+import { diagnoseInternet, selectInternetOfferGroups } from '../engine/internetDiagnosis.ts'
 import { trackInternet } from '../lib/internetEvents.ts'
 import { useSeo } from '../lib/seo.ts'
 
@@ -128,7 +128,8 @@ export function InternetDiagnosisPage() {
 
   const finished = step >= questions.length
   const result = finished ? diagnoseInternet(answers) : null
-  const resultOffers = result ? selectInternetOffers(internetOffers, result.type) : []
+  const groups = result ? selectInternetOfferGroups(internetOffers, result.type, answers) : { matched: [], alternatives: [] }
+  const resultOffers = [...groups.matched, ...groups.alternatives]
 
   // 質問・結果が切り替わったら、見出しにフォーカスして診断エリアの先頭を見せる（最初の表示では動かさない）
   useEffect(() => {
@@ -288,7 +289,8 @@ export function InternetDiagnosisPage() {
               <InternetResult
                 type={result.type}
                 reasons={result.reasons}
-                offers={resultOffers}
+                matched={groups.matched}
+                alternatives={groups.alternatives}
                 headingRef={headingRef}
                 onRestart={restart}
               />
@@ -491,13 +493,16 @@ function selectAllOffers(): InternetOffer[] {
 interface InternetResultProps {
   type: InternetDiagnosisType
   reasons: string[]
-  offers: InternetOffer[]
+  matched: InternetOffer[]
+  alternatives: InternetOffer[]
   headingRef: RefObject<HTMLHeadingElement | null>
   onRestart: () => void
 }
 
-function InternetResult({ type, reasons, offers, headingRef, onRestart }: InternetResultProps) {
+function InternetResult({ type, reasons, matched, alternatives, headingRef, onRestart }: InternetResultProps) {
   const { line, lead, label, description, features, checkPoints } = internetTypes[type]
+  const offers = [...matched, ...alternatives]
+  const alternativeIds = new Set(alternatives.map((o) => o.id))
 
   return (
     <div className="inet-result">
@@ -520,7 +525,8 @@ function InternetResult({ type, reasons, offers, headingRef, onRestart }: Intern
           </p>
           {offers.length > 0 && (
             <a href="#inet-offers" className="inet-cta inet-cta--small" onClick={jumpTo}>
-              条件に合うサービスを見る<span aria-hidden="true">▼</span>
+              {matched.length > 0 ? '条件に合うサービスを見る' : '比較候補のサービスを見る'}
+              <span aria-hidden="true">▼</span>
             </a>
           )}
         </div>
@@ -591,17 +597,24 @@ function InternetResult({ type, reasons, offers, headingRef, onRestart }: Intern
         </section>
       ) : (
         <section id="inet-offers" className="inet-result__offers" tabIndex={-1} aria-labelledby="inet-offers-title">
-          <h4 id="inet-offers-title">あなたの条件で確認したいネット回線</h4>
+          <h4 id="inet-offers-title">{matched.length > 0 ? 'あなたの条件で確認したいネット回線' : '比較候補のサービス'}</h4>
           <p className="inet-result__offers-lead">
             <span className="inet-pr">PR</span>
-            診断タイプに合わせて、広告リンクのあるサービスを掲載しています。掲載順はおすすめ順位ではありません。
+            {matched.length > 0
+              ? '診断タイプに合わせて、広告リンクのあるサービスを掲載しています。掲載順はおすすめ順位ではありません。'
+              : 'このタイプ向けの提携先は準備中のため、回答の条件で利用できる可能性があるサービスを、比較のために掲載しています。最適な回線と断定するものではありません。'}
           </p>
+          {alternatives.length > 0 && matched.length > 0 && (
+            <p className="inet-result__alt-note">
+              「比較候補」は、診断タイプとは回線の種類などが異なるサービスです。比較のために掲載しており、最適な回線と断定するものではありません。
+            </p>
+          )}
           <div className="inet-offers">
             {offers.map((o, i) => (
-              <OfferCard key={o.id} offer={o} number={i + 1} placement="result" type={type} />
+              <OfferCard key={o.id} offer={o} number={alternativeIds.has(o.id) ? undefined : i + 1} alternative={alternativeIds.has(o.id)} placement="result" type={type} />
             ))}
           </div>
-          {offers.length > 1 && <CompareTable offers={offers} />}
+          {offers.length > 1 && <CompareTable offers={offers} alternativeIds={alternativeIds} />}
         </section>
       )}
 
@@ -621,12 +634,14 @@ interface OfferCardProps {
   offer: InternetOffer
   /** 画面上の並びを示すだけの番号（おすすめ順位ではない） */
   number?: number
+  /** 診断タイプ向けではない比較候補（最適とは断定しない） */
+  alternative?: boolean
   placement: 'result' | 'list'
   type?: InternetDiagnosisType
 }
 
 /** 案件カード：サービス名 → 回線種別 → 合いやすい理由 → 確認したい点 → A8 の CTA の順 */
-function OfferCard({ offer, number, placement, type }: OfferCardProps) {
+function OfferCard({ offer, number, alternative, placement, type }: OfferCardProps) {
   // 広告コードの HTML は変えず、広告リンクそのもののクリックだけを計測する（カードの他の場所では送らない）
   const onClickCapture = (e: MouseEvent<HTMLElement>) => {
     if ((e.target as Element).closest('.affiliate-ad a'))
@@ -637,7 +652,7 @@ function OfferCard({ offer, number, placement, type }: OfferCardProps) {
     <article className="inet-offer" id={id} tabIndex={-1} aria-labelledby={`${id}-name`} onClickCapture={onClickCapture}>
       <div className="inet-offer__top">
         <span className="inet-pr">PR</span>
-        {number !== undefined && <span className="inet-offer__no">候補 {number}</span>}
+        {alternative ? <span className="inet-offer__alt">比較候補</span> : number !== undefined && <span className="inet-offer__no">候補 {number}</span>}
       </div>
       <div className="inet-offer__body">
         <h4 id={`${id}-name`}>{offer.name}</h4>
@@ -682,7 +697,7 @@ function OfferCard({ offer, number, placement, type }: OfferCardProps) {
 }
 
 /** 結果の候補の比較表。狭い画面では CSS で1件ずつの縦並びに変える（表として読み上げられるよう role も指定する） */
-function CompareTable({ offers }: { offers: InternetOffer[] }) {
+function CompareTable({ offers, alternativeIds }: { offers: InternetOffer[]; alternativeIds: Set<string> }) {
   return (
     <div className="inet-compare">
       <h4 id="inet-compare-title">候補をかんたん比較</h4>
@@ -701,6 +716,7 @@ function CompareTable({ offers }: { offers: InternetOffer[] }) {
             <tr key={o.id} role="row">
               <th role="rowheader" scope="row">
                 <span className="inet-pr">PR</span> {o.name}
+                {alternativeIds.has(o.id) && <span className="inet-offer__alt">比較候補</span>}
               </th>
               <td role="cell" data-label="回線タイプ">
                 {o.compare.line}

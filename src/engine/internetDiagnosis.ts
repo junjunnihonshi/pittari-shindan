@@ -27,6 +27,55 @@ export function diagnoseInternet(answers: InternetAnswers) {
   return { type, score: scoreOf(type), reasons }
 }
 
+/** 案件の回線の性質（光回線・自宅用の無線・持ち運べる無線） */
+type OfferFamily = 'fiber' | 'home' | 'portable'
+const offerFamily = (o: InternetOffer): OfferFamily => (o.requiresConstruction ? 'fiber' : o.portable ? 'portable' : 'home')
+const typeFamily: Record<InternetDiagnosisType, OfferFamily> = {
+  'speed-fiber': 'fiber',
+  'balanced-fiber': 'fiber',
+  'cost-fiber': 'fiber',
+  'home-router': 'home',
+  'mobile-wifi': 'portable',
+}
+/** 比較候補の近さ（大きいほど近い）。同じ性質 > 自宅用の無線と持ち運べる無線 > 光回線と自宅用の無線 > 光回線と持ち運べる無線 */
+const familyAffinity: Record<OfferFamily, Record<OfferFamily, number>> = {
+  fiber: { fiber: 3, home: 1, portable: 0 },
+  home: { fiber: 1, home: 3, portable: 2 },
+  portable: { fiber: 0, home: 2, portable: 3 },
+}
+
+/** 回答と明確に合わない案件か（工事できないのに光回線、外でも使いたいのに持ち運べない） */
+export function isOfferCompatible(o: InternetOffer, answers: InternetAnswers): boolean {
+  if (answers.construction === 'no' && o.requiresConstruction) return false
+  if (answers.outside === 'yes' && !o.portable) return false
+  return true
+}
+
+export interface InternetOfferGroups {
+  /** 診断タイプに合う案件（priority の高い順） */
+  matched: InternetOffer[]
+  /** 診断タイプ向けの案件が2件に満たないときの比較候補。最適な回線とは断定しない */
+  alternatives: InternetOffer[]
+}
+
+/**
+ * 結果に表示する案件。公開中で、回答と明確に合わないものを除いたうえで、
+ * 診断タイプに合う案件を優先し、2件に満たない分を性質の近い案件（比較候補）で補う。合計は最大2件。
+ */
+export function selectInternetOfferGroups(offers: InternetOffer[], type: InternetDiagnosisType, answers: InternetAnswers): InternetOfferGroups {
+  const available = offers.filter((o) => o.enabled && o.affiliateHtml !== '' && isOfferCompatible(o, answers))
+  const matched = available
+    .filter((o) => o.supportedTypes.includes(type))
+    .sort((a, b) => b.priority - a.priority)
+    .slice(0, MAX_OFFERS)
+  const family = typeFamily[type]
+  const alternatives = available
+    .filter((o) => !o.supportedTypes.includes(type))
+    .sort((a, b) => familyAffinity[family][offerFamily(b)] - familyAffinity[family][offerFamily(a)] || b.priority - a.priority)
+    .slice(0, MAX_OFFERS - matched.length)
+  return { matched, alternatives }
+}
+
 /** タイプに合う公開中の案件を、priority の高い順に最大2件返す。広告コードが未登録の案件は enabled でも表示しない */
 export function selectInternetOffers(offers: InternetOffer[], type: InternetDiagnosisType): InternetOffer[] {
   return offers

@@ -4,7 +4,7 @@ import { electricityQuestions, prefectures, type ElectricityTypeId, type FixedCo
 import { electricityOffers, type ElectricityOffer } from '../src/data/fixedCosts/electricityOffers.ts'
 import { internetQuestions, internetTypeIds, type InternetAnswers, type InternetDiagnosisType } from '../src/data/fixedCosts/internetDiagnosis.ts'
 import { internetOffers } from '../src/data/fixedCosts/internetOffers.ts'
-import { diagnoseInternet, selectInternetOffers } from '../src/engine/internetDiagnosis.ts'
+import { diagnoseInternet, isOfferCompatible, selectInternetOfferGroups, selectInternetOffers } from '../src/engine/internetDiagnosis.ts'
 import { diagnoseElectricity, getPriority, selectElectricityOffers } from '../src/engine/fixedCostDiagnosis.ts'
 
 assert.equal(electricityQuestions.length, 8)
@@ -188,4 +188,46 @@ for (const type of internetTypeIds) {
   assert.deepEqual(selectInternetOffers(publishedInternet.map((o) => ({ ...o, affiliateHtml: '' })), type), [])
 }
 
-console.log(`固定費診断（ネット回線）のロジック確認: OK（回答パターン${patterns}通り）`)
+// 結果に出す案件：全パターンで有効な案件を最低1件（できれば2件）。明確な不適合・重複・無効案件は出さない
+const shownCount = [0, 0, 0]
+const walkOffers = (values: string[]) => {
+  const q = internetQuestions[values.length]
+  if (!q) {
+    const answers = Object.fromEntries(internetQuestions.map((qq, i) => [qq.id, values[i]])) as InternetAnswers
+    const { type } = diagnoseInternet(answers)
+    const { matched, alternatives } = selectInternetOfferGroups(internetOffers, type, answers)
+    const shown = [...matched, ...alternatives]
+    assert.ok(shown.length >= 1 && shown.length <= 2, values.join())
+    shownCount[shown.length]++
+    assert.equal(new Set(shown.map((o) => o.id)).size, shown.length)
+    for (const o of shown) {
+      assert.ok(o.enabled && o.affiliateHtml !== '', o.id)
+      assert.ok(isOfferCompatible(o, answers), `${o.id} ${values.join()}`)
+      if (answers.construction === 'no') assert.ok(!o.requiresConstruction, values.join())
+      if (answers.outside === 'yes') assert.ok(o.portable, values.join())
+    }
+    // 診断タイプ向けの案件は「最適」側、それ以外は必ず比較候補として扱う
+    for (const o of matched) assert.ok(o.supportedTypes.includes(type))
+    for (const o of alternatives) assert.ok(!o.supportedTypes.includes(type))
+    // タイプ向けの案件があれば先に出す（従来の振り分けから、明確な不適合だけを除いたもの）
+    assert.deepEqual(
+      matched.map((o) => o.id),
+      selectInternetOffers(internetOffers, type).filter((o) => isOfferCompatible(o, answers)).map((o) => o.id),
+    )
+    return
+  }
+  for (const o of q.options) walkOffers([...values, o.id])
+}
+walkOffers([])
+assert.equal(shownCount[0], 0)
+// speed-fiber は提携先が準備中のため、光回線を比較候補として出す
+assert.deepEqual(
+  selectInternetOfferGroups(internetOffers, 'speed-fiber', { construction: 'yes', outside: 'no' }).alternatives.map((o) => o.id),
+  ['biglobe', 'gmo-hikari'],
+)
+assert.deepEqual(selectInternetOfferGroups(internetOffers, 'mobile-wifi', { construction: 'no', outside: 'yes' }), {
+  matched: [internetOffers.find((o) => o.id === 'gmo-wimax')!],
+  alternatives: [],
+})
+
+console.log(`固定費診断（ネット回線）のロジック確認: OK（回答パターン${patterns}通り、案件1件 ${shownCount[1]}通り・2件 ${shownCount[2]}通り）`)

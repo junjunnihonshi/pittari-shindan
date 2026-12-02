@@ -22,6 +22,10 @@ export type InternetOffer = {
   points: string[]
   /** 比較表に出す内容。変わりやすい料金や速度の数値は書かない */
   compare: { line: string; construction: string; usage: string; check: string }
+  /** 開通に回線工事が必要な場合がある（光回線）。「工事できない」と答えた人には表示しない */
+  requiresConstruction: boolean
+  /** 外出先へ持ち運んで使える。「外でも使いたい」と答えた人には、持ち運べない案件を表示しない */
+  portable: boolean
 }
 
 export const internetOffers: InternetOffer[] = [
@@ -41,6 +45,8 @@ export const internetOffers: InternetOffer[] = [
       usage: '自宅',
       check: '提供エリア・建物条件',
     },
+    requiresConstruction: true,
+    portable: false,
   },
   {
     id: 'biglobe',
@@ -60,6 +66,8 @@ export const internetOffers: InternetOffer[] = [
       usage: '自宅',
       check: '提供エリア・月額料金・工事条件',
     },
+    requiresConstruction: true,
+    portable: false,
   },
   {
     id: 'gmo-hikari',
@@ -78,6 +86,8 @@ export const internetOffers: InternetOffer[] = [
       usage: '自宅',
       check: '提供エリア・料金・契約条件',
     },
+    requiresConstruction: true,
+    portable: false,
   },
   {
     id: 'gmo-wimax',
@@ -97,6 +107,8 @@ export const internetOffers: InternetOffer[] = [
       usage: '自宅・外出（端末による）',
       check: 'エリア・端末・通信条件',
     },
+    requiresConstruction: false,
+    portable: true,
   },
   {
     id: 'softbank-air',
@@ -116,5 +128,7 @@ export const internetOffers: InternetOffer[] = [
       usage: '自宅中心',
       check: 'エリア・端末条件',
     },
+    requiresConstruction: false,
+    portable: false,
   },
 ]

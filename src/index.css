@@ -5581,6 +5581,25 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   background: #f6fbff;
   border-bottom: 1px solid #e2edf6;
 }
+.inet-offer__alt {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 8px;
+  border: 1.5px solid var(--inet-muted);
+  border-radius: 3px;
+  color: var(--inet-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.6;
+}
+.inet-result__alt-note {
+  margin: -8px 0 16px;
+  padding: 8px 12px;
+  border-left: 4px solid var(--inet-line);
+  background: #fff;
+  color: var(--inet-muted);
+  font-size: 0.85rem;
+}
 .inet-offer__no {
   color: var(--inet-blue);
   font-size: 0.85rem;
