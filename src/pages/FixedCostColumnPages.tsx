@@ -1,12 +1,13 @@
 /**
  * 固定費見直しコラム（一覧・記事）。記事の内容は src/data/fixedCostColumns/ に書く。
- * 商品の選び方コラム（ColumnPages.tsx）とは別のページで、本文の書式と見た目（prose・目次・表）だけを共通にしている。
+ * 商品の選び方コラム（ColumnPages.tsx）とは別のページで、見た目（prose・目次・表）のクラスだけを共通にしている。
  */
 import { Fragment, type ReactNode } from 'react'
 import { Link } from '../components/Link.tsx'
 import { ElectricityIllustration, FixedCostHeroIllustration, InternetHeroIllustration } from '../components/SiteIllustrations.tsx'
 import { canonicalUrl, fixedCostColumnListMeta, fixedCostColumnMeta } from '../config/seo.ts'
 import { site } from '../config/site.ts'
+import { columnPath, getColumnBySlug } from '../data/columns/index.ts'
 import {
   fixedCostCategoryOf,
   fixedCostColumnCategories,
@@ -18,7 +19,7 @@ import {
   type FixedCostColumnCategoryId,
 } from '../data/fixedCostColumns/index.ts'
 import { electricityPath, internetPath } from '../data/fixedCosts/categories.ts'
-import { parseColumnBody } from '../lib/columnBody.ts'
+import { parseFixedCostBody, splitInlineLinks } from '../lib/fixedCostColumnBody.ts'
 import { useSeo } from '../lib/seo.ts'
 
 const LIST_TITLE = '固定費見直しコラム'
@@ -33,28 +34,25 @@ const categoryArt: Record<FixedCostColumnCategoryId, () => ReactNode> = {
   electricity: () => <ElectricityIllustration />,
 }
 
-/** 段落の中の「[文字](サイト内のURL)」をリンクにする（サイト外のURL・広告専用LPはリンクにしない） */
-const INLINE_LINK = /\[([^\]]+)\]\((?:https:\/\/pittari-shindan-navi\.com)?(\/[^)\s]*)\)/g
-function renderInline(text: string) {
-  if (!text.includes('](')) return text
-  const parts: ReactNode[] = []
-  let last = 0
-  for (const m of text.matchAll(INLINE_LINK)) {
-    const start = m.index ?? 0
-    parts.push(text.slice(last, start))
-    parts.push(
-      m[2].startsWith('/lp/') ? (
-        m[1]
-      ) : (
-        <Link key={start} to={m[2]}>
-          {m[1]}
-        </Link>
-      ),
-    )
-    last = start + m[0].length
-  }
-  parts.push(text.slice(last))
-  return parts
+/** 文中のリンク。サイト内はページ内遷移、サイト外（参考情報）は新しいタブで開く。広告専用LPへのリンクは作らない */
+function renderInline(text: string): ReactNode {
+  const parts = splitInlineLinks(text, site.url.replace(/\/+$/, ''))
+  if (parts.length === 1 && typeof parts[0] === 'string') return parts[0]
+  return parts.map((p, i) =>
+    typeof p === 'string' ? (
+      <Fragment key={i}>{p}</Fragment>
+    ) : p.external ? (
+      <a key={i} href={p.href} target="_blank" rel="noopener noreferrer">
+        {p.text}
+      </a>
+    ) : p.href.startsWith('/lp/') ? (
+      <Fragment key={i}>{p.text}</Fragment>
+    ) : (
+      <Link key={i} to={p.href}>
+        {p.text}
+      </Link>
+    ),
+  )
 }
 
 /** JSON-LD（</script> で閉じられないよう < をエスケープする） */
@@ -70,15 +68,20 @@ function breadcrumbLd(items: { name: string; path: string }[]) {
   }
 }
 
-function ColumnCard({ c, compact = false }: { c: FixedCostColumn; compact?: boolean }) {
+export function FixedCostColumnCard({ c, compact = false }: { c: FixedCostColumn; compact?: boolean }) {
   const category = fixedCostCategoryOf(c)
   return (
     <Link to={fixedCostColumnPath(c.slug)} className={`fc-card${compact ? ' fc-card--compact' : ''}`} data-category={c.category}>
+      {c.image && !compact && (
+        <span className="fc-card__thumb">
+          <img src={c.image.src} alt="" width={c.image.width} height={c.image.height} loading="lazy" decoding="async" />
+        </span>
+      )}
       <span className="fc-card__meta">
         <span className="fc-chip">{category.label}</span>
         {c.publishedAt && <time dateTime={c.publishedAt}>{formatDate(c.publishedAt)}</time>}
       </span>
-      <span className="fc-card__title">{c.shortTitle}</span>
+      <span className="fc-card__title">{c.title}</span>
       {!compact && <span className="fc-card__desc">{c.description}</span>}
       <span className="fc-card__more">
         記事を読む <span aria-hidden="true">→</span>
@@ -172,13 +175,14 @@ export function FixedCostColumnListPage() {
             <ul className="fc-grid">
               {g.items.map((c) => (
                 <li key={c.slug}>
-                  <ColumnCard c={c} />
+                  <FixedCostColumnCard c={c} />
                 </li>
               ))}
             </ul>
           </section>
         ))
       )}
+      {groups.length > 0 && <DiagnosisCta id="internet" />}
     </div>
   )
 }
@@ -186,10 +190,11 @@ export function FixedCostColumnListPage() {
 export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn }) {
   useSeo(fixedCostColumnMeta(column))
   const category = fixedCostCategoryOf(column)
-  const blocks = parseColumnBody(column.body)
+  const blocks = parseFixedCostBody(column.body)
   const toc = blocks.flatMap((b) => (b.type === 'h2' ? [b] : []))
   const firstH2 = blocks.findIndex((b) => b.type === 'h2')
   const related = getRelatedFixedCostColumns(column)
+  const guideColumns = (column.relatedColumnSlugs ?? []).flatMap((s) => getColumnBySlug(s) ?? [])
   const url = canonicalUrl(fixedCostColumnPath(column.slug))
   const operator = { '@type': 'Organization', name: site.operator.name, url: canonicalUrl('/about/') }
   const article = {
@@ -212,6 +217,7 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
     { name: LIST_TITLE, path: fixedCostColumnListPath },
     { name: column.shortTitle, path: fixedCostColumnPath(column.slug) },
   ])
+  let tableCount = 0
 
   return (
     <div className="container page fc-col">
@@ -241,7 +247,8 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
         </header>
         {column.image && (
           <figure className="fc-article__image">
-            <img src={column.image.src} alt={column.image.alt} width={column.image.width} height={column.image.height} />
+            <img src={column.image.src} alt={column.image.alt} width={column.image.width} height={column.image.height} decoding="async" fetchPriority="high" />
+            {column.image.caption && <figcaption>{column.image.caption}</figcaption>}
           </figure>
         )}
         {blocks.map((b, i) => {
@@ -282,31 +289,40 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
               )
               break
             }
-            case 'table':
+            case 'quote':
               el = (
-                <figure className="column-table" data-cols={b.head.length}>
-                  <div className="column-table__scroll" role="region" aria-label={b.caption} tabIndex={0}>
+                <blockquote className="fc-quote">
+                  <p>{renderInline(b.text)}</p>
+                </blockquote>
+              )
+              break
+            case 'table': {
+              tableCount++
+              el = (
+                <figure className="column-table fc-table" data-cols={b.head.length}>
+                  <div className="column-table__scroll" role="region" aria-label={`表${tableCount}：${b.head.join('・')}`} tabIndex={0}>
                     <table>
-                      <caption>{b.caption}</caption>
                       <thead>
                         <tr>
-                          {b.head.map((h) => (
-                            <th key={h} scope="col">
+                          {b.head.map((h, j) => (
+                            <th key={j} scope="col" style={{ textAlign: b.align[j] }}>
                               {h}
                             </th>
                           ))}
                         </tr>
                       </thead>
                       <tbody>
-                        {b.rows.map((row) => (
-                          <tr key={row[0]}>
+                        {b.rows.map((row, r) => (
+                          <tr key={r}>
                             {row.map((cell, j) =>
                               j === 0 ? (
-                                <th key={j} scope="row">
+                                <th key={j} scope="row" style={{ textAlign: b.align[j] }}>
                                   {cell}
                                 </th>
                               ) : (
-                                <td key={j}>{cell}</td>
+                                <td key={j} style={{ textAlign: b.align[j] }}>
+                                  {cell}
+                                </td>
                               ),
                             )}
                           </tr>
@@ -314,24 +330,10 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
                       </tbody>
                     </table>
                   </div>
-                  {b.notes.map((n) => (
-                    <p key={n} className="column-table__note">
-                      {n}
-                    </p>
-                  ))}
                 </figure>
               )
               break
-            case 'cta':
-              el = (
-                <p className="column-cta">
-                  <Link to={category.diagnosisPath} className="button button--primary column-cta__button">
-                    {b.text}
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </p>
-              )
-              break
+            }
             default:
               el = <p>{renderInline(b.text)}</p>
           }
@@ -349,13 +351,26 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
           </a>
         </p>
       </article>
-      {related.length > 0 && (
+      {(related.length > 0 || guideColumns.length > 0) && (
         <section className="fc-related" aria-labelledby="fc-related-title">
-          <h2 id="fc-related-title">関連する固定費見直しコラム</h2>
+          <h2 id="fc-related-title">関連する記事</h2>
           <ul className="fc-grid fc-grid--related">
             {related.map((c) => (
               <li key={c.slug}>
-                <ColumnCard c={c} compact />
+                <FixedCostColumnCard c={c} compact />
+              </li>
+            ))}
+            {guideColumns.map((c) => (
+              <li key={c.slug}>
+                <Link to={columnPath(c.slug)} className="fc-card fc-card--compact" data-category="guide">
+                  <span className="fc-card__meta">
+                    <span className="fc-chip">{c.category}のコラム</span>
+                  </span>
+                  <span className="fc-card__title">{c.title.split('｜')[0]}</span>
+                  <span className="fc-card__more">
+                    記事を読む <span aria-hidden="true">→</span>
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

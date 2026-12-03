@@ -4,6 +4,7 @@ import { BannerSlot, type BannerEventName, type BannerEventParams } from '../com
 import { FixedCostCard } from '../components/FixedCostCard.tsx'
 import { Link } from '../components/Link.tsx'
 import { internetMeta, paidInternetMeta } from '../config/seo.ts'
+import { fixedCostColumnListPath, publishedFixedCostColumns } from '../data/fixedCostColumns/index.ts'
 import { fixedCostCategories, internetPath } from '../data/fixedCosts/categories.ts'
 import {
   internetQuestions as questions,
@@ -18,6 +19,7 @@ import { BANNER_MARGIN, selectBanners, type BannerSelection } from '../lib/banne
 import type { BannerPlacement } from '../data/banners/bannerCatalog.ts'
 import { trackInternet } from '../lib/internetEvents.ts'
 import { useSeo } from '../lib/seo.ts'
+import { FixedCostColumnCard } from './FixedCostColumnPages.tsx'
 
 /** このページの画像（public/images/internet/）。すべて装飾用で、内容は近くの文字で伝える */
 const img = (name: string) => `/images/internet/${name}`
@@ -207,6 +209,9 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
     if (!scrollToId('diagnosis')) return
     headingRef.current?.focus({ preventScroll: true })
   }
+
+  // 関連コラム（ネット回線の固定費見直しコラム。新しい順に3本まで）
+  const internetColumns = publishedFixedCostColumns.filter((c) => c.category === 'internet').slice(0, 3)
 
   // 結果に出した案件は、下の「掲載中のサービス」には重ねて出さない（同じ広告を同時に2回表示しない）
   const listedOffers = selectAllOffers(offers).filter((o) => !resultOffers.some((r) => r.id === o.id))
@@ -551,6 +556,27 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
         </div>
         {sides('_3')}
       </section>
+
+      {/* 7-2. ネット回線の見直しコラム（自然検索用ページだけ。広告専用ページには出さない） */}
+      {!paid && internetColumns.length > 0 && (
+        <section className="inet-section inet-columns" aria-labelledby="inet-columns-title">
+          <div className="inet-wrap fc-col">
+            <h2 id="inet-columns-title" className="inet-h2">
+              ネット回線の見直しコラム
+            </h2>
+            <ul className="fc-grid">
+              {internetColumns.map((c) => (
+                <li key={c.slug}>
+                  <FixedCostColumnCard c={c} compact />
+                </li>
+              ))}
+            </ul>
+            <p className="inet-columns__more">
+              <Link to={fixedCostColumnListPath}>固定費見直しコラムをすべて見る →</Link>
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* 8. ページ下部の診断誘導 */}
       <section className="inet-final" aria-labelledby="inet-final-title">

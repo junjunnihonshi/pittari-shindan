@@ -7431,3 +7431,61 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     transform: none;
   }
 }
+
+/* 固定費見直しコラム：記事のイラスト・注記・引用・表、一覧カードの画像、ネット回線診断の関連コラム */
+.fc-col .fc-article__image figcaption {
+  margin-top: 8px;
+  color: var(--fc-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.fc-col .fc-quote {
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-left: 4px solid #7ab4d6;
+  border-radius: 0 12px 12px 0;
+  background: var(--fc-soft);
+}
+.fc-col .fc-quote p {
+  margin: 0;
+}
+.fc-col .fc-table td,
+.fc-col .fc-table th {
+  font-variant-numeric: tabular-nums;
+}
+.fc-col .fc-card__thumb {
+  display: block;
+  margin: -18px -18px 4px -14px;
+  overflow: hidden;
+  border-radius: 13px 13px 0 0;
+  aspect-ratio: 16 / 9;
+  background: var(--fc-soft);
+}
+.fc-col .fc-card__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.inet-columns .fc-grid {
+  margin-top: 28px;
+}
+.inet-columns__more {
+  margin-top: 20px !important;
+  text-align: center;
+}
+.inet-columns__more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 9px 18px;
+  border: 1.5px solid var(--inet-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--inet-blue);
+  font-weight: 800;
+  text-decoration: none;
+}
+.inet-columns__more a:hover {
+  border-color: var(--inet-blue);
+}

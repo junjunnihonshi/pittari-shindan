@@ -1,10 +1,14 @@
 import { productDiagnosisListPath } from '../config/seo.ts'
 import { hasContact, site } from '../config/site.ts'
+import { fixedCostColumnListPath } from '../data/fixedCostColumns/index.ts'
+import { paidInternetPath } from '../data/fixedCosts/categories.ts'
+import { normalizePath, usePathname } from '../lib/router.ts'
 import { Icon } from './Icon.tsx'
 import { Link } from './Link.tsx'
 
 const links = [
   { to: productDiagnosisListPath, label: '商品選び診断' },
+  { to: fixedCostColumnListPath, label: '固定費見直しコラム' },
   { to: '/about/', label: '運営者情報' },
   { to: '/privacy/', label: 'プライバシーポリシー' },
   { to: '/disclaimer/', label: '免責事項' },
@@ -14,6 +18,8 @@ const links = [
 ]
 
 export function Footer() {
+  // 広告専用LP（/lp/internet/）のフッターは従来どおり（コラムへの入口を出さない）
+  const paidLp = usePathname().startsWith(normalizePath(paidInternetPath))
   return (
     <footer className="site-footer">
       <div className="container container--wide">
@@ -28,11 +34,13 @@ export function Footer() {
         </div>
         <nav aria-label="フッター">
           <ul className="site-footer__links">
-            {links.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to}>{l.label}</Link>
-              </li>
-            ))}
+            {links
+              .filter((l) => !(paidLp && l.to === fixedCostColumnListPath))
+              .map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to}>{l.label}</Link>
+                </li>
+              ))}
           </ul>
         </nav>
         <p className="site-footer__notice">{site.adNotice}</p>

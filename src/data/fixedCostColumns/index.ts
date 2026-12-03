@@ -8,8 +8,8 @@
  *   4. npm run check と npm run build を実行する（公開条件を満たさない記事はエラーで止まる）
  *
  * status が 'draft' の記事は、URL・一覧・sitemap.xml・プリレンダリングのどこにも出さない（本文のない記事や仮原稿を公開しない）。
- * 本文の書き方は選び方コラムと同じ（src/data/columns/index.ts の body の説明を参照）。
- * 空行の後の「→ 文言」の行は、その記事のカテゴリの診断（ネット回線なら /diagnosis/internet/）へのボタンになる。
+ * 本文は Markdown（見出し・段落・箇条書き・引用・表・リンク。src/lib/fixedCostColumnBody.ts）。支給された最終稿の先頭の「# タイトル」行だけを除いて、そのまま入れる。
+ * 記事末尾には、カテゴリの診断（ネット回線なら /diagnosis/internet/）への誘導が自動で入る。本文に同じボタンを書き足さない。
  */
 import { electricityPath, internetPath } from '../fixedCosts/categories.ts'
 import { apartmentFreeInternetSlow } from './articles/apartmentFreeInternetSlow.ts'
@@ -55,6 +55,8 @@ export interface FixedCostColumnImage {
   alt: string
   width: number
   height: number
+  /** 画像の下に出す注記（概念イラストであることの説明など。任意） */
+  caption?: string
 }
 
 export interface FixedCostColumn {
@@ -77,7 +79,11 @@ export interface FixedCostColumn {
   image?: FixedCostColumnImage
   /** 関連記事として優先して出す記事の slug（公開中の記事だけ表示。足りない分は同じカテゴリの新しい記事で補う） */
   relatedSlugs?: string[]
-  /** 本文（選び方コラムと同じ書式） */
+  /** あわせて案内する既存の商品コラム（/column/<slug>/）の slug。既存記事は変更しない */
+  relatedColumnSlugs?: string[]
+  /** 支給された最終稿（Markdown 全体）の SHA-256。npm run check で「# タイトル」＋本文と照合し、本文を改変していないことを確かめる */
+  sourceSha256?: string
+  /** 本文（Markdown。最終稿をそのまま） */
   body: string
 }
 

@@ -5,7 +5,9 @@ import { electricityOffers, type ElectricityOffer } from '../src/data/fixedCosts
 import { internetQuestions, internetTypeIds, type InternetAnswers, type InternetDiagnosisType } from '../src/data/fixedCosts/internetDiagnosis.ts'
 import { createHash } from 'node:crypto'
 import { bannerCreatives, bannerPrograms, type BannerPlacement } from '../src/data/banners/bannerCatalog.ts'
+import fs from 'node:fs'
 import { fixedCostColumnListMeta, getAllPages } from '../src/config/seo.ts'
+import { getColumnBySlug } from '../src/data/columns/index.ts'
 import { findFixedCostColumnProblems, fixedCostColumnCategories, fixedCostColumnListPath, fixedCostColumns, publishedFixedCostColumns, type FixedCostColumn } from '../src/data/fixedCostColumns/index.ts'
 import { selectBanners, type BannerContext } from '../src/lib/banners.ts'
 import { isOfferEligible } from '../src/engine/internetDiagnosis.ts'
@@ -447,5 +449,14 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
   assert.ok(findFixedCostColumnProblems([{ ...sample, body: long + '\n\n[診断](/lp/internet/)' }]).some((p) => p.includes('広告専用LP')))
   assert.ok(findFixedCostColumnProblems([{ ...sample, body: long, publishedAt: undefined }]).some((p) => p.includes('publishedAt')))
   assert.ok(findFixedCostColumnProblems([sample, { ...sample, status: 'draft' }]).some((p) => p.includes('重複')))
-  console.log(`固定費見直しコラム: OK（登録 ${fixedCostColumns.length}本、公開 ${publishedFixedCostColumns.length}本、下書きは非公開）`)
+  // 公開中の記事：支給された最終稿（「# タイトル」＋本文）と SHA-256 が一致する、関連記事・既存コラムへのリンク先がある、画像は public にある
+  for (const c of publishedFixedCostColumns) {
+    assert.ok(c.sourceSha256, `${c.slug}: sourceSha256 がありません`)
+    assert.equal(createHash('sha256').update(`# ${c.title}\n\n${c.body}`).digest('hex'), c.sourceSha256, `${c.slug}: 本文が最終稿と一致しません`)
+    for (const s of c.relatedSlugs ?? []) assert.ok(publishedFixedCostColumns.some((x) => x.slug === s), `${c.slug}: 関連記事 ${s}`)
+    for (const s of c.relatedColumnSlugs ?? []) assert.ok(getColumnBySlug(s), `${c.slug}: 既存コラム ${s}`)
+    assert.ok(c.image && fs.existsSync(`public${c.image.src}`), `${c.slug}: 画像`)
+    assert.ok(pages.includes(`${fixedCostColumnListPath}${c.slug}/`), c.slug)
+  }
+  console.log(`固定費見直しコラム: OK（登録 ${fixedCostColumns.length}本、公開 ${publishedFixedCostColumns.length}本、最終稿との一致 ${publishedFixedCostColumns.length}本、下書きは非公開）`)
 }
