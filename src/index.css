@@ -256,14 +256,24 @@ h4 {
     padding-left: 4px;
   }
   .site-header__nav {
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 0;
   }
   .site-header__link {
-    flex: 1 1 auto;
-    padding: 4px 6px;
+    min-height: 36px;
+    padding: 2px 4px;
     font-size: 0.8rem;
     letter-spacing: -0.02em;
+  }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .site-header__nav {
+    gap: 0;
+  }
+  .site-header__link {
+    padding: 6px 10px;
+    font-size: 0.86rem;
   }
 }
 /* 幅の狭いスマホ：ナビを2列×2行にし、画面をふさがないよう固定しない */
