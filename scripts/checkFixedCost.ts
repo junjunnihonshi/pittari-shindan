@@ -167,6 +167,7 @@ const a8Codes: [id: string, a8mat: string, server: string, text: string][] = [
   ['otegaru', '4BIH3G+2Z61O2+4SHG+5YJRM', 'www16', '複雑な条件なし！契約期間しばりなし光回線【おてがる光】'],
   ['biglobe-wimax', '4BIH3G+18NJ5E+B4+2BKM6Q', 'www10', 'WiMAX +5GをはじめるならBIGLOBE'],
   ['monster-mobile', '4BIH3G+4KX3CI+348K+3YW8WI', 'www16', 'モンスターモバイル'],
+  ['freemax', '4BIH3G+4OHOZ6+3MKA+NTJWY', 'www19', 'データ容量制限なし！FreeMax+5G'],
 ]
 assert.deepEqual(internetOffers.map((o) => o.id), ['nuro', ...a8Codes.map(([id]) => id)])
 for (const o of internetOffers) {
@@ -214,6 +215,9 @@ const walkOffers = (values: string[]) => {
     const { matched, alternatives } = selectInternetOfferGroups(internetOffers, type, answers, conditions)
     const shown = [...matched, ...alternatives]
     const ids = shown.map((o) => o.id)
+    // FreeMax+5G の追加で、既存の結果カード（案件・順番）は変わらない
+    const withoutFreemax = selectInternetOfferGroups(internetOffers.filter((o) => o.id !== 'freemax'), type, answers, conditions)
+    assert.deepEqual(ids, [...withoutFreemax.matched, ...withoutFreemax.alternatives].map((o) => o.id), `FreeMax で結果が変わる ${at}`)
     checked++
     assert.ok(shown.length >= 1 && shown.length <= 2, at)
     if (ci === 0) shownCount[shown.length]++
@@ -245,7 +249,12 @@ walkOffers([])
 assert.equal(shownCount[0], 0)
 assert.equal(checked, patterns * conditionsList.length)
 // 追加した案件を含め、すべての有効な案件が結果に表示されうる
-for (const [id, [plain, withConditions]] of perOffer) assert.ok(plain + withConditions > 0, `${id}: 結果に表示されるパターンがありません`)
+// FreeMax+5G は既存の結果を変えないよう優先度を最も低くしたため、上位の工事不要の案件が非公開になったときだけ結果カードに出る（バナー枠では表示する）
+for (const [id, [plain, withConditions]] of perOffer) assert.ok(id === 'freemax' || plain + withConditions > 0, `${id}: 結果に表示されるパターンがありません`)
+for (const type of ['home-router', 'mobile-wifi'] as const) {
+  const fallback = selectInternetOfferGroups(internetOffers.filter((o) => !['softbank-air', 'biglobe-wimax', 'gmo-wimax', 'monster-mobile'].includes(o.id)), type, {} as InternetAnswers)
+  assert.equal(fallback.matched[0]?.id, 'freemax', type)
+}
 
 console.log(
   `固定費診断（ネット回線）のロジック確認: OK（回答パターン${patterns}通り×任意条件${conditionsList.length}通り、条件なしで案件1件 ${shownCount[1]}通り・2件 ${shownCount[2]}通り）`,
@@ -253,7 +262,8 @@ console.log(
 console.log(`案件別の表示パターン数（条件なし / 任意条件あり）: ${[...perOffer].map(([id, [a, b]]) => `${id} ${a}/${b}`).join(', ')}`)
 
 // 有料広告専用ページ（/lp/internet/）：許可リストの10案件だけ。リスティング広告NGの案件は、どの回答・条件でも出さない
-assert.deepEqual([...paidLpOfferIds].sort(), a8Codes.map(([id]) => id).filter((id) => id !== 'gmo-hikari' && id !== 'gmo-wimax').sort())
+assert.deepEqual([...paidLpOfferIds].sort(), a8Codes.map(([id]) => id).filter((id) => id !== 'gmo-hikari' && id !== 'gmo-wimax' && id !== 'freemax').sort())
+assert.equal(bannerPrograms.freemax.paid, false)
 assert.deepEqual(paidLpOffers.map((o) => o.id).sort(), [...paidLpOfferIds].sort())
 const paidShown = [0, 0, 0]
 const paidReach = new Set<string>()
@@ -303,6 +313,12 @@ const bannerSha: Record<string, string> = {
   'softbank-air-008': 'daf56b3c2acd87a354f909ede53bce386d940d5eeafc98eb64e839b7436b52c7',
   'gmo-hikari-032': '3ecabe3d5419287efa870f6edf48e79405910e9ba864265804f5d2769c4449e6',
   'gmo-wimax-192': '05dee09471c4d096206ed24df63626c169bc7151380a583d50dc716d851a33db',
+  'freemax-008': 'c6d91285aacdb882297ff7e9c8739c9fc811762828c4db183e7564912f93093a',
+  'freemax-004': '492109fde1587e29ec208632501e0488b99edc82c2c5555c8f035e841fbc6657',
+  'freemax-007': '7dff79c8d14d84ded69cebca47ef1ff937d04659f6e78b18e69a696a611237a5',
+  'biglobe-hikari-004': 'b2b0346c1c488f70bf399f3bb53a69a75dc56fef1260e713c091e03899ce0077',
+  'softbank-air-004': 'c4dc119bbca5bc135acbcff8cbce29390f01dbc3c422edad34305834cc3dfffb',
+  'softbank-air-009': 'f12755fea2fe14a0be8b7b65d7a24e9fdada45109f916d34ee0a63034efb6db8',
 }
 assert.deepEqual(bannerCreatives.map((b) => b.id).sort(), Object.keys(bannerSha).sort())
 const a8matPrefix = (html: string) => html.match(/a8mat=([0-9A-Z]+\+[0-9A-Z]+\+[0-9A-Z]+)\+/)?.[1]
@@ -351,7 +367,7 @@ for (const page of ['organic', 'paid'] as const) {
         assert.ok(page === 'paid' ? c.paidEnabled && paidLpOfferIds.includes(c.offerId) : c.organicEnabled, c.id)
         if (placement.startsWith('side')) assert.ok(!layout.mobile && layout.sideGutter >= c.width + 16, `${c.id} ${layout.name}`)
         else assert.ok(layout.contentWidth >= c.width, `${c.id} ${layout.name}`)
-        if (layout.mobile) assert.ok(c.width === 300 && c.height === 250 && (placement === 'result_bottom' || placement === 'entry_inline'), `${c.id} ${layout.name}`)
+        if (layout.mobile) assert.ok(c.width <= layout.contentWidth && (placement === 'result_bottom' || placement === 'entry_inline'), `${c.id} ${layout.name}`)
         if (placement === 'entry_inline') assert.ok(phase === 'entry' && !sel.side_left && !sel.side_right, `${c.id} ${layout.name}`)
       }
       if (page === 'paid') assert.equal(placed.length, 0, '有料流入専用ページのバナーは、掲載条件の確認まで表示しません')

@@ -29,4 +29,5 @@ export const internetOfferCopy: Record<string, InternetOfferCopy> = {
     label: '外出先でのネット利用を検討している方へ',
     tagline: 'モバイル通信の選択肢',
   },
+  freemax: { label: '端末の選択肢を確認したい方へ', tagline: '工事なしで使える端末をレンタル' },
 }

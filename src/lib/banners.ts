@@ -55,17 +55,17 @@ export function eligibleBanners(ctx: BannerContext, placement: BannerPlacement):
 function sizesFor(ctx: BannerContext, placement: BannerPlacement): [number, number][] {
   if (placement === 'side_left' || placement === 'side_right') {
     if (ctx.mobile) return []
-    return ([[300, 250], [120, 120]] as [number, number][]).filter(([w]) => ctx.sideGutter >= w + BANNER_MARGIN)
+    return ([[300, 250], [120, 120], [234, 60]] as [number, number][]).filter(([w]) => ctx.sideGutter >= w + BANNER_MARGIN)
   }
-  // 入口の本文（診断開始CTAより下の説明セクション）：サイド枠を置けないときの代わり。スマホは 300×250 だけ
+  // 入口の本文（診断開始CTAより下の説明セクション）：サイド枠を置けないときの代わり。PC は横長を優先、スマホは 300×250 → 横長
   if (placement === 'entry_inline') {
     if (ctx.phase !== 'entry') return []
-    const sizes: [number, number][] = ctx.mobile ? [[300, 250]] : [[468, 60], [300, 250]]
+    const sizes: [number, number][] = ctx.mobile ? [[300, 250], [320, 50], [234, 60]] : [[728, 90], [468, 60], [300, 250]]
     return sizes.filter(([w]) => ctx.contentWidth >= w)
   }
-  // result_bottom：PC は 660×533 か 300×250、スマホは 300×250 が収まる場合だけ（縮小しない）
+  // result_bottom：PC は 660×533 → 300×250 → 横長、スマホは 300×250 → 横長。収まる場合だけ（縮小しない）
   if (ctx.phase !== 'result') return []
-  const sizes: [number, number][] = ctx.mobile ? [[300, 250]] : [[660, 533], [300, 250]]
+  const sizes: [number, number][] = ctx.mobile ? [[300, 250], [320, 50], [234, 60]] : [[660, 533], [300, 250], [728, 90], [468, 60]]
   return sizes.filter(([w]) => ctx.contentWidth >= w)
 }
 

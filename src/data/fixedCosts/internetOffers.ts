@@ -320,6 +320,27 @@ export const internetOffers: InternetOffer[] = [
     portable: true,
     lowCapacity: true,
   },
+  {
+    id: 'freemax',
+    name: 'FreeMax+5G',
+    supportedTypes: ['home-router', 'mobile-wifi'],
+    affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+4OHOZ6+3MKA+NTJWY" rel="nofollow">データ容量制限なし！FreeMax+5G</a>
+<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIH3G+4OHOZ6+3MKA+NTJWY" alt="">`,
+    enabled: true,
+    priority: 40,
+    description: '工事をせずに利用できる通信サービスの候補です。利用可能エリアや端末、通信条件、契約条件をリンク先で確認してください。',
+    labels: ['工事不要', '端末により持ち運び可'],
+    points: ['工事なしで始めたい方', '端末をレンタルして使いたい方'],
+    compare: {
+      line: 'WiMAX',
+      construction: '不要',
+      usage: '自宅・外出（端末による）',
+      check: 'エリア・端末・通信条件・契約条件',
+    },
+    requiresConstruction: false,
+    portable: true,
+    // 公式サイトの料金表は「契約期間 縛りなし」「解約金 0円」（2026-12-03 確認）。既存の結果カードの順番を変えないため、引越し予定の優先（movingFriendly）は付けない
+  },
 ]
 
 /**

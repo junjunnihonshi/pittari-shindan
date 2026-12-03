@@ -182,7 +182,104 @@ export const bannerCreatives: BannerCreative[] = [
     // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
     paidEnabled: false,
   },
+  {
+    id: 'freemax-008',
+    offerId: 'freemax',
+    category: 'internet',
+    programId: 's00000016921004',
+    materialId: '008',
+    width: 300,
+    height: 250,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+4OHOZ6+3MKA+NV1XD" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=261202444283&wid=001&eno=01&mid=s00000016921004008000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIH3G+4OHOZ6+3MKA+NV1XD" alt="">`,
+    organicEnabled: true,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+  },
+  {
+    id: 'freemax-004',
+    offerId: 'freemax',
+    category: 'internet',
+    programId: 's00000016921004',
+    materialId: '004',
+    width: 728,
+    height: 90,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+4OHOZ6+3MKA+NU729" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www25.a8.net/svt/bgt?aid=261202444283&wid=001&eno=01&mid=s00000016921004004000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIH3G+4OHOZ6+3MKA+NU729" alt="">`,
+    organicEnabled: true,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+  },
+  {
+    id: 'freemax-007',
+    offerId: 'freemax',
+    category: 'internet',
+    programId: 's00000016921004',
+    materialId: '007',
+    width: 320,
+    height: 50,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+4OHOZ6+3MKA+NUU7L" rel="nofollow">
+<img border="0" width="320" height="50" alt="" src="https://www28.a8.net/svt/bgt?aid=261202444283&wid=001&eno=01&mid=s00000016921004007000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BIH3G+4OHOZ6+3MKA+NUU7L" alt="">`,
+    organicEnabled: true,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+  },
+  {
+    id: 'biglobe-hikari-004',
+    offerId: 'biglobe',
+    category: 'internet',
+    programId: 's00000000040016',
+    materialId: '004',
+    width: 468,
+    height: 60,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIGAZ+1SBLE+B4+2NA7NL" rel="nofollow">
+<img border="0" width="468" height="60" alt="" src="https://www26.a8.net/svt/bgt?aid=261201419003&wid=001&eno=01&mid=s00000000040016004000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIGAZ+1SBLE+B4+2NA7NL" alt="">`,
+    organicEnabled: true,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+  },
+  {
+    id: 'softbank-air-004',
+    offerId: 'softbank-air',
+    category: 'internet',
+    programId: 's00000017059003',
+    materialId: '004',
+    width: 468,
+    height: 60,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIGAZ+28YZ1U+3NMM+HVV0H" rel="nofollow">
+<img border="0" width="468" height="60" alt="" src="https://www24.a8.net/svt/bgt?aid=261201419136&wid=001&eno=01&mid=s00000017059003004000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIGAZ+28YZ1U+3NMM+HVV0H" alt="">`,
+    organicEnabled: true,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+  },
+  {
+    id: 'softbank-air-009',
+    offerId: 'softbank-air',
+    category: 'internet',
+    programId: 's00000017059003',
+    materialId: '009',
+    width: 234,
+    height: 60,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIGAZ+28YZ1U+3NMM+HWXLD" rel="nofollow">
+<img border="0" width="234" height="60" alt="" src="https://www23.a8.net/svt/bgt?aid=261201419136&wid=001&eno=01&mid=s00000017059003009000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIGAZ+28YZ1U+3NMM+HWXLD" alt="">`,
+    organicEnabled: true,
+    // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
+    paidEnabled: false,
+  },
 ]
+
+/**
+ * 2026-12-03 の資料のうち、取り込んでいない素材（管理用の記録）
+ * - BIGLOBE WiMAX 024（s00000000040014024000）：既存の biglobe-wimax-024 と同じ素材・同じ a8mat（計測用サーバー名だけ違う）。重複のため既存を維持
+ * - s00000021322002 の 015（250×250）・005（240×120）：a8mat が電気料金診断の「リミックスでんき」と同じプログラム。ネット回線ページには掲載しない
+ * - s00000017675001 の 022（728×90）・008（320×50）：既存の案件と一致せず、案件名・掲載条件が未確認のため保留
+ */
 
 /** 案件ごとの公開スイッチ（素材が有効でも、ここが false なら出さない） */
 export const bannerPrograms: Record<string, { organic: boolean; paid: boolean }> = {
@@ -194,6 +291,8 @@ export const bannerPrograms: Record<string, { organic: boolean; paid: boolean }>
   // GMO の2案件は有料広告からの流入専用ページに出さない（リスティング広告 NG）
   'gmo-hikari': { organic: false, paid: false },
   'gmo-wimax': { organic: true, paid: false },
+  // FreeMax+5G：有料広告からの流入専用ページへの掲載は保留（案件の追加もしない）
+  freemax: { organic: true, paid: false },
 }
 
 /** 掲載場所ごとの公開スイッチ */
@@ -216,4 +315,10 @@ export const bannerPriority: string[] = [
   'gmo-wimax-192',
   'biglobe-wimax-024',
   'au-next-004',
+  'freemax-008',
+  'freemax-004',
+  'biglobe-hikari-004',
+  'softbank-air-004',
+  'freemax-007',
+  'softbank-air-009',
 ]
