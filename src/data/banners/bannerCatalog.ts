@@ -208,9 +208,10 @@ export const bannerCreatives: BannerCreative[] = [
     html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+4OHOZ6+3MKA+NV1XD" rel="nofollow">
 <img border="0" width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=261202444283&wid=001&eno=01&mid=s00000016921004008000&mc=1"></a>
 <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIH3G+4OHOZ6+3MKA+NV1XD" alt="">`,
-    organicEnabled: true,
+    organicEnabled: false,
     // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
     paidEnabled: false,
+    holdReason: '素材の料金表記（月額4,363円・税込4,800円）が、公式サイトの料金表（月額5,170円）と一致しないため無効（2026-12-03 確認）',
   },
   {
     id: 'freemax-004',
@@ -223,9 +224,10 @@ export const bannerCreatives: BannerCreative[] = [
     html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+4OHOZ6+3MKA+NU729" rel="nofollow">
 <img border="0" width="728" height="90" alt="" src="https://www25.a8.net/svt/bgt?aid=261202444283&wid=001&eno=01&mid=s00000016921004004000&mc=1"></a>
 <img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIH3G+4OHOZ6+3MKA+NU729" alt="">`,
-    organicEnabled: true,
+    organicEnabled: false,
     // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
     paidEnabled: false,
+    holdReason: '素材の料金表記（月額4,363円・税込4,800円）が、公式サイトの料金表（月額5,170円）と一致しないため無効（2026-12-03 確認）',
   },
   {
     id: 'freemax-007',
@@ -238,9 +240,10 @@ export const bannerCreatives: BannerCreative[] = [
     html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIH3G+4OHOZ6+3MKA+NUU7L" rel="nofollow">
 <img border="0" width="320" height="50" alt="" src="https://www28.a8.net/svt/bgt?aid=261202444283&wid=001&eno=01&mid=s00000016921004007000&mc=1"></a>
 <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BIH3G+4OHOZ6+3MKA+NUU7L" alt="">`,
-    organicEnabled: true,
+    organicEnabled: false,
     // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
     paidEnabled: false,
+    holdReason: '素材の料金表記（月額4,363円・税込4,800円）が、公式サイトの料金表（月額5,170円）と一致しないため無効（2026-12-03 確認）',
   },
   {
     id: 'biglobe-hikari-004',
