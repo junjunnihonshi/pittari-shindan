@@ -9,7 +9,7 @@ import { selectBanners, type BannerContext } from '../src/lib/banners.ts'
 import { isOfferEligible } from '../src/engine/internetDiagnosis.ts'
 import { internetOfferCopy } from '../src/data/fixedCosts/internetOfferCopy.ts'
 import { internetOffers, paidLpOfferIds, paidLpOffers, type OfferConditions } from '../src/data/fixedCosts/internetOffers.ts'
-import { diagnoseInternet, isOfferCompatible, selectInternetOfferGroups } from '../src/engine/internetDiagnosis.ts'
+import { diagnoseInternet, isOfferCompatible, selectExtraOffers, selectInternetOfferGroups } from '../src/engine/internetDiagnosis.ts'
 import { diagnoseElectricity, getPriority, selectElectricityOffers } from '../src/engine/fixedCostDiagnosis.ts'
 
 assert.equal(electricityQuestions.length, 8)
@@ -202,6 +202,7 @@ const fiberTypes: InternetDiagnosisType[] = ['speed-fiber', 'balanced-fiber', 'c
 const shownCount = [0, 0, 0]
 const perOffer = new Map<string, [plain: number, withConditions: number]>(a8Codes.map(([id]) => [id, [0, 0]]))
 let checked = 0
+const extraCount = [0, 0]
 const walkOffers = (values: string[]) => {
   const q = internetQuestions[values.length]
   if (q) {
@@ -215,6 +216,15 @@ const walkOffers = (values: string[]) => {
     const { matched, alternatives } = selectInternetOfferGroups(internetOffers, type, answers, conditions)
     const shown = [...matched, ...alternatives]
     const ids = shown.map((o) => o.id)
+    // その他の比較候補：結果カードと重ならない別枠。診断タイプ・回答・条件に合うものだけ。広告専用ページでは出さない
+    const extras = selectExtraOffers(internetOffers, type, answers, conditions)
+    for (const o of extras) {
+      assert.ok(o.extraCandidate && o.supportedTypes.includes(type) && !ids.includes(o.id) && !paidLpOfferIds.includes(o.id), `${o.id} ${at}`)
+      if (answers.construction === 'no') assert.ok(!o.requiresConstruction, at)
+      if (answers.outside === 'yes') assert.ok(o.portable, at)
+    }
+    assert.ok(!selectExtraOffers(paidLpOffers, type, answers, conditions).length, at)
+    extraCount[ci === 0 ? 0 : 1] += extras.length
     // FreeMax+5G の追加で、既存の結果カード（案件・順番）は変わらない
     const withoutFreemax = selectInternetOfferGroups(internetOffers.filter((o) => o.id !== 'freemax'), type, answers, conditions)
     assert.deepEqual(ids, [...withoutFreemax.matched, ...withoutFreemax.alternatives].map((o) => o.id), `FreeMax で結果が変わる ${at}`)
@@ -249,12 +259,10 @@ walkOffers([])
 assert.equal(shownCount[0], 0)
 assert.equal(checked, patterns * conditionsList.length)
 // 追加した案件を含め、すべての有効な案件が結果に表示されうる
-// FreeMax+5G は既存の結果を変えないよう優先度を最も低くしたため、上位の工事不要の案件が非公開になったときだけ結果カードに出る（バナー枠では表示する）
-for (const [id, [plain, withConditions]] of perOffer) assert.ok(id === 'freemax' || plain + withConditions > 0, `${id}: 結果に表示されるパターンがありません`)
-for (const type of ['home-router', 'mobile-wifi'] as const) {
-  const fallback = selectInternetOfferGroups(internetOffers.filter((o) => !['softbank-air', 'biglobe-wimax', 'gmo-wimax', 'monster-mobile'].includes(o.id)), type, {} as InternetAnswers)
-  assert.equal(fallback.matched[0]?.id, 'freemax', type)
-}
+// FreeMax+5G（extraCandidate）は結果カードの選定に使わず、「その他の比較候補」として別に表示する
+console.log(`その他の比較候補（FreeMax+5G）: 条件なしで ${extraCount[0]}通り / 任意条件ありで ${extraCount[1]}通り`)
+assert.ok(extraCount[0] > 0)
+for (const [id, [plain, withConditions]] of perOffer) assert.ok(id === 'freemax' ? plain + withConditions === 0 : plain + withConditions > 0, `${id}: 結果カードの表示パターン`)
 
 console.log(
   `固定費診断（ネット回線）のロジック確認: OK（回答パターン${patterns}通り×任意条件${conditionsList.length}通り、条件なしで案件1件 ${shownCount[1]}通り・2件 ${shownCount[2]}通り）`,
@@ -361,13 +369,14 @@ for (const page of ['organic', 'paid'] as const) {
       const ctx: BannerContext = { category: 'internet', page, phase, ...layout, allowOfferIds: page === 'paid' ? paidLpOfferIds : undefined }
       const sel = selectBanners(ctx)
       const placed = Object.entries(sel) as [BannerPlacement, (typeof bannerCreatives)[number]][]
-      assert.ok(placed.length <= (layout.mobile ? 1 : 3))
+      assert.ok(placed.length <= (layout.mobile ? 3 : 10))
       assert.equal(new Set(placed.map(([, c]) => c.offerId)).size, placed.length, '同じ案件のバナーが重複しています')
       for (const [placement, c] of placed) {
         assert.ok(page === 'paid' ? c.paidEnabled && paidLpOfferIds.includes(c.offerId) : c.organicEnabled, c.id)
         if (placement.startsWith('side')) assert.ok(!layout.mobile && layout.sideGutter >= c.width + 16, `${c.id} ${layout.name}`)
         else assert.ok(layout.contentWidth >= c.width, `${c.id} ${layout.name}`)
-        if (layout.mobile) assert.ok(c.width <= layout.contentWidth && (placement === 'result_bottom' || placement === 'entry_inline'), `${c.id} ${layout.name}`)
+        if (layout.mobile) assert.ok(c.width <= layout.contentWidth && ['result_bottom', 'entry_inline', 'body_inline', 'body_inline_2'].includes(placement), `${c.id} ${layout.name}`)
+        if (placement === 'result_bottom_2') assert.ok(!layout.mobile && sel.result_bottom?.width === 300 && layout.contentWidth >= 624, `${c.id} ${layout.name}`)
         if (placement === 'entry_inline') assert.ok(phase === 'entry' && !sel.side_left && !sel.side_right, `${c.id} ${layout.name}`)
       }
       if (page === 'paid') assert.equal(placed.length, 0, '有料流入専用ページのバナーは、掲載条件の確認まで表示しません')
@@ -388,7 +397,8 @@ const walkBanners = (values: string[]) => {
   for (const conditions of conditionsList) {
     for (const [page, offers] of [['organic', internetOffers], ['paid', paidLpOffers]] as const) {
       const { matched, alternatives } = selectInternetOfferGroups(offers, type, answers, conditions)
-      const shown = [...matched, ...alternatives].map((o) => o.id)
+      const extras = page === 'organic' ? selectExtraOffers(offers, type, answers, conditions) : []
+      const shown = [...matched, ...alternatives, ...extras].map((o) => o.id)
       for (const layout of [bannerLayouts[1], bannerLayouts[8]]) {
         const sel = selectBanners({
           category: 'internet',

@@ -13,8 +13,9 @@ import {
 } from '../data/fixedCosts/internetDiagnosis.ts'
 import { internetOfferCopy } from '../data/fixedCosts/internetOfferCopy.ts'
 import { internetOffers, paidLpOfferIds, paidLpOffers, type InternetOffer, type OfferConditions } from '../data/fixedCosts/internetOffers.ts'
-import { diagnoseInternet, isOfferCompatible, isOfferEligible, selectInternetOfferGroups } from '../engine/internetDiagnosis.ts'
+import { diagnoseInternet, isOfferCompatible, isOfferEligible, selectExtraOffers, selectInternetOfferGroups } from '../engine/internetDiagnosis.ts'
 import { BANNER_MARGIN, selectBanners, type BannerSelection } from '../lib/banners.ts'
+import type { BannerPlacement } from '../data/banners/bannerCatalog.ts'
 import { trackInternet } from '../lib/internetEvents.ts'
 import { useSeo } from '../lib/seo.ts'
 
@@ -144,7 +145,9 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
   const finished = step >= questions.length
   const result = finished ? diagnoseInternet(answers) : null
   const groups = result ? selectInternetOfferGroups(offers, result.type, answers, conditions) : { matched: [], alternatives: [] }
-  const resultOffers = [...groups.matched, ...groups.alternatives]
+  // その他の比較候補（結果カード2件とは別枠。広告専用ページでは出さない）
+  const extraOffers = result && !paid ? selectExtraOffers(offers, result.type, answers, conditions) : []
+  const resultOffers = [...groups.matched, ...groups.alternatives, ...extraOffers]
 
   // 質問・結果が切り替わったら、見出しにフォーカスして診断エリアの先頭を見せる（最初の表示では動かさない）
   useEffect(() => {
@@ -234,30 +237,29 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
           : undefined,
     })
   }, [bannerPhase, layout, paid, resultOfferKey, answers, conditions])
-  const sideBanners = (banners.side_left || banners.side_right) && layout && (
-    <>
-      {banners.side_left && (
-        <BannerSlot
-          key={`side_left-${banners.side_left.id}`}
-          creative={banners.side_left}
-          placement="side_left"
-          track={trackBanner}
-          className="ad-banner--side"
-          style={{ left: Math.max(BANNER_MARGIN / 2, (layout.sideGutter - banners.side_left.width) / 2) }}
-        />
-      )}
-      {banners.side_right && (
-        <BannerSlot
-          key={`side_right-${banners.side_right.id}`}
-          creative={banners.side_right}
-          placement="side_right"
-          track={trackBanner}
-          className="ad-banner--side"
-          style={{ right: Math.max(BANNER_MARGIN / 2, (layout.sideGutter - banners.side_right.width) / 2) }}
-        />
-      )}
-    </>
-  )
+  // 左右の余白の枠（group 1：入口の説明 / 結果、2：比較表、3：よくある質問）
+  const sides = (group: '' | '_2' | '_3') =>
+    layout &&
+    (['left', 'right'] as const).map((side) => {
+      const placement = `side_${side}${group}` as BannerPlacement
+      const c = banners[placement]
+      return (
+        c && (
+          <BannerSlot
+            key={`${placement}-${c.id}`}
+            creative={c}
+            placement={placement}
+            track={trackBanner}
+            className="ad-banner--side"
+            style={{ [side]: Math.max(BANNER_MARGIN / 2, (layout.sideGutter - c.width) / 2) }}
+          />
+        )
+      )
+    })
+  const inline = (placement: BannerPlacement) => {
+    const c = banners[placement]
+    return c && <BannerSlot key={`${placement}-${c.id}`} creative={c} placement={placement} track={trackBanner} />
+  }
 
   return (
     <div className="inet">
@@ -359,7 +361,7 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
             <BannerSlot key={`entry_inline-${banners.entry_inline.id}`} creative={banners.entry_inline} placement="entry_inline" track={trackBanner} />
           )}
         </div>
-        {bannerPhase === 'entry' && sideBanners}
+        {bannerPhase === 'entry' && sides('')}
       </section>
 
       {/* 3. 質問と診断結果 */}
@@ -375,6 +377,7 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
                 reasons={result.reasons}
                 matched={groups.matched}
                 alternatives={groups.alternatives}
+                extras={extraOffers}
                 conditions={conditions}
                 onConditionsChange={setConditions}
                 headingRef={headingRef}
@@ -440,15 +443,19 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
               </div>
             )}
           </div>
-          {finished && banners.result_bottom && (
-            <BannerSlot key={`result_bottom-${banners.result_bottom.id}`} creative={banners.result_bottom} placement="result_bottom" track={trackBanner} />
+          {finished && banners.result_bottom && !banners.result_bottom_2 && inline('result_bottom')}
+          {finished && banners.result_bottom && banners.result_bottom_2 && (
+            <div className="ad-banner-pair">
+              {inline('result_bottom')}
+              {inline('result_bottom_2')}
+            </div>
           )}
         </div>
-        {bannerPhase === 'result' && sideBanners}
+        {bannerPhase === 'result' && sides('')}
       </section>
 
       {/* 4. 回線タイプ別の比較表（色とラベルの両方で区別する） */}
-      <section className="inet-section" aria-labelledby="inet-types-title">
+      <section className="inet-section inet-types" aria-labelledby="inet-types-title">
         <div className="inet-wrap">
           <h2 id="inet-types-title" className="inet-h2">
             3種類のネット回線、<span className="phrase">何が違う？</span>
@@ -480,7 +487,9 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
             </tbody>
           </table>
           <p className="inet-note">一般的な特徴です。速度・容量・利用場所・工事の条件は、サービスや契約内容によって異なります。イラストはイメージです。</p>
+          {inline('body_inline')}
         </div>
+        {sides('_2')}
       </section>
 
       {/* 5. 回線選びの解説 */}
@@ -538,7 +547,9 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
               <p>{f.a}</p>
             </details>
           ))}
+          {inline('body_inline_2')}
         </div>
+        {sides('_3')}
       </section>
 
       {/* 8. ページ下部の診断誘導 */}
@@ -643,6 +654,8 @@ interface InternetResultProps {
   reasons: string[]
   matched: InternetOffer[]
   alternatives: InternetOffer[]
+  /** その他の比較候補（結果カード2件とは別枠） */
+  extras: InternetOffer[]
   conditions: OfferConditions
   onConditionsChange: (c: OfferConditions) => void
   headingRef: RefObject<HTMLHeadingElement | null>
@@ -650,7 +663,7 @@ interface InternetResultProps {
 }
 
 /** 結果：コンパクトな結果ヘッダー → すぐに候補カード → 短い比較 → 詳しい理由・確認ポイント */
-function InternetResult({ type, reasons, matched, alternatives, conditions, onConditionsChange, headingRef, onRestart }: InternetResultProps) {
+function InternetResult({ type, reasons, matched, alternatives, extras, conditions, onConditionsChange, headingRef, onRestart }: InternetResultProps) {
   const { line, lead, label, features, checkPoints, description } = internetTypes[type]
   const offers = [...matched, ...alternatives]
   const alternativeIds = new Set(alternatives.map((o) => o.id))
@@ -745,6 +758,19 @@ function InternetResult({ type, reasons, matched, alternatives, conditions, onCo
             ))}
           </div>
           {offers.length > 1 && <CompareTable offers={offers} alternativeIds={alternativeIds} />}
+          {extras.length > 0 && (
+            <div className="inet-extra" aria-labelledby="inet-extra-title">
+              <h4 id="inet-extra-title">その他の比較候補</h4>
+              <p className="inet-extra__note">
+                上の候補とは別に、この診断タイプで比較できるサービスです。掲載順はおすすめの順位ではありません。料金・提供エリア・通信条件はリンク先でご確認ください。
+              </p>
+              <div className="inet-cards is-single">
+                {extras.map((o) => (
+                  <OfferCard key={o.id} offer={o} placement="result_extra" type={type} />
+                ))}
+              </div>
+            </div>
+          )}
         </section>
       )}
 
@@ -816,7 +842,7 @@ interface OfferCardProps {
   offer: InternetOffer
   /** 診断タイプ向けではない比較候補（最適とは断定しない） */
   alternative?: boolean
-  placement: 'result' | 'list'
+  placement: 'result' | 'result_extra' | 'list'
   type?: InternetDiagnosisType
 }
 
@@ -834,7 +860,7 @@ function OfferCard({ offer, alternative, placement, type }: OfferCardProps) {
     if ((e.target as Element).closest('.affiliate-ad a'))
       trackInternet('offer_click', { offer_id: offer.id, placement, ...(type ? { result_type: type } : {}) })
   }
-  const id = placement === 'result' ? `offer-${offer.id}` : `listed-${offer.id}`
+  const id = placement === 'result' ? `offer-${offer.id}` : placement === 'result_extra' ? `extra-${offer.id}` : `listed-${offer.id}`
   const copy = internetOfferCopy[offer.id]
   return (
     <article className="inet-card" id={id} tabIndex={-1} aria-labelledby={`${id}-name`} onClickCapture={onClickCapture}>

@@ -36,6 +36,8 @@ export type InternetOffer = {
   lowCapacity?: boolean
   /** 引越しの予定がある人に優先して表示する（契約条件の確認を促す） */
   movingFriendly?: boolean
+  /** true なら結果カード（最大2件）の選定には使わず、条件が合うときに「その他の比較候補」として別に表示する */
+  extraCandidate?: boolean
 }
 
 /** 結果画面で任意に選ぶ条件（診断の判定には使わない。計測にも送らない） */
@@ -340,6 +342,8 @@ export const internetOffers: InternetOffer[] = [
     requiresConstruction: false,
     portable: true,
     // 公式サイトの料金表は「契約期間 縛りなし」「解約金 0円」（2026-12-03 確認）。既存の結果カードの順番を変えないため、引越し予定の優先（movingFriendly）は付けない
+    // 結果カード2件とは別の「その他の比較候補」として、診断タイプと回答が合うときだけ表示する
+    extraCandidate: true,
   },
 ]
 

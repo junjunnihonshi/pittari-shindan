@@ -6568,3 +6568,37 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     max-width: 960px;
   }
 }
+
+/* 広告枠の追加：比較表・よくある質問の左右、結果下部の2枠並び */
+.inet-types,
+.inet-faq {
+  position: relative;
+}
+.ad-banner-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+.ad-banner-pair > .ad-banner {
+  margin: 0;
+}
+
+/* 結果：その他の比較候補（結果カード2件とは別枠） */
+.inet-extra {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px dashed #c5d3df;
+}
+.inet-extra h4 {
+  margin: 0 0 6px;
+  color: #173b5c;
+  font-size: 1.05rem;
+}
+.inet-extra__note {
+  margin: 0 0 14px;
+  color: #3f5568;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}

@@ -5,7 +5,22 @@
  * クリック率・EPC などの数値は利用者に見せないため、ここには持たない。
  */
 export type BannerCategory = 'internet'
-export type BannerPlacement = 'side_left' | 'side_right' | 'entry_inline' | 'result_bottom'
+/**
+ * 掲載場所。side_* は本文の左右の余白（1：入口の説明 / 結果、2：回線タイプの比較表、3：よくある質問）、
+ * entry_inline は診断開始CTAの下、body_inline は比較表の下、body_inline_2 はよくある質問の下、result_bottom(_2) は結果の下
+ */
+export type BannerPlacement =
+  | 'side_left'
+  | 'side_right'
+  | 'side_left_2'
+  | 'side_right_2'
+  | 'side_left_3'
+  | 'side_right_3'
+  | 'entry_inline'
+  | 'body_inline'
+  | 'body_inline_2'
+  | 'result_bottom'
+  | 'result_bottom_2'
 
 export interface BannerCreative {
   /** 案件キーと素材IDを合わせた一意のID */
@@ -299,8 +314,15 @@ export const bannerPrograms: Record<string, { organic: boolean; paid: boolean }>
 export const bannerPlacements: Record<BannerPlacement, { organic: boolean; paid: boolean }> = {
   side_left: { organic: true, paid: true },
   side_right: { organic: true, paid: true },
+  side_left_2: { organic: true, paid: true },
+  side_right_2: { organic: true, paid: true },
+  side_left_3: { organic: true, paid: true },
+  side_right_3: { organic: true, paid: true },
   entry_inline: { organic: true, paid: true },
+  body_inline: { organic: true, paid: true },
+  body_inline_2: { organic: true, paid: true },
   result_bottom: { organic: true, paid: true },
+  result_bottom_2: { organic: true, paid: true },
 }
 
 /** 枠ごとに試す素材の順番（固定。表示のたびに入れ替えない）。許可・条件の確認が先で、この順は同じ条件のときだけ効く */

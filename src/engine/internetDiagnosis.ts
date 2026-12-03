@@ -86,7 +86,7 @@ export function selectInternetOfferGroups(
   conditions: OfferConditions = {},
 ): InternetOfferGroups {
   const available = offers.filter(
-    (o) => o.enabled && o.affiliateHtml !== '' && isOfferCompatible(o, answers) && isOfferEligible(o, conditions),
+    (o) => !o.extraCandidate && o.enabled && o.affiliateHtml !== '' && isOfferCompatible(o, answers) && isOfferEligible(o, conditions),
   )
   const boost = (o: InternetOffer) => offerBoost(o, answers, conditions)
   const matched = available
@@ -102,4 +102,20 @@ export function selectInternetOfferGroups(
     )
     .slice(0, MAX_OFFERS - matched.length)
   return { matched, alternatives }
+}
+
+/**
+ * 「その他の比較候補」：結果カード（最大2件）とは別に表示する案件。結果カードの選定には影響しない。
+ * 公開中で、診断タイプに合い、回答と明確に合わないものではなく、任意の条件にも合う案件だけ（priority の高い順）
+ */
+export function selectExtraOffers(
+  offers: InternetOffer[],
+  type: InternetDiagnosisType,
+  answers: InternetAnswers,
+  conditions: OfferConditions = {},
+): InternetOffer[] {
+  return offers
+    .filter((o) => o.extraCandidate && o.enabled && o.affiliateHtml !== '' && o.supportedTypes.includes(type))
+    .filter((o) => isOfferCompatible(o, answers) && isOfferEligible(o, conditions))
+    .sort((a, b) => b.priority - a.priority)
 }

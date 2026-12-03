@@ -10,6 +10,8 @@ import {
 
 /** バナーの左右・上下に空ける最小の余白（px） */
 export const BANNER_MARGIN = 16
+/** 結果下部に2枠を横に並べるときの間隔（px） */
+export const RESULT_PAIR_GAP = 24
 
 export interface BannerContext {
   category: BannerCategory
@@ -21,7 +23,7 @@ export interface BannerContext {
   sideGutter: number
   /** 本文の中で使える幅（実測） */
   contentWidth: number
-  /** スマホ表示（サイド枠なし・本文1枠まで） */
+  /** スマホ表示（サイド枠なし・本文3枠まで） */
   mobile: boolean
   /** 表示してよい案件（ページの許可リスト）。undefined なら制限なし */
   allowOfferIds?: readonly string[]
@@ -52,8 +54,8 @@ export function eligibleBanners(ctx: BannerContext, placement: BannerPlacement):
 }
 
 /** 枠ごとに置ける素材サイズ（大きい順）。置けない枠は空配列 */
-function sizesFor(ctx: BannerContext, placement: BannerPlacement): [number, number][] {
-  if (placement === 'side_left' || placement === 'side_right') {
+function sizesFor(ctx: BannerContext, placement: BannerPlacement, selection: BannerSelection): [number, number][] {
+  if (placement.startsWith('side_')) {
     if (ctx.mobile) return []
     return ([[300, 250], [120, 120], [234, 60]] as [number, number][]).filter(([w]) => ctx.sideGutter >= w + BANNER_MARGIN)
   }
@@ -63,6 +65,17 @@ function sizesFor(ctx: BannerContext, placement: BannerPlacement): [number, numb
     const sizes: [number, number][] = ctx.mobile ? [[300, 250], [320, 50], [234, 60]] : [[728, 90], [468, 60], [300, 250]]
     return sizes.filter(([w]) => ctx.contentWidth >= w)
   }
+  // 本文の下のほう（比較表の下・よくある質問の下）：入口・結果の両方。PC は横長を優先、スマホは 300×250 → 横長
+  if (placement === 'body_inline' || placement === 'body_inline_2') {
+    const sizes: [number, number][] = ctx.mobile ? [[300, 250], [320, 50], [234, 60]] : [[728, 90], [468, 60], [300, 250]]
+    return sizes.filter(([w]) => ctx.contentWidth >= w)
+  }
+  // 結果下部の2枠目：PC で、1枠目が 300×250 のときだけ横に並べる（並べる幅がある場合）
+  if (placement === 'result_bottom_2') {
+    const first = selection.result_bottom
+    if (ctx.phase !== 'result' || ctx.mobile || !first || first.width !== 300 || ctx.contentWidth < 300 * 2 + RESULT_PAIR_GAP) return []
+    return [[300, 250]]
+  }
   // result_bottom：PC は 660×533 → 300×250 → 横長、スマホは 300×250 → 横長。収まる場合だけ（縮小しない）
   if (ctx.phase !== 'result') return []
   const sizes: [number, number][] = ctx.mobile ? [[300, 250], [320, 50], [234, 60]] : [[660, 533], [300, 250], [728, 90], [468, 60]]
@@ -70,20 +83,32 @@ function sizesFor(ctx: BannerContext, placement: BannerPlacement): [number, numb
 }
 
 /**
- * 表示するバナーを選ぶ。同じ素材・同じ案件は同時に1つだけ。PC は最大3枠、スマホは最大1枠。
- * 結果下部 → 右 → 左の順に、優先順の素材から決める（固定順。時間で入れ替えない）。左右は片側だけでもよい。
- * 入口でサイド枠を1つも置けないときだけ、入口の本文に1枠置く
+ * 表示するバナーを選ぶ。同じ素材・同じ案件はページ内で1つだけ（案件の数が枠数の上限になる）。PC は最大10枠、スマホは最大3枠。
+ * 画面の上のほうの枠から、優先順の素材で決める（固定順。時間で入れ替えない）。左右は片側だけでもよい。
+ * 診断開始CTAの下（entry_inline）は、入口の説明セクションの左右に1枠も置けないときだけ使う
  */
 export function selectBanners(ctx: BannerContext): BannerSelection {
-  const order: BannerPlacement[] = ['result_bottom', 'side_right', 'side_left', 'entry_inline']
-  const max = ctx.mobile ? 1 : 3
+  const order: BannerPlacement[] = [
+    'result_bottom',
+    'result_bottom_2',
+    'side_right',
+    'side_left',
+    'entry_inline',
+    'body_inline',
+    'side_right_2',
+    'side_left_2',
+    'body_inline_2',
+    'side_right_3',
+    'side_left_3',
+  ]
+  const max = ctx.mobile ? 3 : 10
   const used = new Set<string>()
   const selection: BannerSelection = {}
   let count = 0
   for (const placement of order) {
     if (count >= max) break
     if (placement === 'entry_inline' && (selection.side_left || selection.side_right)) continue
-    const sizes = sizesFor(ctx, placement)
+    const sizes = sizesFor(ctx, placement, selection)
     if (!sizes.length) continue
     const candidates = eligibleBanners(ctx, placement).filter((c) => !used.has(c.offerId))
     const pick = sizes.map(([w, h]) => candidates.find((c) => c.width === w && c.height === h)).find(Boolean)

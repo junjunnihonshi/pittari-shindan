@@ -13,8 +13,8 @@ export type InternetEventName = 'diagnosis_start' | 'diagnosis_complete' | 'offe
 export interface InternetEventParams {
   result_type?: string
   offer_id?: string
-  /** result / list は診断結果カード、それ以外はバナーの掲載場所 */
-  placement?: 'result' | 'list' | BannerPlacement
+  /** result / result_extra（その他の比較候補）/ list は案件カード、それ以外はバナーの掲載場所 */
+  placement?: 'result' | 'result_extra' | 'list' | BannerPlacement
   /** バナーの素材（案件キー＋素材ID）と、A8.net の素材ID */
   banner_id?: string
   material_id?: string
