@@ -7062,3 +7062,372 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     transform: none;
   }
 }
+
+/* 固定費見直しコラム（/columns/fixed-cost/）：ネット回線診断・商品選び診断一覧と同じ配色・余白・カード。.fc-col の中だけに効かせる */
+.fc-col {
+  --fc-ink: #132e4b;
+  --fc-muted: #4f6375;
+  --fc-blue: #1554a0;
+  --fc-navy: #123866;
+  --fc-green: #08796d;
+  --fc-cta: #bf5000;
+  --fc-cta-dark: #8c3900;
+  --fc-yellow: #ffe353;
+  --fc-line: #cddde8;
+  --fc-soft: #f4f8fb;
+  --fc-sky: #eaf7ff;
+  min-width: 0;
+}
+.fc-col :focus-visible {
+  outline: 3px solid var(--fc-green);
+  outline-offset: 3px;
+}
+.fc-col .fc-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid #cfe6f3;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(255, 227, 83, 0.45) 0 70px, transparent 71px),
+    linear-gradient(125deg, #f2fbff 0%, #e2f3fc 100%);
+  overflow: hidden;
+}
+.fc-col .fc-hero__eyebrow {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--fc-blue);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.fc-col .fc-hero h1 {
+  margin: 0;
+  color: var(--fc-navy);
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.3;
+}
+.fc-col .fc-hero__lead {
+  margin: 14px 0 0;
+  color: var(--fc-muted);
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.fc-col .fc-hero__art {
+  justify-self: center;
+  width: 100%;
+  max-width: 320px;
+}
+.fc-col .fc-hero__art svg,
+.fc-col .fc-cta__art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fc-col .fc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fc-col .fc-tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--fc-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--fc-ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+.fc-col .fc-tabs a:hover {
+  border-color: var(--fc-green);
+  background: #e7f6f3;
+}
+.fc-col .fc-tabs__count {
+  color: var(--fc-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.fc-col .fc-section {
+  margin: 36px 0 40px;
+  scroll-margin-top: 96px;
+}
+.fc-col .fc-section__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #d7e8f2;
+}
+.fc-col .fc-section__heading h2,
+.fc-col .fc-related h2 {
+  position: relative;
+  margin: 0;
+  color: var(--fc-navy);
+  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+  font-weight: 900;
+  line-height: 1.45;
+}
+.fc-col .fc-section__heading h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -14px;
+  width: 64px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--fc-yellow);
+}
+.fc-col .fc-section__count {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--fc-sky);
+  color: var(--fc-blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.fc-col .fc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fc-col .fc-grid > li {
+  display: flex;
+  min-width: 0;
+}
+.fc-col .fc-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--fc-line);
+  border-left: 5px solid var(--fc-blue);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--fc-ink);
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(19, 46, 75, 0.05);
+  overflow-wrap: anywhere;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+.fc-col .fc-card[data-category='electricity'] {
+  border-left-color: #e0a100;
+}
+.fc-col .fc-card:hover {
+  box-shadow: 0 8px 20px rgba(19, 46, 75, 0.1);
+  transform: translateY(-2px);
+}
+.fc-col .fc-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--fc-muted);
+  font-size: 0.78rem;
+}
+.fc-col .fc-chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--fc-sky);
+  color: var(--fc-blue);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+.fc-col .fc-card__title {
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1.55;
+}
+.fc-col .fc-card__desc {
+  color: var(--fc-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+.fc-col .fc-card__more {
+  margin-top: auto;
+  color: var(--fc-cta);
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+.fc-col .fc-card--compact .fc-card__title {
+  font-size: 0.98rem;
+}
+.fc-col .fc-empty {
+  margin: 32px 0;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px dashed #a9c6d8;
+  border-radius: 20px;
+  background: var(--fc-soft);
+  text-align: center;
+  line-height: 1.8;
+}
+.fc-col .fc-empty h2 {
+  margin: 0 0 6px;
+  color: var(--fc-navy);
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+.fc-col .fc-empty p {
+  margin: 0 0 16px;
+  color: var(--fc-muted);
+}
+.fc-col .fc-empty__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.fc-col .fc-empty__links a,
+.fc-col .fc-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 9px 16px;
+  border: 1.5px solid #9fbfd2;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--fc-navy);
+  font-weight: 800;
+  text-decoration: none;
+}
+.fc-col .fc-article__header .fc-chip {
+  margin-bottom: 8px;
+}
+.fc-col .fc-article__updated {
+  margin-left: 12px;
+}
+.fc-col .fc-article__image {
+  margin: 20px 0;
+}
+.fc-col .fc-article__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+.fc-col .fc-cta {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  margin: 36px 0 12px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid #cfe6f3;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #f2fbff, #e2f3fc);
+}
+.fc-col .fc-cta[data-category='electricity'] {
+  border-color: #f0dd84;
+  background: linear-gradient(125deg, #fffbe6, #fff6cc);
+}
+.fc-col .fc-cta__text > p {
+  margin: 0;
+}
+.fc-col .fc-cta__eyebrow {
+  color: var(--fc-green);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.fc-col .fc-cta__title {
+  margin-top: 4px !important;
+  color: var(--fc-navy);
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1.5;
+}
+.fc-col .fc-cta__lead {
+  margin-top: 8px !important;
+  color: var(--fc-muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+.fc-col .fc-cta__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: 14px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background: var(--fc-cta);
+  box-shadow: 0 4px 0 var(--fc-cta-dark);
+  color: #fff;
+  font-weight: 900;
+  text-decoration: none;
+}
+.fc-col .fc-cta__button:hover {
+  background: var(--fc-cta-dark);
+  color: #fff;
+}
+.fc-col .fc-related {
+  margin: 36px 0 0;
+}
+.fc-col .fc-related h2 {
+  margin-bottom: 16px;
+}
+.fc-col .fc-back {
+  margin: 28px 0 0;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .fc-col .fc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .fc-col .fc-hero {
+    grid-template-columns: 1fr;
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+  .fc-col .fc-hero__art {
+    order: -1;
+    max-width: 200px;
+  }
+  .fc-col .fc-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .fc-col .fc-cta {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .fc-col .fc-cta__art {
+    max-width: 160px;
+    margin: 0 auto;
+  }
+  .fc-col .fc-cta__button,
+  .fc-col .fc-empty__links a {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc-col .fc-card {
+    transition: none;
+  }
+  .fc-col .fc-card:hover {
+    transform: none;
+  }
+}

@@ -5,6 +5,8 @@ import { electricityOffers, type ElectricityOffer } from '../src/data/fixedCosts
 import { internetQuestions, internetTypeIds, type InternetAnswers, type InternetDiagnosisType } from '../src/data/fixedCosts/internetDiagnosis.ts'
 import { createHash } from 'node:crypto'
 import { bannerCreatives, bannerPrograms, type BannerPlacement } from '../src/data/banners/bannerCatalog.ts'
+import { fixedCostColumnListMeta, getAllPages } from '../src/config/seo.ts'
+import { findFixedCostColumnProblems, fixedCostColumnCategories, fixedCostColumnListPath, fixedCostColumns, publishedFixedCostColumns, type FixedCostColumn } from '../src/data/fixedCostColumns/index.ts'
 import { selectBanners, type BannerContext } from '../src/lib/banners.ts'
 import { isOfferEligible } from '../src/engine/internetDiagnosis.ts'
 import { internetOfferCopy } from '../src/data/fixedCosts/internetOfferCopy.ts'
@@ -425,3 +427,25 @@ const walkBanners = (values: string[]) => {
 walkBanners([])
 console.log(`バナー広告: OK（素材${bannerCreatives.length}件、自然検索で有効 ${bannerCreatives.filter((b) => b.organicEnabled).length}件、広告専用ページで有効 ${bannerCreatives.filter((b) => b.paidEnabled).length}件、結果の組み合わせ ${bannerChecked}通り）`)
 console.log('バナーの枠: ' + bannerSummary.join(' '))
+
+// 固定費見直しコラム（/columns/fixed-cost/）：下書きを公開しない・公開条件・誘導先（広告専用LPへは誘導しない）
+{
+  assert.deepEqual(findFixedCostColumnProblems(), [])
+  const pages = getAllPages().map((p) => p.path)
+  for (const c of fixedCostColumns) {
+    const published = c.status === 'published'
+    assert.equal(pages.includes(`${fixedCostColumnListPath}${c.slug}/`), published, `${c.slug}: 下書きは公開しない`)
+  }
+  assert.equal(fixedCostColumnListMeta.noindex, publishedFixedCostColumns.length === 0, '記事がない間は一覧を noindex')
+  for (const g of fixedCostColumnCategories) assert.ok(!g.diagnosisPath.startsWith('/lp/') && g.diagnosisPath.startsWith('/diagnosis/'), g.id)
+  // 公開条件の検査そのものの確認（仮の記事データ。公開はしない）
+  const sample: FixedCostColumn = { slug: 'sample', title: 'a', shortTitle: 'a', description: 'a', category: 'internet', status: 'published', publishedAt: '2026-12-04', body: '' }
+  assert.ok(findFixedCostColumnProblems([sample]).some((p) => p.includes('本文が短すぎます')))
+  const long = '## 見出し1\n\n' + 'あ'.repeat(500) + '\n\n## 見出し2\n\n' + 'い'.repeat(500)
+  assert.deepEqual(findFixedCostColumnProblems([{ ...sample, body: long }]), [])
+  assert.ok(findFixedCostColumnProblems([{ ...sample, body: long + '\n\nTODO' }]).some((p) => p.includes('仮の文言')))
+  assert.ok(findFixedCostColumnProblems([{ ...sample, body: long + '\n\n[診断](/lp/internet/)' }]).some((p) => p.includes('広告専用LP')))
+  assert.ok(findFixedCostColumnProblems([{ ...sample, body: long, publishedAt: undefined }]).some((p) => p.includes('publishedAt')))
+  assert.ok(findFixedCostColumnProblems([sample, { ...sample, status: 'draft' }]).some((p) => p.includes('重複')))
+  console.log(`固定費見直しコラム: OK（登録 ${fixedCostColumns.length}本、公開 ${publishedFixedCostColumns.length}本、下書きは非公開）`)
+}

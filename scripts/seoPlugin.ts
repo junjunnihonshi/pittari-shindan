@@ -13,9 +13,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { createServer, type Plugin, type ResolvedConfig } from 'vite'
-import { absoluteUrl, buildHeadTags, canonicalUrl, columnListMeta, diagnosisPath, getAllPages, notFoundMeta, replacementListMeta, staticPages, usageListMeta, type PageMeta } from '../src/config/seo.ts'
+import { absoluteUrl, buildHeadTags, canonicalUrl, columnListMeta, diagnosisPath, fixedCostColumnListMeta, getAllPages, notFoundMeta, replacementListMeta, staticPages, usageListMeta, type PageMeta } from '../src/config/seo.ts'
 import { allColumns, columnPath, findColumnProblems } from '../src/data/columns/index.ts'
 import { findRelatedProblems } from '../src/data/columns/related.ts'
+import { findFixedCostColumnProblems, fixedCostColumnPath, publishedFixedCostColumns } from '../src/data/fixedCostColumns/index.ts'
 import { diagnoses, enabledDiagnoses } from '../src/data/diagnoses/index.ts'
 import { validateDiagnoses } from '../src/data/validate.ts'
 
@@ -50,6 +51,8 @@ function prerenderPaths(): string[] {
     replacementListMeta.path,
     usageListMeta.path,
     ...allColumns.map((c) => columnPath(c.slug)),
+    fixedCostColumnListMeta.path,
+    ...publishedFixedCostColumns.map((c) => fixedCostColumnPath(c.slug)),
   ]
 }
 
@@ -85,6 +88,9 @@ export function seoPlugin(): Plugin {
       if (relatedProblems.length > 0) this.error(`[関連コラム] ${relatedProblems.join(' / ')}`)
       const columnProblems = findColumnProblems()
       if (columnProblems.length > 0) this.error(`[コラム] ${columnProblems.join(' / ')}`)
+      // 固定費見直しコラム：公開する記事に本文・公開日・イラストのファイルがそろっているか（下書きは公開しない）
+      const fixedCostProblems = findFixedCostColumnProblems(undefined, (p) => fs.existsSync(path.join(config.root, 'public', p)))
+      if (fixedCostProblems.length > 0) this.error(`[固定費コラム] ${fixedCostProblems.join(' / ')}`)
     },
     async closeBundle() {
       const outDir = path.resolve(config.root, config.build.outDir)

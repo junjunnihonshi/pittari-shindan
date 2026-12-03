@@ -2,12 +2,14 @@ import { Component, type ReactNode } from 'react'
 import { Footer } from './components/Footer.tsx'
 import { Header } from './components/Header.tsx'
 import { getColumnBySlug } from './data/columns/index.ts'
+import { getPublishedFixedCostColumn } from './data/fixedCostColumns/index.ts'
 import { getDiagnosisBySlug, isDiagnosisEnabled } from './data/diagnoses/index.ts'
 import { usePathname } from './lib/router.ts'
 import { ColumnArticlePage, ColumnListPage } from './pages/ColumnPages.tsx'
 import { ComingSoonPage } from './pages/ComingSoonPage.tsx'
 import { DiagnosisPage } from './pages/DiagnosisPage.tsx'
 import { ElectricityDiagnosisPage } from './pages/ElectricityDiagnosisPage.tsx'
+import { FixedCostColumnArticlePage, FixedCostColumnListPage } from './pages/FixedCostColumnPages.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { InternetDiagnosisPage } from './pages/InternetDiagnosisPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
@@ -31,6 +33,8 @@ const staticRoutes: Record<string, () => ReactNode> = {
   '/column/replacement': () => <ColumnListPage key="replacement" kind="replacement" />,
   // 使い方・お手入れコラムの一覧（記事の slug に usage は使わない）
   '/column/usage': () => <ColumnListPage key="usage" kind="usage" />,
+  // 固定費見直しコラム（商品の選び方コラム /column/ とは別）
+  '/columns/fixed-cost': () => <FixedCostColumnListPage />,
 }
 
 function Routes({ path }: { path: string }) {
@@ -41,6 +45,13 @@ function Routes({ path }: { path: string }) {
   if (column) {
     const c = getColumnBySlug(decodeURIComponent(column[1]))
     return c ? <ColumnArticlePage key={c.slug} column={c} /> : <NotFoundPage />
+  }
+
+  // 固定費見直しコラムの記事（公開中の記事だけ。下書きは見つからない扱い）
+  const fixedCostColumn = path.match(/^\/columns\/fixed-cost\/([^/]+)$/)
+  if (fixedCostColumn) {
+    const c = getPublishedFixedCostColumn(decodeURIComponent(fixedCostColumn[1]))
+    return c ? <FixedCostColumnArticlePage key={c.slug} column={c} /> : <NotFoundPage />
   }
 
   const match = path.match(/^\/diagnosis\/([^/]+)$/)

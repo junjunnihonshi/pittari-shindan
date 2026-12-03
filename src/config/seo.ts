@@ -5,6 +5,7 @@
  * ビルド時にもこのファイルを使って、ページごとのHTML・sitemap.xml・robots.txt を生成します。
  */
 import { allColumns, columnPath, type Column } from '../data/columns/index.ts'
+import { fixedCostColumnListPath, fixedCostColumnPath, publishedFixedCostColumns, type FixedCostColumn } from '../data/fixedCostColumns/index.ts'
 import { electricityPath, internetPath, paidInternetPath } from '../data/fixedCosts/categories.ts'
 import { enabledDiagnoses } from '../data/diagnoses/index.ts'
 import type { Diagnosis } from '../types/diagnosis.ts'
@@ -126,6 +127,20 @@ export function columnMeta(c: Column): PageMeta {
   return { path: columnPath(c.slug), title: c.title, description: c.description, ogType: 'article', priority: 0.6 }
 }
 
+/** 固定費見直しコラムの一覧。公開中の記事が1本もない間は、検索エンジン・sitemap に載せない */
+export const fixedCostColumnListMeta: PageMeta = {
+  path: fixedCostColumnListPath,
+  title: `固定費見直しコラム｜${site.name}`,
+  description: `ネット回線や電気代など、毎月の固定費を見直すときに知っておきたいポイントを解説する${site.name}のコラムです。`,
+  priority: 0.6,
+  noindex: publishedFixedCostColumns.length === 0,
+}
+
+/** 固定費見直しコラムの記事（公開中の記事だけ。下書きは getAllPages にも入れない） */
+export function fixedCostColumnMeta(c: FixedCostColumn): PageMeta {
+  return { path: fixedCostColumnPath(c.slug), title: c.title, description: c.description, ogType: 'article', ogImage: c.image?.src, priority: 0.6 }
+}
+
 /** サイト内の全ページ（404・準備中の診断を除く）。sitemap.xml とページ別HTMLの生成に使用 */
 export function getAllPages(): PageMeta[] {
   return [
@@ -134,6 +149,8 @@ export function getAllPages(): PageMeta[] {
     replacementListMeta,
     usageListMeta,
     ...allColumns.map(columnMeta),
+    fixedCostColumnListMeta,
+    ...publishedFixedCostColumns.map(fixedCostColumnMeta),
     ...enabledDiagnoses.map<PageMeta>((d) => ({
       path: diagnosisPath(d.slug),
       title: d.seo.title,
