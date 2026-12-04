@@ -185,15 +185,15 @@ for (const o of internetOffers) {
 assert.deepEqual(internetOffers.filter((o) => o.enabled).map((o) => o.id), a8Codes.map(([id]) => id))
 // 計測用画像（a8mat）は案件ごとに別のもの
 assert.equal(new Set(a8Codes.map(([, mat]) => mat)).size, a8Codes.length)
-// 電気：有効なのはリミックスでんきだけ（リンク文字列の先頭のタブも発行されたまま）
-assert.deepEqual(electricityOffers.filter((o) => o.enabled).map((o) => o.id), ['remix'])
+// 電気：有効なのはエネチェンジ（比較）とリミックスでんき（リンク文字列の先頭のタブも発行されたまま）
+assert.deepEqual(electricityOffers.filter((o) => o.enabled).map((o) => o.id), ['enechange', 'remix'])
 assert.equal(
   electricityOffers.find((o) => o.id === 'remix')!.affiliateHtml,
   a8('4BGXIO+6F07HU+4KIS+BWVTE', 'www19', '\t全世帯対象！毎月の電気代をおトクに！【リミックスでんき】'),
 )
 for (const type of Object.keys(expected) as ElectricityTypeId[]) {
-  assert.deepEqual(select(electricityOffers, '東京都', type), { direct: type === 'standard' ? ['remix'] : [], comparison: undefined })
-  assert.deepEqual(select(electricityOffers, '沖縄県', type), none)
+  assert.deepEqual(select(electricityOffers, '東京都', type), { direct: type === 'standard' ? ['remix'] : [], comparison: 'enechange' })
+  assert.deepEqual(select(electricityOffers, '沖縄県', type), { direct: [], comparison: 'enechange' })
 }
 
 // 結果に出す案件：全4,608パターン × 任意条件（携帯会社・地域）で確認する
@@ -361,23 +361,28 @@ for (const b of bannerCreatives) {
 }
 assert.equal(new Set(bannerCreatives.map((b) => b.id)).size, bannerCreatives.length)
 for (const id of ['gmo-hikari', 'gmo-wimax']) assert.equal(bannerPrograms[id].paid, false)
-// エネチェンジ（電気代）：掲載条件の原文確認まで、素材・案件・テキスト広告とも無効。ネット回線・広告専用ページには出さない
+// エネチェンジ（電気代）：素材・案件・テキスト広告を有効化。電気代の自然検索だけで、ネット回線・広告専用ページには出さない
 {
   const ene = bannerCreatives.filter((b) => b.offerId === 'enechange')
   assert.equal(ene.length, 4)
-  assert.ok(ene.every((b) => b.category === 'electricity' && !b.organicEnabled && !b.paidEnabled && b.holdReason))
-  assert.deepEqual(bannerPrograms.enechange, { organic: false, paid: false })
+  assert.ok(ene.every((b) => b.category === 'electricity' && b.organicEnabled && !b.paidEnabled && !b.holdReason))
+  assert.deepEqual(bannerPrograms.enechange, { organic: true, paid: false })
   const text = electricityOffers.find((o) => o.id === 'enechange')!
   assert.equal(createHash('sha256').update(text.affiliateHtml).digest('hex'), '18e4509818aede7f3a42b54566671e96c2cfe6bc081282e7ff7d16c520518382')
-  assert.equal(text.enabled, false)
-  for (const page of ['organic', 'paid'] as const)
-    for (const phase of ['entry', 'result'] as const) {
-      const sel = selectBanners({ category: 'electricity', page, phase, sideGutter: 400, contentWidth: 900, mobile: false })
-      assert.equal(Object.keys(sel).length, 0, 'エネチェンジの広告が表示される')
+  assert.equal(text.enabled, true)
+  for (const phase of ['entry', 'result'] as const) {
+    // 有料流入ページ：出さない
+    assert.equal(Object.keys(selectBanners({ category: 'electricity', page: 'paid', phase, sideGutter: 400, contentWidth: 900, mobile: false })).length, 0, '有料流入ページにエネチェンジ')
+    // 自然検索：エネチェンジだけ。結果に同じ案件があるときは出さない（重複排除）
+    for (const mobile of [false, true]) {
+      const sel = selectBanners({ category: 'electricity', page: 'organic', phase, sideGutter: 0, contentWidth: mobile ? 343 : 900, mobile })
+      assert.ok(Object.values(sel).every((b) => b?.offerId === 'enechange' && b.category === 'electricity'))
+      if (phase === 'result') assert.equal(Object.keys(selectBanners({ category: 'electricity', page: 'organic', phase, sideGutter: 0, contentWidth: 900, mobile, excludeOfferIds: ['enechange'] })).length, 0)
     }
+  }
   // ネット回線の選び方・コラムの選び方には電気代の素材が入らない
   assert.ok(Object.values(selectBanners({ category: 'internet', page: 'organic', phase: 'result', sideGutter: 600, contentWidth: 900, mobile: false })).every((b) => b?.category === 'internet'))
-  console.log('エネチェンジ（電気代）: OK（素材4件・テキスト広告1件を原文で登録、掲載条件の確認まで無効）')
+  console.log('エネチェンジ（電気代）: OK（素材4件・テキスト広告1件を原文のまま有効化。電気代の自然検索だけ、広告専用・ネット回線には出さない）')
 }
 
 // 表示する枠：画面幅・ページ・診断の段階ごと

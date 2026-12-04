@@ -369,7 +369,7 @@ export function ElectricityDiagnosisPage() {
 
 const priorityLevels: PriorityLevel[] = ['low', 'middle', 'high']
 
-/** 電気代診断のバナーの計測（診断の種類を付ける）。電気代の広告素材は掲載条件の確認まで無効のため、現在は表示されない */
+/** 電気代診断のバナーの計測（診断の種類を付ける） */
 function trackElectricityBanner(name: BannerEventName, params: BannerEventParams) {
   trackEvent(name, { diagnosis_kind: 'electricity', ...params })
 }
@@ -388,12 +388,22 @@ function ElectricityResult({ answers, headingRef, onRestart }: { answers: FixedC
     window.addEventListener('resize', measure)
     return () => window.removeEventListener('resize', measure)
   }, [])
+  const offerKey = offers.map((o) => o.id).join()
   const banner = useMemo(
     () =>
       width
-        ? selectBanners({ category: 'electricity', page: 'organic', phase: 'result', sideGutter: 0, contentWidth: width, mobile: window.innerWidth <= 767 }).result_bottom
+        ? selectBanners({
+            category: 'electricity',
+            page: 'organic',
+            phase: 'result',
+            sideGutter: 0,
+            contentWidth: width,
+            mobile: window.innerWidth <= 767,
+            // 結果に表示した案件と同じ案件のバナーは出さない（同じ案件の広告を同時に2回表示しない）
+            excludeOfferIds: offerKey.split(','),
+          }).result_bottom
         : undefined,
-    [width],
+    [width, offerKey],
   )
 
   return (

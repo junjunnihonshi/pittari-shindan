@@ -32,8 +32,8 @@ export const electricityOffers: ElectricityOffer[] = [
     supportedTypes: ['standard', 'daytime-home', 'all-electric', 'night-power-heavy', 'ev-home', 'solar-storage'],
     affiliateHtml: `<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIO+39AEYA+4CJ0+60H7M" rel="nofollow">国内最大級の電力比較サイト【エネチェンジ】はこちらから</a>
 <img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGXIO+39AEYA+4CJ0+60H7M" alt="">`,
-    // 掲載許諾・成果条件・否認条件の原文を確認できていないため無効（資料の参考画像は細字が判読できない）。掲載範囲は電気代の自然検索診断・電気代関連コラムのみ（広告専用LP・リスティング・ネット回線関連は不可）
-    enabled: false,
+    // 成果条件・否認条件は 2026-12-05 に確認済み（新規個人・WEB申込後45日以内の切替完了が成果対象。法人・クーポン利用・外部サイト申込・キャンセルは対象外。本人申込・ポイントサイト・リスティングは不可）。掲載は電気代診断の自然検索向けの結果・バナー枠だけ
+    enabled: true,
     priority: 50,
     note: '全タイプ共通の比較出口。A8 素材 60H7M（テキスト）。',
   },
