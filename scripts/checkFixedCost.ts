@@ -462,6 +462,10 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
       'hikari-construction-fee-free': '工事費の割引だけで回線を選ぶ前に、まずは自分の暮らしに合う回線タイプを確認してみませんか？ 工事の可否や普段の使い方から、比較する候補を絞ることができます。',
       'rental-hikari-outlet': '光回線の工事ができるか分からない方も、工事不要の回線を含めて、自分の住まいに合う選択肢を探してみましょう。',
       'apartment-free-internet-slow': '無料インターネットから別の回線への乗り換えを考えている方は、利用人数や普段の使い方に合った回線タイプを確認してみてください。',
+      // 第4〜6回（fixed-cost-columns-004-006-release-pack の manifest.json の midCta.text）
+      'internet-switching-order': '今の回線を解約する前に、次はどんな回線が暮らしに合うのか確認してみませんか？ 8つの質問で、比較したい回線タイプを整理できます。',
+      'internet-cancellation-fee-balance': '解約費用が分かったら、次に比べたいのは暮らしに合う回線です。今の契約を残したまま、無料診断で比較候補を絞ってみませんか？',
+      'home-router-window-placement': '置き場所を変えても通信に不満があるなら、今の使い方に合う回線タイプも確認してみましょう。診断だけなら、現在の契約を変更する必要はありません。',
     }
     assert.equal(c.midCta?.lead, approvedMidCta[c.slug], `${c.slug}: 中間の誘導文`)
     const pos = headingPosition(parseFixedCostBody(c.body), c.midCta!.beforeHeading)

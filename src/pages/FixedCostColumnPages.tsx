@@ -56,6 +56,27 @@ function renderInline(text: string): ReactNode {
 }
 
 /** JSON-LD（</script> で閉じられないよう < をエスケープする） */
+/** 記事の画像。cropTop があれば上端だけを隠す（縦横比は保ったまま、下端をそろえて表示する） */
+function ColumnImage({ image, alt, eager }: { image: NonNullable<FixedCostColumn['image']>; alt: string; eager?: boolean }) {
+  const img = (
+    <img
+      src={image.src}
+      alt={alt}
+      width={image.width}
+      height={image.height}
+      decoding="async"
+      {...(eager ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
+      style={image.cropTop ? { height: `${(image.height / (image.height - image.cropTop)) * 100}%` } : undefined}
+    />
+  )
+  if (!image.cropTop) return img
+  return (
+    <span className="fc-crop" style={{ aspectRatio: `${image.width} / ${image.height - image.cropTop}` }}>
+      {img}
+    </span>
+  )
+}
+
 function jsonLd(data: unknown) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
 }
@@ -73,8 +94,8 @@ export function FixedCostColumnCard({ c, compact = false }: { c: FixedCostColumn
   return (
     <Link to={fixedCostColumnPath(c.slug)} className={`fc-card${compact ? ' fc-card--compact' : ''}`} data-category={c.category}>
       {c.image && !compact && (
-        <span className="fc-card__thumb">
-          <img src={c.image.src} alt="" width={c.image.width} height={c.image.height} loading="lazy" decoding="async" />
+        <span className={`fc-card__thumb${c.image.cropTop ? ' is-cropped' : ''}`}>
+          <ColumnImage image={c.image} alt="" />
         </span>
       )}
       <span className="fc-card__meta">
@@ -247,7 +268,7 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
         </header>
         {column.image && (
           <figure className="fc-article__image">
-            <img src={column.image.src} alt={column.image.alt} width={column.image.width} height={column.image.height} decoding="async" fetchPriority="high" />
+            <ColumnImage image={column.image} alt={column.image.alt} eager />
             {column.image.caption && <figcaption>{column.image.caption}</figcaption>}
           </figure>
         )}
