@@ -333,6 +333,10 @@ const bannerSha: Record<string, string> = {
   'freemax-007': '7dff79c8d14d84ded69cebca47ef1ff937d04659f6e78b18e69a696a611237a5',
   'biglobe-hikari-004': 'b2b0346c1c488f70bf399f3bb53a69a75dc56fef1260e713c091e03899ce0077',
   'softbank-air-004': 'c4dc119bbca5bc135acbcff8cbce29390f01dbc3c422edad34305834cc3dfffb',
+  'enechange-006': '7cc75770ec7b1dbc21200abaf54b531c47171254586913652aa5a9e1e2583be1',
+  'enechange-015': '9a6a21b92e257d817f66f87fc5d4bf14fa02a79eca12a3891a242eb7cd087f2e',
+  'enechange-019': '1f5d6976767eef733a6dedbe07372caaa73f853193e17586f10047fbb9284608',
+  'enechange-016': 'c1387ac96065922d510287dfb9fdd3978b32460abac7aafad8cf8c2c80d50a58',
   'softbank-air-009': 'f12755fea2fe14a0be8b7b65d7a24e9fdada45109f916d34ee0a63034efb6db8',
 }
 assert.deepEqual(bannerCreatives.map((b) => b.id).sort(), Object.keys(bannerSha).sort())
@@ -348,7 +352,8 @@ for (const b of bannerCreatives) {
   assert.deepEqual([Number(w), Number(h), programId, materialId], [b.width, b.height, b.programId, b.materialId], b.id)
   assert.equal(b.id, `${b.id.slice(0, -4)}-${b.materialId}`)
   // 既存の案件（承認済みのテキスト広告）と同じプログラム：a8mat の先頭3つが一致する
-  const offer = internetOffers.find((o) => o.id === b.offerId)
+  // 案件はカテゴリごとの既存データから探す（電気代は electricityOffers）
+  const offer = (b.category === 'electricity' ? electricityOffers : internetOffers).find((o) => o.id === b.offerId)
   assert.ok(offer && a8matPrefix(offer.affiliateHtml) === a8matPrefix(b.html), `${b.id}: 既存の案件 ${b.offerId} とプログラムが一致しません`)
   // 有料流入専用ページ：GMO の2案件は不可。有効にできるのは許可リストの案件だけ
   if (b.paidEnabled) assert.ok(paidLpOfferIds.includes(b.offerId) && !b.offerId.startsWith('gmo-'), b.id)
@@ -356,6 +361,24 @@ for (const b of bannerCreatives) {
 }
 assert.equal(new Set(bannerCreatives.map((b) => b.id)).size, bannerCreatives.length)
 for (const id of ['gmo-hikari', 'gmo-wimax']) assert.equal(bannerPrograms[id].paid, false)
+// エネチェンジ（電気代）：掲載条件の原文確認まで、素材・案件・テキスト広告とも無効。ネット回線・広告専用ページには出さない
+{
+  const ene = bannerCreatives.filter((b) => b.offerId === 'enechange')
+  assert.equal(ene.length, 4)
+  assert.ok(ene.every((b) => b.category === 'electricity' && !b.organicEnabled && !b.paidEnabled && b.holdReason))
+  assert.deepEqual(bannerPrograms.enechange, { organic: false, paid: false })
+  const text = electricityOffers.find((o) => o.id === 'enechange')!
+  assert.equal(createHash('sha256').update(text.affiliateHtml).digest('hex'), '18e4509818aede7f3a42b54566671e96c2cfe6bc081282e7ff7d16c520518382')
+  assert.equal(text.enabled, false)
+  for (const page of ['organic', 'paid'] as const)
+    for (const phase of ['entry', 'result'] as const) {
+      const sel = selectBanners({ category: 'electricity', page, phase, sideGutter: 400, contentWidth: 900, mobile: false })
+      assert.equal(Object.keys(sel).length, 0, 'エネチェンジの広告が表示される')
+    }
+  // ネット回線の選び方・コラムの選び方には電気代の素材が入らない
+  assert.ok(Object.values(selectBanners({ category: 'internet', page: 'organic', phase: 'result', sideGutter: 600, contentWidth: 900, mobile: false })).every((b) => b?.category === 'internet'))
+  console.log('エネチェンジ（電気代）: OK（素材4件・テキスト広告1件を原文で登録、掲載条件の確認まで無効）')
+}
 
 // 表示する枠：画面幅・ページ・診断の段階ごと
 const bannerLayouts = [

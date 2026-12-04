@@ -4,7 +4,7 @@
  * 公開の切り替えは3段階：素材（organicEnabled / paidEnabled）・案件（bannerPrograms）・掲載場所（bannerPlacements）。すべて true のときだけ表示する。
  * クリック率・EPC などの数値は利用者に見せないため、ここには持たない。
  */
-export type BannerCategory = 'internet'
+export type BannerCategory = 'internet' | 'electricity'
 /**
  * 掲載場所。side_* は本文の左右の余白（1：入口の説明 / 結果、2：回線タイプの比較表、3：よくある質問）、
  * entry_inline は診断開始CTAの下、body_inline は比較表の下、body_inline_2 はよくある質問の下、result_bottom(_2) は結果の下
@@ -296,6 +296,71 @@ export const bannerCreatives: BannerCreative[] = [
     // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
     paidEnabled: false,
   },
+  // 電気代診断（自然検索）用：エネチェンジ（A8 プログラム s00000020286001）。掲載条件の原文確認まで無効
+  {
+    id: 'enechange-006',
+    offerId: 'enechange',
+    category: 'electricity',
+    programId: 's00000020286001',
+    materialId: '006',
+    width: 300,
+    height: 250,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIO+39AEYA+4CJ0+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=261130416197&wid=001&eno=01&mid=s00000020286001006000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BGXIO+39AEYA+4CJ0+5ZMCH" alt="">`,
+    organicEnabled: false,
+    // 有料広告からの流入ページ・ネット回線関連には出さない
+    paidEnabled: false,
+    holdReason: '掲載許諾・成果条件・否認条件の原文を確認できていないため無効（資料の参考画像は細字が判読できない）。掲載範囲は電気代の自然検索診断・電気代関連コラムのみ（広告専用LP・リスティング・ネット回線関連は不可）',
+  },
+  {
+    id: 'enechange-015',
+    offerId: 'enechange',
+    category: 'electricity',
+    programId: 's00000020286001',
+    materialId: '015',
+    width: 468,
+    height: 60,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIO+39AEYA+4CJ0+61JSH" rel="nofollow">
+<img border="0" width="468" height="60" alt="" src="https://www28.a8.net/svt/bgt?aid=261130416197&wid=001&eno=01&mid=s00000020286001015000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BGXIO+39AEYA+4CJ0+61JSH" alt="">`,
+    organicEnabled: false,
+    // 有料広告からの流入ページ・ネット回線関連には出さない
+    paidEnabled: false,
+    holdReason: '掲載許諾・成果条件・否認条件の原文を確認できていないため無効（資料の参考画像は細字が判読できない）。掲載範囲は電気代の自然検索診断・電気代関連コラムのみ（広告専用LP・リスティング・ネット回線関連は不可）',
+  },
+  {
+    id: 'enechange-019',
+    offerId: 'enechange',
+    category: 'electricity',
+    programId: 's00000020286001',
+    materialId: '019',
+    width: 300,
+    height: 250,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIO+39AEYA+4CJ0+62ENL" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=261130416197&wid=001&eno=01&mid=s00000020286001019000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BGXIO+39AEYA+4CJ0+62ENL" alt="">`,
+    organicEnabled: false,
+    // 有料広告からの流入ページ・ネット回線関連には出さない
+    paidEnabled: false,
+    holdReason: '掲載許諾・成果条件・否認条件の原文を確認できていないため無効（資料の参考画像は細字が判読できない）。掲載範囲は電気代の自然検索診断・電気代関連コラムのみ（広告専用LP・リスティング・ネット回線関連は不可）',
+  },
+  {
+    id: 'enechange-016',
+    offerId: 'enechange',
+    category: 'electricity',
+    programId: 's00000020286001',
+    materialId: '016',
+    width: 468,
+    height: 60,
+    html: `<a href="https://px.a8.net/svt/ejp?a8mat=4BGXIO+39AEYA+4CJ0+61RI9" rel="nofollow">
+<img border="0" width="468" height="60" alt="" src="https://www27.a8.net/svt/bgt?aid=261130416197&wid=001&eno=01&mid=s00000020286001016000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BGXIO+39AEYA+4CJ0+61RI9" alt="">`,
+    organicEnabled: false,
+    // 有料広告からの流入ページ・ネット回線関連には出さない
+    paidEnabled: false,
+    holdReason: '掲載許諾・成果条件・否認条件の原文を確認できていないため無効（資料の参考画像は細字が判読できない）。掲載範囲は電気代の自然検索診断・電気代関連コラムのみ（広告専用LP・リスティング・ネット回線関連は不可）',
+  },
 ]
 
 /**
@@ -317,6 +382,8 @@ export const bannerPrograms: Record<string, { organic: boolean; paid: boolean }>
   'gmo-wimax': { organic: true, paid: false },
   // FreeMax+5G：有料広告からの流入専用ページへの掲載は保留（案件の追加もしない）
   freemax: { organic: true, paid: false },
+  // エネチェンジ（電気代）：掲載条件の原文確認まで無効。広告専用LPには出さない
+  enechange: { organic: false, paid: false },
 }
 
 /** 掲載場所ごとの公開スイッチ */

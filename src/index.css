@@ -7566,3 +7566,146 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 .fc-col .fc-ad-bottom {
   margin: 40px auto 8px;
 }
+
+/* 電気代診断（.inet.ele）：ネット回線診断の部品・余白をそのまま使い、淡い暖色と読みやすい濃色に置き換える */
+.inet.ele {
+  --inet-blue: #9a4a00;
+  --inet-navy: #5a2d0c;
+  --inet-sky: #ffe2ad;
+  --inet-sky-pale: #fff6e6;
+  --inet-line: #ead8bd;
+  --inet-ink: #3a2a1c;
+  --inet-muted: #6b5a49;
+  --inet-bg: #fdf9f2;
+}
+.inet.ele .inet-fv {
+  border-bottom-color: #f1dcb9;
+  background:
+    radial-gradient(ellipse at 85% 15%, #fff 0, transparent 46%),
+    linear-gradient(135deg, #fff4df, #ffe1ad);
+}
+.inet.ele .inet-rhead__art {
+  background: #fff6e6;
+}
+/* Hero のイラスト：引き伸ばさず、切り抜かずに縦横比のまま表示する */
+.ele-fv__art {
+  overflow: hidden;
+  border: 1px solid #f0dcbc;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 15px 45px rgb(154 74 0 / 0.1);
+}
+.ele-fv__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ele-troubles li {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.ele-troubles__icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff1d6;
+  color: #9a4a00;
+}
+.ele-select {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.ele-select .inet-cta {
+  justify-self: start;
+}
+.ele-select .inet-cta:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ele-rhead__art {
+  display: grid;
+  place-items: center;
+}
+.ele-rhead__art svg,
+.ele-final__art svg {
+  width: 100%;
+  height: auto;
+}
+.ele-final__art {
+  width: 150px;
+  margin: 0 auto 8px;
+}
+.ele-scale .is-current {
+  background: var(--inet-blue);
+  color: #fff;
+}
+.ele-card .inet-card__body h4 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+.ele-card__desc {
+  margin: 0 0 12px;
+  color: var(--inet-muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+/* 電気代診断（.inet.ele）：ネット回線診断の青系の固定色を暖色に置き換える */
+.inet.ele .inet-crumb {
+  background: #ffd98f;
+}
+.inet.ele .inet-crumb .breadcrumb ol,
+.inet.ele .inet-crumb .breadcrumb a,
+.inet.ele .inet-final {
+  color: #3a2a1c;
+}
+.inet.ele .inet-fv__eyebrow {
+  color: #8a4300;
+}
+.inet.ele .inet-chips li {
+  border-color: #ecd3ab;
+}
+.inet.ele .inet-troubles li {
+  border-color: #f0d9b5;
+  background: #fffaf1;
+  color: #5a2d0c;
+}
+.inet.ele .inet-diagnosis {
+  border-block-color: #f2c47a;
+  background: #fff3dc;
+}
+.inet.ele .inet-panel {
+  box-shadow: 0 10px 35px rgb(90 45 12 / 0.06);
+}
+.inet.ele .inet-quiz__track {
+  background: #f2e4cf;
+}
+.inet.ele .inet-answers button {
+  border-color: #e7cfa9;
+}
+.inet.ele .inet-answers__mark {
+  border-color: #d6b98f;
+}
+.inet.ele .inet-back:hover {
+  background: #fff6e6;
+}
+.inet.ele .inet-faq details,
+.inet.ele .inet-faq details:first-of-type {
+  border-color: #ead8bd;
+}
+.inet.ele .inet-rhead {
+  background: linear-gradient(125deg, #5a2d0c, #9a4a00);
+  box-shadow: 0 8px 28px rgb(90 45 12 / 0.14);
+}
+.inet.ele .inet-card {
+  border-color: #ead8bd;
+  box-shadow: 0 6px 20px rgb(90 45 12 / 0.06);
+}
+.inet.ele .inet-card__head {
+  background: #fff3dc;
+  color: #7a3b00;
+}
