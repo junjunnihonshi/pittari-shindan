@@ -143,7 +143,8 @@ export interface ColumnBannerContext {
 }
 
 /**
- * 固定費見直しコラムの記事に出すバナー。本文 → 右 → 左の順に決める（固定順。表示のたびに入れ替えない）。
+ * 固定費見直しコラムの記事に出すバナー。本文後半 → 本文前半 → 右 → 左 → 記事下部の順に決める（固定順。表示のたびに入れ替えない）。
+ * PC は最大5枠、スマホは左右を出さないので最大3枠。スマホの本文前半は小さい横長素材だけにして、広告の占める割合を抑える。
  * 記事の回線タイプに合う案件だけを対象にし、合う案件が足りなければ枠を減らす。同じ案件・同じ素材は1ページに1つだけ
  */
 export function selectColumnBanners(ctx: ColumnBannerContext): BannerSelection {
@@ -156,13 +157,22 @@ export function selectColumnBanners(ctx: ColumnBannerContext): BannerSelection {
   }
   const sizesFor = (placement: BannerPlacement): [number, number][] => {
     if (placement === 'column_inline') return ([[300, 250], [468, 60], [320, 50], [234, 60]] as [number, number][]).filter(([w]) => ctx.contentWidth >= w)
+    // 本文前半・記事下部：PC は横長を優先。スマホの本文前半は 320×50 などの小さい素材だけ（大きい素材が続いて画面を占めないように）
+    if (placement === 'column_inline_upper' || placement === 'column_bottom') {
+      const sizes: [number, number][] = !ctx.mobile
+        ? [[728, 90], [468, 60], [300, 250]]
+        : placement === 'column_inline_upper'
+          ? [[320, 50], [234, 60]]
+          : [[300, 250], [320, 50], [234, 60]]
+      return sizes.filter(([w]) => ctx.contentWidth >= w)
+    }
     if (ctx.mobile) return []
     return ([[300, 250], [120, 120], [234, 60]] as [number, number][]).filter(([w]) => ctx.sideGutter >= w + BANNER_MARGIN)
   }
   const selection: BannerSelection = {}
   const usedOffers = new Set<string>()
   const usedCreatives = new Set<string>()
-  for (const placement of ['column_inline', 'column_right', 'column_left'] as BannerPlacement[]) {
+  for (const placement of ['column_inline', 'column_inline_upper', 'column_right', 'column_left', 'column_bottom'] as BannerPlacement[]) {
     const sizes = sizesFor(placement)
     if (!sizes.length) continue
     const candidates = eligibleBanners(base, placement)

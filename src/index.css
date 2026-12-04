@@ -7561,3 +7561,8 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   font-size: 0.75rem;
   line-height: 1.4;
 }
+
+/* 固定費見直しコラム：記事下部（関連記事の下）のバナー広告 */
+.fc-col .fc-ad-bottom {
+  margin: 40px auto 8px;
+}

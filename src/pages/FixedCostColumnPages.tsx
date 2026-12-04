@@ -272,7 +272,7 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
   ])
   let tableCount = 0
 
-  // バナー広告（ネット回線の記事だけ）：本文後半に1枠、余白が十分なら左右に1枠ずつ。広告は本文データとは別に、表示後に選ぶ
+  // バナー広告（ネット回線の記事だけ）：本文前半・本文後半・記事下部に1枠ずつ、余白が十分なら左右に1枠ずつ。広告は本文データとは別に、表示後に選ぶ
   const lineTypes = columnAdLineTypes(column)
   const adLayout = useColumnAdLayout(lineTypes !== null)
   const anchors = useMemo(() => columnAdAnchors(blocks, column.midCta?.beforeHeading), [column.slug]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -436,6 +436,15 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
             <Fragment key={i}>
               {midCta}
               {b.type === 'h2' && b.text === anchors.side && sideAds}
+              {i === anchors.upperIndex && banners.column_inline_upper && (
+                <BannerSlot
+                  key={`column_inline_upper-${banners.column_inline_upper.id}`}
+                  creative={banners.column_inline_upper}
+                  placement="column_inline_upper"
+                  track={trackColumnBanner}
+                  className="fc-ad-inline"
+                />
+              )}
               {b.type === 'h2' && b.text === anchors.inline && banners.column_inline && (
                 <BannerSlot
                   key={`column_inline-${banners.column_inline.id}`}
@@ -481,6 +490,9 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
             ))}
           </ul>
         </section>
+      )}
+      {banners.column_bottom && (
+        <BannerSlot key={`column_bottom-${banners.column_bottom.id}`} creative={banners.column_bottom} placement="column_bottom" track={trackColumnBanner} className="fc-ad-bottom" />
       )}
       <p className="fc-back">
         <Link to={fixedCostColumnListPath}>{LIST_TITLE}の一覧へ →</Link>

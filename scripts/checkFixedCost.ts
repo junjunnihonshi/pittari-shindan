@@ -8,7 +8,7 @@ import { bannerCreatives, bannerPlacements, bannerPrograms, type BannerPlacement
 import fs from 'node:fs'
 import { fixedCostColumnListMeta, getAllPages } from '../src/config/seo.ts'
 import { getColumnBySlug } from '../src/data/columns/index.ts'
-import { columnAdAnchors, headingPosition, parseFixedCostBody } from '../src/lib/fixedCostColumnBody.ts'
+import { blockPositions, columnAdAnchors, headingPosition, parseFixedCostBody } from '../src/lib/fixedCostColumnBody.ts'
 import { offerLineTypes, selectColumnBanners } from '../src/lib/banners.ts'
 import { columnAdLineTypes } from '../src/data/fixedCostColumns/index.ts'
 import { findFixedCostColumnProblems, fixedCostColumnCategories, fixedCostColumnListPath, fixedCostColumns, publishedFixedCostColumns, type FixedCostColumn } from '../src/data/fixedCostColumns/index.ts'
@@ -497,7 +497,7 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
     { name: '1440', sideGutter: 310, contentWidth: 724, mobile: false },
     { name: '1920', sideGutter: 550, contentWidth: 724, mobile: false },
   ]
-  for (const p of ['column_left', 'column_right', 'column_inline'] as const) assert.equal(bannerPlacements[p].paid, false, p)
+  for (const p of ['column_left', 'column_right', 'column_inline', 'column_inline_upper', 'column_bottom'] as const) assert.equal(bannerPlacements[p].paid, false, p)
   const summary: string[] = []
   for (const c of publishedFixedCostColumns) {
     const types = columnAdLineTypes(c)
@@ -508,11 +508,20 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
     if (types === null) throw new Error(`${c.slug}: 広告の回線タイプ`)
     assert.ok(types === 'all' || (types.length > 0 && types.every((t) => ['fiber', 'home-router', 'mobile-wifi'].includes(t))), c.slug)
     const blocks = parseFixedCostBody(c.body)
-    const { inline, side } = columnAdAnchors(blocks, c.midCta?.beforeHeading)
+    const { inline, side, upperIndex } = columnAdAnchors(blocks, c.midCta?.beforeHeading)
+    const starts = blockPositions(blocks)
+    assert.ok(upperIndex !== undefined, `${c.slug}: 本文前半の広告の位置がありません`)
+    assert.ok(starts[upperIndex!] >= 0.25 && starts[upperIndex!] <= 0.35 && starts[upperIndex!] <= headingPosition(blocks, c.midCta!.beforeHeading) - 0.06, `${c.slug}: 本文前半の広告の位置 ${starts[upperIndex!]}`)
     assert.ok(inline, `${c.slug}: 本文後半の広告の位置がありません`)
     const ip = headingPosition(blocks, inline!)
     assert.ok(ip >= 0.65 && ip <= 0.8 && inline !== c.midCta?.beforeHeading, `${c.slug}: 本文後半の広告の位置 ${ip}`)
-    if (side) assert.ok(headingPosition(blocks, side) >= 0.2 && headingPosition(blocks, side) <= headingPosition(blocks, c.midCta!.beforeHeading) - 0.1, c.slug)
+    if (side) {
+      const sp = headingPosition(blocks, side)
+      const mp = headingPosition(blocks, c.midCta!.beforeHeading)
+      const before = sp >= 0.15 && sp <= mp - 0.06 && Math.abs(sp - starts[upperIndex!]) >= 0.12
+      const after = sp >= mp + 0.04 && sp <= ip - 0.12
+      assert.ok(before || after, `${c.slug}: 左右の広告の位置 ${sp}`)
+    }
     const row: string[] = []
     for (const layout of layouts) {
       const sel = selectColumnBanners({ ...layout, lineTypes: types! })
@@ -520,15 +529,16 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
       assert.equal(new Set(placed.map(([, b]) => b.offerId)).size, placed.length, `${c.slug} ${layout.name}: 同じ案件`)
       assert.equal(new Set(placed.map(([, b]) => b.id)).size, placed.length, `${c.slug} ${layout.name}: 同じ素材`)
       for (const [placement, b] of placed) {
-        assert.ok(['column_left', 'column_right', 'column_inline'].includes(placement), placement)
+        assert.ok(['column_left', 'column_right', 'column_inline', 'column_inline_upper', 'column_bottom'].includes(placement), placement)
         assert.ok(b.organicEnabled && bannerPrograms[b.offerId]?.organic === true, `${c.slug}: ${b.id} は無効`)
         assert.ok(!b.id.startsWith('freemax-') && !b.holdReason, `${c.slug}: 保留・停止中の素材 ${b.id}`)
         if (types !== 'all') assert.ok(offerLineTypes(b.offerId).some((t) => types!.includes(t)), `${c.slug}: ${b.id} は記事の回線タイプと合わない`)
-        if (placement === 'column_inline') assert.ok(b.width <= layout.contentWidth, `${c.slug} ${layout.name}`)
+        if (placement === 'column_inline' || placement === 'column_inline_upper' || placement === 'column_bottom') assert.ok(b.width <= layout.contentWidth, `${c.slug} ${layout.name}`)
         else assert.ok(!layout.mobile && layout.sideGutter >= b.width + 16, `${c.slug} ${layout.name}`)
       }
       // 工事ができない住まいの記事に、工事が必要な光回線の広告を出さない
       if (c.slug === 'rental-no-fiber-construction') assert.ok(placed.every(([, b]) => !offerLineTypes(b.offerId).includes('fiber')), c.slug)
+      assert.ok(placed.length <= (layout.mobile ? 3 : 5), `${c.slug} ${layout.name}: 枠数`)
       row.push(`${layout.name}:${placed.map(([p, b]) => `${p.replace('column_', '')}=${b.id}`).join('+') || '-'}`)
     }
     summary.push(`${c.slug} [${types === 'all' ? '全般' : types.join('/')}] ${row.join(' ')}`)

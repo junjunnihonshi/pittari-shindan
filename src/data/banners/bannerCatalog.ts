@@ -25,6 +25,8 @@ export type BannerPlacement =
   | 'column_left'
   | 'column_right'
   | 'column_inline'
+  | 'column_inline_upper'
+  | 'column_bottom'
 
 export interface BannerCreative {
   /** 案件キーと素材IDを合わせた一意のID */
@@ -333,6 +335,8 @@ export const bannerPlacements: Record<BannerPlacement, { organic: boolean; paid:
   column_left: { organic: true, paid: false },
   column_right: { organic: true, paid: false },
   column_inline: { organic: true, paid: false },
+  column_inline_upper: { organic: true, paid: false },
+  column_bottom: { organic: true, paid: false },
 }
 
 /** 枠ごとに試す素材の順番（固定。表示のたびに入れ替えない）。許可・条件の確認が先で、この順は同じ条件のときだけ効く */
