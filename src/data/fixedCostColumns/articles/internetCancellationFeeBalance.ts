@@ -25,6 +25,8 @@ export const internetCancellationFeeBalance: FixedCostColumn = {
     lead: '解約費用が分かったら、次に比べたいのは暮らしに合う回線です。今の契約を残したまま、無料診断で比較候補を絞ってみませんか？',
     beforeHeading: '乗り換えた方が得か、これから払う金額で考える',
   },
+  // バナー広告の回線タイプ（2026-12-04 指定）
+  adLineTypes: 'all',
   sourceSha256: 'f801b42ede6dc10a1f1b6bf49cef672bfd1eddf5c333e9ee18c51a3069b403a9',
   body: `ネット回線を乗り換えようと会員ページを開いてみたら、解約金は0円。それなら費用をかけずに乗り換えられると思いきや、別の欄に工事費の残りが表示されている。こういう場合、結局いくら必要なのでしょうか。
 

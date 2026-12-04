@@ -25,6 +25,8 @@ export const internetMobileBundleDiscount: FixedCostColumn = {
     lead: 'セット割に合わせて回線を選ぶ前に、自宅ではどんな回線が合うのか確認してみませんか？ 8つの質問で回線タイプを絞り、スマホ代と合わせて比較する材料にできます。',
     beforeHeading: '割引を受けるために増える料金も忘れずに',
   },
+  // バナー広告の回線タイプ（2026-12-04 指定）
+  adLineTypes: 'all',
   sourceSha256: '2118b893ac0cd514943c18a2ee3a67be38a6b1a8cd847cc450b0317c4b57ce71',
   body: `スマホと自宅のネットを同じ会社にまとめれば、毎月の料金が安くなる。そんな案内を見て、ネット回線の契約先を決めた人もいるでしょう。
 

@@ -7,6 +7,7 @@ import {
   type BannerCreative,
   type BannerPlacement,
 } from '../data/banners/bannerCatalog.ts'
+import { internetOffers } from '../data/fixedCosts/internetOffers.ts'
 
 /** バナーの左右・上下に空ける最小の余白（px） */
 export const BANNER_MARGIN = 16
@@ -116,6 +117,64 @@ export function selectBanners(ctx: BannerContext): BannerSelection {
     selection[placement] = pick
     used.add(pick.offerId)
     count++
+  }
+  return selection
+}
+
+/** 固定費見直しコラムの広告で扱う回線タイプ */
+export type ColumnAdLineType = 'fiber' | 'home-router' | 'mobile-wifi'
+
+/** 案件の回線タイプ（既存の案件データ internetOffers の supportedTypes から。光回線の3タイプはまとめて fiber） */
+export function offerLineTypes(offerId: string): ColumnAdLineType[] {
+  const offer = internetOffers.find((o) => o.id === offerId)
+  if (!offer) return []
+  return [...new Set(offer.supportedTypes.map((t) => (t.endsWith('-fiber') ? 'fiber' : t) as ColumnAdLineType))]
+}
+
+export interface ColumnBannerContext {
+  /** 記事の左右それぞれの余白（実測。狭い方） */
+  sideGutter: number
+  /** 本文の中で使える幅（実測） */
+  contentWidth: number
+  /** スマホ表示（左右の枠なし） */
+  mobile: boolean
+  /** 記事に関係する回線タイプ（前ほど優先）。'all' はネット回線全般（固定の優先順のまま） */
+  lineTypes: ColumnAdLineType[] | 'all'
+}
+
+/**
+ * 固定費見直しコラムの記事に出すバナー。本文 → 右 → 左の順に決める（固定順。表示のたびに入れ替えない）。
+ * 記事の回線タイプに合う案件だけを対象にし、合う案件が足りなければ枠を減らす。同じ案件・同じ素材は1ページに1つだけ
+ */
+export function selectColumnBanners(ctx: ColumnBannerContext): BannerSelection {
+  // eligibleBanners はページ区分・素材・案件・掲載場所の有効設定だけを見る（phase は使わない）
+  const base: BannerContext = { category: 'internet', page: 'organic', phase: 'entry', sideGutter: ctx.sideGutter, contentWidth: ctx.contentWidth, mobile: ctx.mobile }
+  const typeRank = (offerId: string) => {
+    if (ctx.lineTypes === 'all') return 0
+    const ranks = offerLineTypes(offerId).map((t) => (ctx.lineTypes as ColumnAdLineType[]).indexOf(t)).filter((i) => i >= 0)
+    return ranks.length ? Math.min(...ranks) : Infinity
+  }
+  const sizesFor = (placement: BannerPlacement): [number, number][] => {
+    if (placement === 'column_inline') return ([[300, 250], [468, 60], [320, 50], [234, 60]] as [number, number][]).filter(([w]) => ctx.contentWidth >= w)
+    if (ctx.mobile) return []
+    return ([[300, 250], [120, 120], [234, 60]] as [number, number][]).filter(([w]) => ctx.sideGutter >= w + BANNER_MARGIN)
+  }
+  const selection: BannerSelection = {}
+  const usedOffers = new Set<string>()
+  const usedCreatives = new Set<string>()
+  for (const placement of ['column_inline', 'column_right', 'column_left'] as BannerPlacement[]) {
+    const sizes = sizesFor(placement)
+    if (!sizes.length) continue
+    const candidates = eligibleBanners(base, placement)
+      .filter((c) => typeRank(c.offerId) !== Infinity && !usedOffers.has(c.offerId) && !usedCreatives.has(c.id))
+      .map((c, i) => ({ c, i }))
+      .sort((a, b) => typeRank(a.c.offerId) - typeRank(b.c.offerId) || a.i - b.i)
+      .map(({ c }) => c)
+    const pick = sizes.map(([w, h]) => candidates.find((c) => c.width === w && c.height === h)).find(Boolean)
+    if (!pick) continue
+    selection[placement] = pick
+    usedOffers.add(pick.offerId)
+    usedCreatives.add(pick.id)
   }
   return selection
 }

@@ -21,6 +21,10 @@ export type BannerPlacement =
   | 'body_inline_2'
   | 'result_bottom'
   | 'result_bottom_2'
+  // 固定費見直しコラムの記事（/columns/fixed-cost/<slug>/）：本文の左右の余白と、本文の後半
+  | 'column_left'
+  | 'column_right'
+  | 'column_inline'
 
 export interface BannerCreative {
   /** 案件キーと素材IDを合わせた一意のID */
@@ -326,6 +330,9 @@ export const bannerPlacements: Record<BannerPlacement, { organic: boolean; paid:
   body_inline_2: { organic: true, paid: true },
   result_bottom: { organic: true, paid: true },
   result_bottom_2: { organic: true, paid: true },
+  column_left: { organic: true, paid: false },
+  column_right: { organic: true, paid: false },
+  column_inline: { organic: true, paid: false },
 }
 
 /** 枠ごとに試す素材の順番（固定。表示のたびに入れ替えない）。許可・条件の確認が先で、この順は同じ条件のときだけ効く */

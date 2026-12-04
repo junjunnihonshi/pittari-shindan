@@ -86,3 +86,18 @@ export function headingPosition(blocks: FixedCostBlock[], heading: string): numb
   }
   return -1
 }
+
+/**
+ * 記事のバナー広告の位置（見出しの文言。その見出しの直前に置く）。
+ * inline：本文の65〜80%にある最初の見出し。side：20%以降で中間CTAより10%以上前の見出し（最初の見出し・目次の直後は除く）。
+ * 中間CTAの見出し・参考情報・まとめの見出しは使わず、inline は最後の見出しにも置かない（末尾CTAと離す）。条件に合う見出しがなければ置かない
+ */
+export function columnAdAnchors(blocks: FixedCostBlock[], midCtaHeading?: string): { inline?: string; side?: string } {
+  const headings = blocks.flatMap((b) => (b.type === 'h2' ? [b.text] : []))
+  const pos = (t: string) => headingPosition(blocks, t)
+  const usable = (t: string) => t !== midCtaHeading && !/^(参考情報|まとめ)/.test(t)
+  const mid = midCtaHeading ? pos(midCtaHeading) : 0.5
+  const inline = headings.find((t, i) => usable(t) && i < headings.length - 1 && pos(t) >= 0.65 && pos(t) <= 0.8)
+  const side = headings.find((t, i) => usable(t) && i > 0 && pos(t) >= 0.2 && pos(t) <= mid - 0.1)
+  return { inline, side }
+}

@@ -26,6 +26,8 @@ import { rentalNoFiberConstruction } from './articles/rentalNoFiberConstruction.
 import { singlePersonTethering } from './articles/singlePersonTethering.ts'
 
 export type FixedCostColumnCategoryId = 'internet' | 'electricity'
+/** バナー広告の回線タイプ（光回線・ホームルーター・モバイルWi-Fi） */
+export type FixedCostAdLineType = 'fiber' | 'home-router' | 'mobile-wifi'
 
 export interface FixedCostColumnCategory {
   id: FixedCostColumnCategoryId
@@ -94,6 +96,11 @@ export interface FixedCostColumn {
   relatedSlugs?: string[]
   /** あわせて案内する既存の商品コラム（/column/<slug>/）の slug。既存記事は変更しない */
   relatedColumnSlugs?: string[]
+  /**
+   * 記事に出すバナー広告の回線タイプ（前ほど優先）。'all' または未指定はネット回線全般。
+   * ネット回線カテゴリの記事だけに広告を出す（電気代など他カテゴリの記事には、この指定があっても出さない）
+   */
+  adLineTypes?: FixedCostAdLineType[] | 'all'
   /** 支給された最終稿（Markdown 全体）の SHA-256。npm run check で「# タイトル」＋本文と照合し、本文を改変していないことを確かめる */
   sourceSha256?: string
   /**
@@ -186,4 +193,10 @@ export function findFixedCostColumnProblems(list: FixedCostColumn[] = fixedCostC
     for (const s of c.relatedSlugs ?? []) if (!slugs.includes(s)) problems.push(`${at}: relatedSlugs の ${s} がありません`)
   }
   return problems
+}
+
+/** 記事に出すバナー広告の回線タイプ。広告を出さない記事は null（ネット回線カテゴリ以外） */
+export function columnAdLineTypes(c: Pick<FixedCostColumn, 'category' | 'adLineTypes'>): FixedCostAdLineType[] | 'all' | null {
+  if (c.category !== 'internet') return null
+  return c.adLineTypes ?? 'all'
 }

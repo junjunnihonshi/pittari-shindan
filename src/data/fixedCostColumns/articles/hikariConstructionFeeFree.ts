@@ -24,6 +24,8 @@ export const hikariConstructionFeeFree: FixedCostColumn = {
     lead: '工事費の割引だけで回線を選ぶ前に、まずは自分の暮らしに合う回線タイプを確認してみませんか？ 工事の可否や普段の使い方から、比較する候補を絞ることができます。',
     beforeHeading: '引っ越しを予定している人は、住む期間で計算する',
   },
+  // バナー広告の回線タイプ（2026-12-04 指定）
+  adLineTypes: ['fiber'],
   sourceSha256: '8a4e5f17dd68e4a15b228824d4d410baabfea8409f49222828d06b958d03f0e7',
   body: `「工事費無料」と書いてあったのに、解約するときに工事費が残っていた。光回線を選ぶ際には、こうした負担も考えておく必要があります。
 

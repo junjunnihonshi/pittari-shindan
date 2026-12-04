@@ -2,7 +2,8 @@
  * 固定費見直しコラム（一覧・記事）。記事の内容は src/data/fixedCostColumns/ に書く。
  * 商品の選び方コラム（ColumnPages.tsx）とは別のページで、見た目（prose・目次・表）のクラスだけを共通にしている。
  */
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { BannerSlot, type BannerEventName, type BannerEventParams } from '../components/BannerSlot.tsx'
 import { Link } from '../components/Link.tsx'
 import { ElectricityIllustration, FixedCostHeroIllustration, InternetHeroIllustration } from '../components/SiteIllustrations.tsx'
 import { canonicalUrl, fixedCostColumnListMeta, fixedCostColumnMeta } from '../config/seo.ts'
@@ -15,14 +16,66 @@ import {
   fixedCostColumnPath,
   getRelatedFixedCostColumns,
   publishedFixedCostColumns,
+  columnAdLineTypes,
   type FixedCostColumn,
   type FixedCostColumnCategoryId,
 } from '../data/fixedCostColumns/index.ts'
 import { electricityPath, internetPath } from '../data/fixedCosts/categories.ts'
-import { parseFixedCostBody, splitInlineLinks } from '../lib/fixedCostColumnBody.ts'
+import { trackEvent } from '../lib/analytics.ts'
+import { selectColumnBanners } from '../lib/banners.ts'
+import { columnAdAnchors, parseFixedCostBody, splitInlineLinks } from '../lib/fixedCostColumnBody.ts'
 import { useSeo } from '../lib/seo.ts'
 
 const LIST_TITLE = '固定費見直しコラム'
+
+/** スマホ（左右の広告枠なし）として扱う画面幅の上限（ネット回線診断と同じ） */
+const AD_MOBILE_MAX = 767
+
+interface ColumnAdLayout {
+  vw: number
+  articleLeft: number
+  articleRight: number
+  contentLeft: number
+  contentWidth: number
+  sideGutter: number
+  mobile: boolean
+}
+
+/**
+ * 記事の左右の余白と本文の幅を実測する（本文の幅は変えない）。最初の表示（プリレンダリング）では広告を出さず、表示後に測る。
+ * 値が変わらなければ再描画しない
+ */
+function useColumnAdLayout(enabled: boolean): ColumnAdLayout | null {
+  const [layout, setLayout] = useState<ColumnAdLayout | null>(null)
+  useEffect(() => {
+    if (!enabled) return
+    const measure = () => {
+      const article = document.querySelector('.fc-article')
+      if (!article) return
+      const r = article.getBoundingClientRect()
+      const s = getComputedStyle(article)
+      const vw = document.documentElement.clientWidth
+      const contentLeft = r.left + parseFloat(s.paddingLeft)
+      const next: ColumnAdLayout = {
+        vw,
+        articleLeft: Math.round(r.left),
+        articleRight: Math.round(r.right),
+        contentLeft: Math.round(contentLeft),
+        contentWidth: Math.floor(r.right - parseFloat(s.paddingRight) - contentLeft),
+        sideGutter: Math.floor(Math.min(r.left, vw - r.right)),
+        mobile: vw <= AD_MOBILE_MAX,
+      }
+      setLayout((prev) => (prev && JSON.stringify(prev) === JSON.stringify(next) ? prev : next))
+    }
+    const frame = requestAnimationFrame(measure)
+    window.addEventListener('resize', measure)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('resize', measure)
+    }
+  }, [enabled])
+  return enabled ? layout : null
+}
 
 function formatDate(ymd: string): string {
   const [y, m, d] = ymd.split('-').map(Number)
@@ -219,6 +272,38 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
   ])
   let tableCount = 0
 
+  // バナー広告（ネット回線の記事だけ）：本文後半に1枠、余白が十分なら左右に1枠ずつ。広告は本文データとは別に、表示後に選ぶ
+  const lineTypes = columnAdLineTypes(column)
+  const adLayout = useColumnAdLayout(lineTypes !== null)
+  const anchors = useMemo(() => columnAdAnchors(blocks, column.midCta?.beforeHeading), [column.slug]) // eslint-disable-line react-hooks/exhaustive-deps
+  const adKey = adLayout ? `${adLayout.sideGutter}:${adLayout.contentWidth}:${adLayout.mobile}` : ''
+  const banners = useMemo(
+    () => (adLayout && lineTypes ? selectColumnBanners({ sideGutter: adLayout.sideGutter, contentWidth: adLayout.contentWidth, mobile: adLayout.mobile, lineTypes }) : {}),
+    [adKey, column.slug], // eslint-disable-line react-hooks/exhaustive-deps
+  )
+  // 計測：既存の banner_impression / banner_click に、ページの種類と記事の slug を付けて送る（診断ページの計測は変えない）
+  const trackColumnBanner = (name: BannerEventName, params: BannerEventParams) => trackEvent(name, { page_type: 'fixed_cost_column', article_slug: column.slug, ...params })
+  const sideAds =
+    adLayout && (banners.column_left || banners.column_right) ? (
+      <div className="fc-ad-sides">
+        {(['left', 'right'] as const).map((side) => {
+          const c = side === 'left' ? banners.column_left : banners.column_right
+          if (!c) return null
+          const x = side === 'left' ? (adLayout.articleLeft - c.width) / 2 : adLayout.articleRight + (adLayout.vw - adLayout.articleRight - c.width) / 2
+          return (
+            <BannerSlot
+              key={`column_${side}-${c.id}`}
+              creative={c}
+              placement={side === 'left' ? 'column_left' : 'column_right'}
+              track={trackColumnBanner}
+              className="fc-ad-side"
+              style={{ left: Math.round(x - adLayout.contentLeft), width: c.width }}
+            />
+          )
+        })}
+      </div>
+    ) : null
+
   return (
     <div className="container page fc-col">
       {jsonLd([article, crumbs])}
@@ -350,6 +435,16 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
           return (
             <Fragment key={i}>
               {midCta}
+              {b.type === 'h2' && b.text === anchors.side && sideAds}
+              {b.type === 'h2' && b.text === anchors.inline && banners.column_inline && (
+                <BannerSlot
+                  key={`column_inline-${banners.column_inline.id}`}
+                  creative={banners.column_inline}
+                  placement="column_inline"
+                  track={trackColumnBanner}
+                  className="fc-ad-inline"
+                />
+              )}
               {before}
               {el}
             </Fragment>

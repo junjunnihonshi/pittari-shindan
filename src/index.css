@@ -7541,3 +7541,23 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     white-space: normal;
   }
 }
+
+/* 固定費見直しコラム：バナー広告（既存の .ad-banner をそのまま使う。広告の中身は変えない） */
+.fc-col .fc-ad-inline {
+  margin: 40px auto 36px;
+}
+.fc-col .fc-ad-sides {
+  position: relative;
+  height: 0;
+}
+.fc-col .fc-ad-side {
+  position: absolute;
+  top: 8px;
+  margin: 0;
+}
+/* 本文の段落の書式（.prose p）が PR 表記に効かないようにする */
+.fc-col .ad-banner .ad-banner__label {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}

@@ -4,11 +4,13 @@ import { electricityQuestions, prefectures, type ElectricityTypeId, type FixedCo
 import { electricityOffers, type ElectricityOffer } from '../src/data/fixedCosts/electricityOffers.ts'
 import { internetQuestions, internetTypeIds, type InternetAnswers, type InternetDiagnosisType } from '../src/data/fixedCosts/internetDiagnosis.ts'
 import { createHash } from 'node:crypto'
-import { bannerCreatives, bannerPrograms, type BannerPlacement } from '../src/data/banners/bannerCatalog.ts'
+import { bannerCreatives, bannerPlacements, bannerPrograms, type BannerPlacement } from '../src/data/banners/bannerCatalog.ts'
 import fs from 'node:fs'
 import { fixedCostColumnListMeta, getAllPages } from '../src/config/seo.ts'
 import { getColumnBySlug } from '../src/data/columns/index.ts'
-import { headingPosition, parseFixedCostBody } from '../src/lib/fixedCostColumnBody.ts'
+import { columnAdAnchors, headingPosition, parseFixedCostBody } from '../src/lib/fixedCostColumnBody.ts'
+import { offerLineTypes, selectColumnBanners } from '../src/lib/banners.ts'
+import { columnAdLineTypes } from '../src/data/fixedCostColumns/index.ts'
 import { findFixedCostColumnProblems, fixedCostColumnCategories, fixedCostColumnListPath, fixedCostColumns, publishedFixedCostColumns, type FixedCostColumn } from '../src/data/fixedCostColumns/index.ts'
 import { selectBanners, type BannerContext } from '../src/lib/banners.ts'
 import { isOfferEligible } from '../src/engine/internetDiagnosis.ts'
@@ -482,4 +484,57 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
     assert.ok(pages.includes(`${fixedCostColumnListPath}${c.slug}/`), c.slug)
   }
   console.log(`固定費見直しコラム: OK（登録 ${fixedCostColumns.length}本、公開 ${publishedFixedCostColumns.length}本、最終稿との一致 ${publishedFixedCostColumns.length}本、下書きは非公開）`)
+}
+
+// 固定費見直しコラムのバナー広告：位置（本文の65〜80%・中間CTAと離す）、対象の回線タイプ、有効な素材・案件だけ、重複なし、広告専用ページでは使わない
+{
+  const layouts = [
+    { name: '320', sideGutter: 4, contentWidth: 266, mobile: true },
+    { name: '390', sideGutter: 4, contentWidth: 336, mobile: true },
+    { name: '768', sideGutter: 16, contentWidth: 640, mobile: false },
+    { name: '1024', sideGutter: 102, contentWidth: 724, mobile: false },
+    { name: '1280', sideGutter: 230, contentWidth: 724, mobile: false },
+    { name: '1440', sideGutter: 310, contentWidth: 724, mobile: false },
+    { name: '1920', sideGutter: 550, contentWidth: 724, mobile: false },
+  ]
+  for (const p of ['column_left', 'column_right', 'column_inline'] as const) assert.equal(bannerPlacements[p].paid, false, p)
+  const summary: string[] = []
+  for (const c of publishedFixedCostColumns) {
+    const types = columnAdLineTypes(c)
+    if (c.category !== 'internet') {
+      assert.equal(types, null, c.slug)
+      continue
+    }
+    if (types === null) throw new Error(`${c.slug}: 広告の回線タイプ`)
+    assert.ok(types === 'all' || (types.length > 0 && types.every((t) => ['fiber', 'home-router', 'mobile-wifi'].includes(t))), c.slug)
+    const blocks = parseFixedCostBody(c.body)
+    const { inline, side } = columnAdAnchors(blocks, c.midCta?.beforeHeading)
+    assert.ok(inline, `${c.slug}: 本文後半の広告の位置がありません`)
+    const ip = headingPosition(blocks, inline!)
+    assert.ok(ip >= 0.65 && ip <= 0.8 && inline !== c.midCta?.beforeHeading, `${c.slug}: 本文後半の広告の位置 ${ip}`)
+    if (side) assert.ok(headingPosition(blocks, side) >= 0.2 && headingPosition(blocks, side) <= headingPosition(blocks, c.midCta!.beforeHeading) - 0.1, c.slug)
+    const row: string[] = []
+    for (const layout of layouts) {
+      const sel = selectColumnBanners({ ...layout, lineTypes: types! })
+      const placed = Object.entries(sel) as [string, (typeof bannerCreatives)[number]][]
+      assert.equal(new Set(placed.map(([, b]) => b.offerId)).size, placed.length, `${c.slug} ${layout.name}: 同じ案件`)
+      assert.equal(new Set(placed.map(([, b]) => b.id)).size, placed.length, `${c.slug} ${layout.name}: 同じ素材`)
+      for (const [placement, b] of placed) {
+        assert.ok(['column_left', 'column_right', 'column_inline'].includes(placement), placement)
+        assert.ok(b.organicEnabled && bannerPrograms[b.offerId]?.organic === true, `${c.slug}: ${b.id} は無効`)
+        assert.ok(!b.id.startsWith('freemax-') && !b.holdReason, `${c.slug}: 保留・停止中の素材 ${b.id}`)
+        if (types !== 'all') assert.ok(offerLineTypes(b.offerId).some((t) => types!.includes(t)), `${c.slug}: ${b.id} は記事の回線タイプと合わない`)
+        if (placement === 'column_inline') assert.ok(b.width <= layout.contentWidth, `${c.slug} ${layout.name}`)
+        else assert.ok(!layout.mobile && layout.sideGutter >= b.width + 16, `${c.slug} ${layout.name}`)
+      }
+      // 工事ができない住まいの記事に、工事が必要な光回線の広告を出さない
+      if (c.slug === 'rental-no-fiber-construction') assert.ok(placed.every(([, b]) => !offerLineTypes(b.offerId).includes('fiber')), c.slug)
+      row.push(`${layout.name}:${placed.map(([p, b]) => `${p.replace('column_', '')}=${b.id}`).join('+') || '-'}`)
+    }
+    summary.push(`${c.slug} [${types === 'all' ? '全般' : types.join('/')}] ${row.join(' ')}`)
+  }
+  // 電気代など、ネット回線以外の記事には出さない
+  assert.equal(columnAdLineTypes({ category: 'electricity', adLineTypes: ['fiber'] }), null)
+  console.log('固定費見直しコラムのバナー広告: OK')
+  for (const line of summary) console.log('  ' + line)
 }

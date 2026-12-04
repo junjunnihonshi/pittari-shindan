@@ -25,6 +25,8 @@ export const rentalNoFiberConstruction: FixedCostColumn = {
     lead: '工事ができない住まいでも、ネット回線の選択肢はあります。8つの質問で、ホームルーターやモバイルWi-Fiなど、比較したい回線タイプを整理してみませんか？',
     beforeHeading: '工事不要の回線は、部屋の中で電波が届くかが重要',
   },
+  // バナー広告の回線タイプ（2026-12-04 指定）
+  adLineTypes: ['home-router', 'mobile-wifi'],
   sourceSha256: '8bfbdcb3c297d81077aae0cd17dbfec7f771aa52b394f46194072e8c349d59c0',
   body: `新しい部屋が決まり、インターネットも申し込もうとしたところで、管理会社から「個別の光回線工事はできません」と言われた。仕事も動画も家で楽しみたいのに、どうしよう。気に入った部屋なのに、ネット環境だけは思いどおりにならないことがあります。
 

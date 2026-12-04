@@ -25,6 +25,8 @@ export const rentalHikariOutlet: FixedCostColumn = {
     lead: '光回線の工事ができるか分からない方も、工事不要の回線を含めて、自分の住まいに合う選択肢を探してみましょう。',
     beforeHeading: '賃貸なら、管理会社への確認を先に済ませる',
   },
+  // バナー広告の回線タイプ（2026-12-04 指定）
+  adLineTypes: ['fiber'],
   sourceSha256: 'cac07a0cdf977515f662f6f72e415a1ce1b40768693db749201990ca20f70553',
   body: `賃貸の部屋に「光」と書かれたコンセントがある。これなら工事を頼まずにWi-Fiを使えるのではないか、と思う人もいるでしょう。
 
