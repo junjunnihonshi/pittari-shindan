@@ -17,7 +17,10 @@ import { hikariConstructionFeeFree } from './articles/hikariConstructionFeeFree.
 import { homeRouterWindowPlacement } from './articles/homeRouterWindowPlacement.ts'
 import { internetCancellationFeeBalance } from './articles/internetCancellationFeeBalance.ts'
 import { internetSwitchingOrder } from './articles/internetSwitchingOrder.ts'
+import { internetSlowAtNight } from './articles/internetSlowAtNight.ts'
 import { rentalHikariOutlet } from './articles/rentalHikariOutlet.ts'
+import { rentalNoFiberConstruction } from './articles/rentalNoFiberConstruction.ts'
+import { singlePersonTethering } from './articles/singlePersonTethering.ts'
 
 export type FixedCostColumnCategoryId = 'internet' | 'electricity'
 
@@ -107,6 +110,9 @@ export const fixedCostColumns: FixedCostColumn[] = [
   internetSwitchingOrder,
   internetCancellationFeeBalance,
   homeRouterWindowPlacement,
+  singlePersonTethering,
+  rentalNoFiberConstruction,
+  internetSlowAtNight,
 ]
 
 export const fixedCostColumnListPath = '/columns/fixed-cost/'

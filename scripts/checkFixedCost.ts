@@ -465,6 +465,10 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
       // 第4〜6回（fixed-cost-columns-004-006-release-pack の manifest.json の midCta.text）
       'internet-switching-order': '今の回線を解約する前に、次はどんな回線が暮らしに合うのか確認してみませんか？ 8つの質問で、比較したい回線タイプを整理できます。',
       'internet-cancellation-fee-balance': '解約費用が分かったら、次に比べたいのは暮らしに合う回線です。今の契約を残したまま、無料診断で比較候補を絞ってみませんか？',
+      // 第7〜9回（fixed-cost-columns-007-009-release-pack の manifest.json の midCta.text）
+      'single-person-tethering': 'テザリングで足りるか迷っている方へ。通信量だけでなく、家での使い方や工事の可否から、ほかにどんな回線が合いやすいか無料で確認してみませんか？',
+      'rental-no-fiber-construction': '工事ができない住まいでも、ネット回線の選択肢はあります。8つの質問で、ホームルーターやモバイルWi-Fiなど、比較したい回線タイプを整理してみませんか？',
+      'internet-slow-at-night': '夜の通信の不便が続くなら、今の暮らしに合う回線タイプも確認しておきましょう。診断は契約を変更せずに利用できます。乗り換えるかどうかを考える材料にしてください。',
       'home-router-window-placement': '置き場所を変えても通信に不満があるなら、今の使い方に合う回線タイプも確認してみましょう。診断だけなら、現在の契約を変更する必要はありません。',
     }
     assert.equal(c.midCta?.lead, approvedMidCta[c.slug], `${c.slug}: 中間の誘導文`)
