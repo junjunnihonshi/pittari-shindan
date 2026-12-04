@@ -17,7 +17,10 @@ import { hikariConstructionFeeFree } from './articles/hikariConstructionFeeFree.
 import { homeRouterWindowPlacement } from './articles/homeRouterWindowPlacement.ts'
 import { internetCancellationFeeBalance } from './articles/internetCancellationFeeBalance.ts'
 import { internetSwitchingOrder } from './articles/internetSwitchingOrder.ts'
+import { internetCashbackChecklist } from './articles/internetCashbackChecklist.ts'
+import { internetMobileBundleDiscount } from './articles/internetMobileBundleDiscount.ts'
 import { internetSlowAtNight } from './articles/internetSlowAtNight.ts'
+import { internetUnusedOptions } from './articles/internetUnusedOptions.ts'
 import { rentalHikariOutlet } from './articles/rentalHikariOutlet.ts'
 import { rentalNoFiberConstruction } from './articles/rentalNoFiberConstruction.ts'
 import { singlePersonTethering } from './articles/singlePersonTethering.ts'
@@ -113,6 +116,9 @@ export const fixedCostColumns: FixedCostColumn[] = [
   singlePersonTethering,
   rentalNoFiberConstruction,
   internetSlowAtNight,
+  internetUnusedOptions,
+  internetMobileBundleDiscount,
+  internetCashbackChecklist,
 ]
 
 export const fixedCostColumnListPath = '/columns/fixed-cost/'
