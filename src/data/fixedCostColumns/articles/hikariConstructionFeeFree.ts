@@ -19,6 +19,11 @@ export const hikariConstructionFeeFree: FixedCostColumn = {
     height: 853,
   },
   relatedSlugs: ['rental-hikari-outlet', 'apartment-free-internet-slow'],
+  // 本文の中間の診断への誘導（2026-12-04 承認の追記。本文とは別に持つため sourceSha256 の照合対象外）
+  midCta: {
+    lead: '工事費の割引だけで回線を選ぶ前に、まずは自分の暮らしに合う回線タイプを確認してみませんか？ 工事の可否や普段の使い方から、比較する候補を絞ることができます。',
+    beforeHeading: '引っ越しを予定している人は、住む期間で計算する',
+  },
   sourceSha256: '8a4e5f17dd68e4a15b228824d4d410baabfea8409f49222828d06b958d03f0e7',
   body: `「工事費無料」と書いてあったのに、解約するときに工事費が残っていた。光回線を選ぶ際には、こうした負担も考えておく必要があります。
 

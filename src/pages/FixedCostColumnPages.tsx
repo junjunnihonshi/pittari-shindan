@@ -252,6 +252,16 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
           </figure>
         )}
         {blocks.map((b, i) => {
+          const midCta =
+            column.midCta && b.type === 'h2' && b.text === column.midCta.beforeHeading ? (
+              <aside className="fc-midcta" aria-label="診断のご案内">
+                <p className="fc-midcta__lead">{column.midCta.lead}</p>
+                <Link to={category.diagnosisPath} className="fc-midcta__link">
+                  {category.midCtaButton}
+                  <span aria-hidden="true"> →</span>
+                </Link>
+              </aside>
+            ) : null
           const before =
             i === firstH2 && toc.length > 0 ? (
               <nav className="column-toc" aria-label="この記事の目次">
@@ -339,6 +349,7 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
           }
           return (
             <Fragment key={i}>
+              {midCta}
               {before}
               {el}
             </Fragment>

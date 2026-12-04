@@ -7489,3 +7489,55 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 .inet-columns__more a:hover {
   border-color: var(--inet-blue);
 }
+
+/* 固定費見直しコラム：本文の中間の診断への誘導（淡い緑の背景・コンパクト。末尾の CTA とは別） */
+.fc-col .fc-midcta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin: 28px 0;
+  padding: 16px 20px;
+  border: 1px solid #bfe3da;
+  border-radius: 14px;
+  background: #e9f7f3;
+}
+.fc-col .fc-midcta__lead {
+  flex: 1 1 320px;
+  margin: 0 !important;
+  color: var(--fc-ink);
+  font-size: 0.93rem;
+  line-height: 1.75;
+}
+.fc-col .fc-midcta__link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: var(--fc-green);
+  color: #fff !important;
+  font-weight: 800;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.fc-col .fc-midcta__link:hover {
+  background: #05584f;
+}
+@media (max-width: 600px) {
+  .fc-col .fc-midcta {
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  .fc-col .fc-midcta__lead {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .fc-col .fc-midcta__link {
+    width: 100%;
+    white-space: normal;
+  }
+}

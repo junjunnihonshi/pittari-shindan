@@ -68,3 +68,21 @@ export function splitInlineLinks(text: string, siteUrl: string): InlinePart[] {
   if (last < text.length) parts.push(text.slice(last))
   return parts
 }
+
+/** ブロックの文字数（位置の計算用） */
+export function blockTextLength(b: FixedCostBlock): number {
+  if ('items' in b) return b.items.join('').length
+  if ('head' in b) return [...b.head, ...b.rows.flat()].join('').length
+  return b.text.length
+}
+
+/** 見出し（## の文言）が本文全体の何割の位置から始まるか（見つからなければ -1） */
+export function headingPosition(blocks: FixedCostBlock[], heading: string): number {
+  const total = blocks.reduce((s, b) => s + blockTextLength(b), 0)
+  let acc = 0
+  for (const b of blocks) {
+    if (b.type === 'h2' && b.text === heading) return total ? acc / total : -1
+    acc += blockTextLength(b)
+  }
+  return -1
+}

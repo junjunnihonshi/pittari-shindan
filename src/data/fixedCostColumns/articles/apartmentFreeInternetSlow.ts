@@ -21,6 +21,11 @@ export const apartmentFreeInternetSlow: FixedCostColumn = {
   },
   relatedSlugs: ['rental-hikari-outlet', 'hikari-construction-fee-free'],
   relatedColumnSlugs: ['wifi-router-usage'],
+  // 本文の中間の診断への誘導（2026-12-04 承認の追記。本文とは別に持つため sourceSha256 の照合対象外）
+  midCta: {
+    lead: '無料インターネットから別の回線への乗り換えを考えている方は、利用人数や普段の使い方に合った回線タイプを確認してみてください。',
+    beforeHeading: '管理会社に確認したいのは、建物の通信設備',
+  },
   sourceSha256: 'd79dbaec2312fe786e3e4e800493791bab82c27a108ec99d5005e1691edc5952',
   body: `昼間は問題なく使えるのに、帰宅して動画を見始めると何度も止まる。インターネット無料のマンションで、夜の通信速度に困っている人もいるでしょう。
 

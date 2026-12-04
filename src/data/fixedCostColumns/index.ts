@@ -27,6 +27,8 @@ export interface FixedCostColumnCategory {
   ctaTitle: string
   ctaLead: string
   ctaButton: string
+  /** 本文の中間の誘導のリンク文言 */
+  midCtaButton: string
 }
 
 /** カテゴリ。表示順はこの配列の順番 */
@@ -38,6 +40,7 @@ export const fixedCostColumnCategories: FixedCostColumnCategory[] = [
     ctaTitle: '自分に合うネット回線のタイプを確認する',
     ctaLead: '住まいや工事の可否、使い方など8つの質問から、光回線・ホームルーター・モバイルWi-Fiのどれが合いやすいかを無料で診断できます。',
     ctaButton: 'ネット回線診断をはじめる',
+    midCtaButton: '無料でネット回線を診断する',
   },
   {
     id: 'electricity',
@@ -46,6 +49,7 @@ export const fixedCostColumnCategories: FixedCostColumnCategory[] = [
     ctaTitle: '電気代の見直し優先度を確認する',
     ctaLead: '世帯人数や毎月の電気代、在宅時間などの質問から、見直しの優先度と確認したい料金プランのタイプを無料で診断できます。',
     ctaButton: '電気代診断をはじめる',
+    midCtaButton: '無料で電気代を診断する',
   },
 ]
 
@@ -83,6 +87,11 @@ export interface FixedCostColumn {
   relatedColumnSlugs?: string[]
   /** 支給された最終稿（Markdown 全体）の SHA-256。npm run check で「# タイトル」＋本文と照合し、本文を改変していないことを確かめる */
   sourceSha256?: string
+  /**
+   * 本文の中間（全体の40〜60%付近）に出す診断への誘導（任意）。本文は変えず、beforeHeading の見出しの直前に表示する。
+   * lead は承認済みの誘導文。リンク先はカテゴリの診断（自然検索用ページ）
+   */
+  midCta?: { lead: string; beforeHeading: string }
   /** 本文（Markdown。最終稿をそのまま） */
   body: string
 }

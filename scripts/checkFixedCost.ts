@@ -8,6 +8,7 @@ import { bannerCreatives, bannerPrograms, type BannerPlacement } from '../src/da
 import fs from 'node:fs'
 import { fixedCostColumnListMeta, getAllPages } from '../src/config/seo.ts'
 import { getColumnBySlug } from '../src/data/columns/index.ts'
+import { headingPosition, parseFixedCostBody } from '../src/lib/fixedCostColumnBody.ts'
 import { findFixedCostColumnProblems, fixedCostColumnCategories, fixedCostColumnListPath, fixedCostColumns, publishedFixedCostColumns, type FixedCostColumn } from '../src/data/fixedCostColumns/index.ts'
 import { selectBanners, type BannerContext } from '../src/lib/banners.ts'
 import { isOfferEligible } from '../src/engine/internetDiagnosis.ts'
@@ -456,6 +457,16 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
     for (const s of c.relatedSlugs ?? []) assert.ok(publishedFixedCostColumns.some((x) => x.slug === s), `${c.slug}: 関連記事 ${s}`)
     for (const s of c.relatedColumnSlugs ?? []) assert.ok(getColumnBySlug(s), `${c.slug}: 既存コラム ${s}`)
     assert.ok(c.image && fs.existsSync(`public${c.image.src}`), `${c.slug}: 画像`)
+    // 本文の中間の誘導：承認済みの文言そのまま、見出しの直前で全体の40〜60%の位置、誘導先は自然検索用の診断
+    const approvedMidCta: Record<string, string> = {
+      'hikari-construction-fee-free': '工事費の割引だけで回線を選ぶ前に、まずは自分の暮らしに合う回線タイプを確認してみませんか？ 工事の可否や普段の使い方から、比較する候補を絞ることができます。',
+      'rental-hikari-outlet': '光回線の工事ができるか分からない方も、工事不要の回線を含めて、自分の住まいに合う選択肢を探してみましょう。',
+      'apartment-free-internet-slow': '無料インターネットから別の回線への乗り換えを考えている方は、利用人数や普段の使い方に合った回線タイプを確認してみてください。',
+    }
+    assert.equal(c.midCta?.lead, approvedMidCta[c.slug], `${c.slug}: 中間の誘導文`)
+    const pos = headingPosition(parseFixedCostBody(c.body), c.midCta!.beforeHeading)
+    assert.ok(pos >= 0.4 && pos <= 0.6, `${c.slug}: 中間の誘導の位置 ${pos}`)
+    assert.equal(fixedCostColumnCategories.find((g) => g.id === c.category)?.diagnosisPath, '/diagnosis/internet/')
     assert.ok(pages.includes(`${fixedCostColumnListPath}${c.slug}/`), c.slug)
   }
   console.log(`固定費見直しコラム: OK（登録 ${fixedCostColumns.length}本、公開 ${publishedFixedCostColumns.length}本、最終稿との一致 ${publishedFixedCostColumns.length}本、下書きは非公開）`)

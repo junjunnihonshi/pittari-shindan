@@ -20,6 +20,11 @@ export const rentalHikariOutlet: FixedCostColumn = {
     caption: '※設備のイメージです。実際の光コンセントの形や表示とは異なる場合があります。差込口の確認方法は本文をご覧ください。',
   },
   relatedSlugs: ['hikari-construction-fee-free', 'apartment-free-internet-slow'],
+  // 本文の中間の診断への誘導（2026-12-04 承認の追記。本文とは別に持つため sourceSha256 の照合対象外）
+  midCta: {
+    lead: '光回線の工事ができるか分からない方も、工事不要の回線を含めて、自分の住まいに合う選択肢を探してみましょう。',
+    beforeHeading: '賃貸なら、管理会社への確認を先に済ませる',
+  },
   sourceSha256: 'cac07a0cdf977515f662f6f72e415a1ce1b40768693db749201990ca20f70553',
   body: `賃貸の部屋に「光」と書かれたコンセントがある。これなら工事を頼まずにWi-Fiを使えるのではないか、と思う人もいるでしょう。
 
