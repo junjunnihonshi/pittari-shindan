@@ -15,10 +15,9 @@ export const internetCancellationFeeBalance: FixedCostColumn = {
   image: {
     src: '/images/fixed-cost-columns/internet-cancellation-fee-balance.webp',
     alt: '解約に関する費用の明細を確認する人（イメージ）',
-    width: 744,
-    height: 361,
+    width: 740,
+    height: 334,
     caption: '※イメージです。',
-    cropTop: 14,
   },
   relatedSlugs: ['hikari-construction-fee-free', 'internet-switching-order', 'home-router-window-placement'],
   // 本文の中間の診断への誘導（manifest の midCta。本文とは別に持つため sourceSha256 の照合対象外）

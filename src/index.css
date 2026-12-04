@@ -7541,27 +7541,3 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     white-space: normal;
   }
 }
-
-/* 固定費見直しコラム：切り出し画像の上端を隠す表示（画像ファイルは変えない） */
-.fc-col .fc-crop {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: 16px;
-}
-.fc-col .fc-crop img,
-.fc-col .fc-card__thumb.is-cropped img {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  object-fit: cover;
-  border-radius: 0;
-}
-.fc-col .fc-card__thumb.is-cropped {
-  position: relative;
-}
-.fc-col .fc-card__thumb .fc-crop {
-  position: static;
-  border-radius: 0;
-}

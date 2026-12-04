@@ -15,10 +15,9 @@ export const homeRouterWindowPlacement: FixedCostColumn = {
   image: {
     src: '/images/fixed-cost-columns/home-router-window-placement.webp',
     alt: '窓際のホームルーターの様子を確認する人（イメージ）',
-    width: 746,
-    height: 360,
+    width: 743,
+    height: 334,
     caption: '※イメージです。',
-    cropTop: 14,
   },
   relatedSlugs: ['rental-hikari-outlet', 'apartment-free-internet-slow', 'internet-switching-order'],
   relatedColumnSlugs: ['wifi-router-usage'],

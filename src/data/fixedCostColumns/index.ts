@@ -64,8 +64,6 @@ export interface FixedCostColumnImage {
   height: number
   /** 画像の下に出す注記（概念イラストであることの説明など。任意） */
   caption?: string
-  /** 表示するときに上端から隠す高さ（元画像の px）。切り出し画像の上端に残った余計な部分を隠すためだけに使い、画像ファイルは変えない */
-  cropTop?: number
 }
 
 export interface FixedCostColumn {
@@ -171,7 +169,6 @@ export function findFixedCostColumnProblems(list: FixedCostColumn[] = fixedCostC
     if (/\/lp\//.test(body)) problems.push(`${at}: 広告専用LPへのリンクは入れられません`)
     if (c.image) {
       if (!c.image.src.startsWith('/') || !c.image.alt.trim() || !(c.image.width > 0 && c.image.height > 0)) problems.push(`${at}: image の src・alt・幅・高さを確認してください`)
-      else if (c.image.cropTop !== undefined && !(c.image.cropTop > 0 && c.image.cropTop < c.image.height / 10)) problems.push(`${at}: cropTop は画像の高さの1割未満にしてください`)
       else if (fileExists && !fileExists(c.image.src)) problems.push(`${at}: イラスト ${c.image.src} が public/ にありません`)
     }
     for (const s of c.relatedSlugs ?? []) if (!slugs.includes(s)) problems.push(`${at}: relatedSlugs の ${s} がありません`)
