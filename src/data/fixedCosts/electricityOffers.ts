@@ -22,6 +22,8 @@ export type ElectricityOffer = {
   priority: number
   /** 管理用メモ（画面には表示しない） */
   note: string
+  /** 案件カードの表示（任意）：上部ラベル・サブタイトル・タグ・こんな方に・申し込み前に確認 */
+  card?: { label: string; tagline: string; tags: string[]; points: string[]; check: string }
 }
 
 export const electricityOffers: ElectricityOffer[] = [
@@ -36,6 +38,13 @@ export const electricityOffers: ElectricityOffer[] = [
     enabled: true,
     priority: 50,
     note: '全タイプ共通の比較出口。A8 素材 60H7M（テキスト）。',
+    card: {
+      label: '電力プランをまとめて比較',
+      tagline: '複数の電力プランを比較して確認',
+      tags: ['電力比較', '切替手続き', '自宅向け'],
+      points: ['地域や使い方に合う電力プランを確認したい方', '切替手続きをまとめて比較したい方', '料金だけでなく特典や条件も見比べたい方'],
+      check: '対象エリア・料金条件・特典内容',
+    },
   },
   {
     id: 'looop',

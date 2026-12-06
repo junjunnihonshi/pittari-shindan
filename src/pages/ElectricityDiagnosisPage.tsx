@@ -465,13 +465,17 @@ function ElectricityResult({ answers, headingRef, onRestart }: { answers: FixedC
               次
             </span>
             <div>
-              <h4 id="ele-offers-title">あなたの条件で確認したい電力プラン</h4>
-              <p>料金や契約条件は、リンク先で最新情報を確認しましょう。</p>
+              <h4 id="ele-offers-title">比較候補の電力サービス</h4>
+              <p>このタイプ向けの提携先を掲載しています。料金や契約条件、対象エリアはリンク先で最新情報をご確認ください。最適な電力会社を断定するものではありません。</p>
             </div>
           </div>
           <p className="inet-disclosure">
             <span className="inet-pr">PR</span>
-            広告リンクのあるサービスを掲載しています。掲載順はおすすめの順位ではありません。
+            広告リンクのあるサービスを掲載しています。掲載順はおすすめ順ではありません。料金・特典・契約条件は必ずリンク先でご確認ください。
+          </p>
+          <p className="ele-roffers__hint">
+            <Icon name="pin" size={16} />
+            お住まいの地域や電気の使い方で詳細を確認（任意）
           </p>
           <div className={`inet-cards${offers.length === 1 ? ' is-single' : ''}`}>
             {offers.map((o) => (
@@ -520,18 +524,53 @@ function OfferCard({ offer, type }: { offer: ElectricityOffer; type: string }) {
     if ((e.target as Element).closest('.affiliate-ad a'))
       trackEvent('offer_click', { diagnosis_kind: 'electricity', offer_id: offer.id, placement: 'result', result_type: type })
   }
+  const card = offer.card
   return (
     <article className="inet-card ele-card" aria-labelledby={`ele-offer-${offer.id}`} onClickCapture={onClickCapture}>
       <div className="inet-card__head">
-        <span>{offer.kind === 'comparison' ? '複数の電力プランを比較する' : 'あなたの条件で確認したい電力プラン'}</span>
+        <span>{card?.label ?? (offer.kind === 'comparison' ? '複数の電力プランを比較する' : 'あなたの条件で確認したい電力プラン')}</span>
         <span className="inet-pr">PR</span>
       </div>
       <div className="inet-card__body">
-        <h4 id={`ele-offer-${offer.id}`}>{offer.name}</h4>
-        {offer.description && <p className="ele-card__desc">{offer.description}</p>}
+        {card ? (
+          <>
+            {/* ネット回線診断の案件カードと同じ構成：名前・サブタイトル・タグ → こんな方に → 申し込み前に確認 */}
+            <div className="inet-card__top">
+              <figure>
+                <span className="ele-card__art" aria-hidden="true">
+                  <ElectricityIllustration />
+                </span>
+                <figcaption>イメージ</figcaption>
+              </figure>
+              <div>
+                <h4 id={`ele-offer-${offer.id}`}>{offer.name}</h4>
+                <p className="inet-card__tagline">{card.tagline}</p>
+                <ul className="inet-card__chips" aria-label="サービスの種類">
+                  {card.tags.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <ul className="inet-card__points" aria-label="こんな方に合いやすい">
+              {card.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+            <p className="inet-card__check">
+              <b>申し込み前に確認：</b>
+              {card.check}
+            </p>
+          </>
+        ) : (
+          <>
+            <h4 id={`ele-offer-${offer.id}`}>{offer.name}</h4>
+            {offer.description && <p className="ele-card__desc">{offer.description}</p>}
+          </>
+        )}
         <div className="inet-card__action">
           <AffiliateAdHtml html={offer.affiliateHtml} />
-          <p className="inet-card__dest">最新の料金・契約条件はリンク先でご確認ください。</p>
+          <p className="inet-card__dest">{card ? '最新の料金・契約条件・対象エリアはリンク先でご確認ください。' : '最新の料金・契約条件はリンク先でご確認ください。'}</p>
         </div>
       </div>
     </article>

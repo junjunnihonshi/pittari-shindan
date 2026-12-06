@@ -7709,3 +7709,36 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   background: #fff3dc;
   color: #7a3b00;
 }
+
+/* 電気代診断の比較候補：ネット回線診断の案件カード（.inet-card）をそのまま使い、画像枠と補助行だけ足す */
+.inet.ele .ele-card__art {
+  display: block;
+  width: 72px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #fff3dc;
+}
+.inet.ele .ele-card__art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.inet.ele .inet-card__chips li {
+  border-color: #e3c79c;
+}
+.inet.ele .inet-card__check {
+  background: #fff8ec;
+}
+.inet.ele .ele-roffers__hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 14px;
+  padding: 10px 14px;
+  border: 1px dashed #e3c79c;
+  border-radius: 12px;
+  background: #fffaf1;
+  color: var(--inet-muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
