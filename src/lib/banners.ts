@@ -2,6 +2,7 @@ import {
   bannerCreatives,
   bannerPlacements,
   bannerPriority,
+  categoryPlacementSwitch,
   bannerPrograms,
   type BannerCategory,
   type BannerCreative,
@@ -44,6 +45,7 @@ const rank = (c: BannerCreative) => {
 /** ページ区分・素材・案件・掲載場所のスイッチがすべて有効で、条件に合う素材（優先順） */
 export function eligibleBanners(ctx: BannerContext, placement: BannerPlacement): BannerCreative[] {
   if (!bannerPlacements[placement][ctx.page]) return []
+  if (categoryPlacementSwitch[ctx.category]?.[placement] === false) return []
   return bannerCreatives
     .filter((c) => c.category === ctx.category)
     .filter((c) => (ctx.page === 'paid' ? c.paidEnabled : c.organicEnabled))
@@ -140,6 +142,8 @@ export interface ColumnBannerContext {
   mobile: boolean
   /** 記事に関係する回線タイプ（前ほど優先）。'all' はネット回線全般（固定の優先順のまま） */
   lineTypes: ColumnAdLineType[] | 'all'
+  /** 広告のカテゴリ（記事のカテゴリ。未指定はネット回線） */
+  category?: BannerCategory
 }
 
 /**
@@ -149,7 +153,7 @@ export interface ColumnBannerContext {
  */
 export function selectColumnBanners(ctx: ColumnBannerContext): BannerSelection {
   // eligibleBanners はページ区分・素材・案件・掲載場所の有効設定だけを見る（phase は使わない）
-  const base: BannerContext = { category: 'internet', page: 'organic', phase: 'entry', sideGutter: ctx.sideGutter, contentWidth: ctx.contentWidth, mobile: ctx.mobile }
+  const base: BannerContext = { category: ctx.category ?? 'internet', page: 'organic', phase: 'entry', sideGutter: ctx.sideGutter, contentWidth: ctx.contentWidth, mobile: ctx.mobile }
   const typeRank = (offerId: string) => {
     if (ctx.lineTypes === 'all') return 0
     const ranks = offerLineTypes(offerId).map((t) => (ctx.lineTypes as ColumnAdLineType[]).indexOf(t)).filter((i) => i >= 0)

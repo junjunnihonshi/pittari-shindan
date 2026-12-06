@@ -106,6 +106,27 @@ export function ElectricityDiagnosisPage() {
     return () => io.disconnect()
   }, [beforeStart])
 
+  // 診断開始前のバナー：表示後に本文の幅を測って選ぶ（最初の表示・プリレンダリングでは出さない）
+  const [entryWidth, setEntryWidth] = useState(0)
+  useEffect(() => {
+    const measure = () => {
+      const wrap = document.querySelector('.inet-intro .inet-wrap')
+      if (!wrap) return
+      const s = getComputedStyle(wrap)
+      setEntryWidth(Math.floor(wrap.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight)))
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [])
+  const entryBanner = useMemo(
+    () =>
+      entryWidth
+        ? selectBanners({ category: 'electricity', page: 'organic', phase: 'entry', sideGutter: 0, contentWidth: entryWidth, mobile: window.innerWidth <= 767 }).entry_inline
+        : undefined,
+    [entryWidth],
+  )
+
   const answer = (value: string) => setAnswers((prev) => ({ ...prev, [question.id]: value }))
   const restart = () => {
     setAnswers({})
@@ -205,6 +226,9 @@ export function ElectricityDiagnosisPage() {
           <a href="#diagnosis" className="inet-cta inet-intro__cta" onClick={startDiagnosis}>
             無料で診断する<span aria-hidden="true">›</span>
           </a>
+          {beforeStart && entryBanner && (
+            <BannerSlot key={`entry_inline-${entryBanner.id}`} creative={entryBanner} placement="entry_inline" track={trackElectricityBanner} />
+          )}
         </div>
       </section>
 
@@ -473,10 +497,7 @@ function ElectricityResult({ answers, headingRef, onRestart }: { answers: FixedC
             <span className="inet-pr">PR</span>
             広告リンクのあるサービスを掲載しています。掲載順はおすすめ順ではありません。料金・特典・契約条件は必ずリンク先でご確認ください。
           </p>
-          <p className="ele-roffers__hint">
-            <Icon name="pin" size={16} />
-            お住まいの地域や電気の使い方で詳細を確認（任意）
-          </p>
+          <p className="ele-roffers__hint">電力プランを比較するときは、地域や電気の使い方も確認しましょう。</p>
           <div className={`inet-cards${offers.length === 1 ? ' is-single' : ''}`}>
             {offers.map((o) => (
               <OfferCard key={o.id} offer={o} type={type} />

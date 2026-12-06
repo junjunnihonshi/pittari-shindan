@@ -7730,15 +7730,8 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   background: #fff8ec;
 }
 .inet.ele .ele-roffers__hint {
-  display: flex;
-  align-items: center;
-  gap: 6px;
   margin: 10px 0 14px;
-  padding: 10px 14px;
-  border: 1px dashed #e3c79c;
-  border-radius: 12px;
-  background: #fffaf1;
   color: var(--inet-muted);
-  font-size: 0.86rem;
-  font-weight: 700;
+  font-size: 0.88rem;
+  line-height: 1.7;
 }

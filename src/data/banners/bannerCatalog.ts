@@ -382,6 +382,21 @@ export const bannerPrograms: Record<string, { organic: boolean; paid: boolean }>
   enechange: { organic: true, paid: false },
 }
 
+/**
+ * カテゴリごとの掲載場所スイッチ（bannerPlacements に加えて確認する。false の場所にはそのカテゴリの素材を出さない）。
+ * 電気代：診断開始前の枠・電気代コラムの枠は、A8 の追加掲載条件と掲載URL登録の要否を確認できるまで無効。結果下部（result_bottom）は従来どおり
+ */
+export const categoryPlacementSwitch: Partial<Record<BannerCategory, Partial<Record<BannerPlacement, boolean>>>> = {
+  electricity: {
+    entry_inline: false,
+    column_left: false,
+    column_right: false,
+    column_inline: false,
+    column_inline_upper: false,
+    column_bottom: false,
+  },
+}
+
 /** 掲載場所ごとの公開スイッチ */
 export const bannerPlacements: Record<BannerPlacement, { organic: boolean; paid: boolean }> = {
   side_left: { organic: true, paid: true },

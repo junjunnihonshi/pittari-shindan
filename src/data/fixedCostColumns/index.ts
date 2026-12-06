@@ -195,7 +195,12 @@ export function findFixedCostColumnProblems(list: FixedCostColumn[] = fixedCostC
   return problems
 }
 
-/** 記事に出すバナー広告の回線タイプ。広告を出さない記事は null（ネット回線カテゴリ以外） */
+/** 記事に出すバナー広告のカテゴリ（記事のカテゴリと同じ。ネット回線の記事にはネット回線の広告、電気代の記事には電気代の広告） */
+export function columnAdCategory(c: Pick<FixedCostColumn, 'category'>): 'internet' | 'electricity' {
+  return c.category
+}
+
+/** 記事に出すバナー広告の回線タイプ。ネット回線以外の記事は回線タイプで絞らない（null） */
 export function columnAdLineTypes(c: Pick<FixedCostColumn, 'category' | 'adLineTypes'>): FixedCostAdLineType[] | 'all' | null {
   if (c.category !== 'internet') return null
   return c.adLineTypes ?? 'all'

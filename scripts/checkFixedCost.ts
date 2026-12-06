@@ -382,6 +382,14 @@ for (const id of ['gmo-hikari', 'gmo-wimax']) assert.equal(bannerPrograms[id].pa
   }
   // ネット回線の選び方・コラムの選び方には電気代の素材が入らない
   assert.ok(Object.values(selectBanners({ category: 'internet', page: 'organic', phase: 'result', sideGutter: 600, contentWidth: 900, mobile: false })).every((b) => b?.category === 'internet'))
+  // 新しい枠（診断開始前・電気代コラム）は、追加掲載条件・掲載URL登録の確認まで無効。ネット回線の同じ枠は従来どおり
+  for (const mobile of [false, true]) {
+    assert.equal(selectBanners({ category: 'electricity', page: 'organic', phase: 'entry', sideGutter: 0, contentWidth: mobile ? 343 : 900, mobile }).entry_inline, undefined, '電気代の診断開始前の枠が有効')
+    assert.equal(Object.keys(selectColumnBanners({ sideGutter: 600, contentWidth: mobile ? 343 : 724, mobile, lineTypes: 'all', category: 'electricity' })).length, 0, '電気代コラムの枠が有効')
+    assert.ok(selectBanners({ category: 'internet', page: 'organic', phase: 'entry', sideGutter: 0, contentWidth: mobile ? 343 : 900, mobile }).entry_inline?.category === 'internet', 'ネット回線の診断開始前の枠が変わった')
+  }
+  // 電気代コラムにネット回線の広告は出さない／ネット回線コラムに電気代の広告は出さない
+  assert.ok(Object.values(selectColumnBanners({ sideGutter: 600, contentWidth: 724, mobile: false, lineTypes: 'all' })).every((b) => b?.category === 'internet'))
   console.log('エネチェンジ（電気代）: OK（素材4件・テキスト広告1件を原文のまま有効化。電気代の自然検索だけ、広告専用・ネット回線には出さない）')
 }
 

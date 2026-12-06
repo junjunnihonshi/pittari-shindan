@@ -16,6 +16,7 @@ import {
   fixedCostColumnPath,
   getRelatedFixedCostColumns,
   publishedFixedCostColumns,
+  columnAdCategory,
   columnAdLineTypes,
   type FixedCostColumn,
   type FixedCostColumnCategoryId,
@@ -273,12 +274,14 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
   let tableCount = 0
 
   // バナー広告（ネット回線の記事だけ）：本文前半・本文後半・記事下部に1枠ずつ、余白が十分なら左右に1枠ずつ。広告は本文データとは別に、表示後に選ぶ
-  const lineTypes = columnAdLineTypes(column)
+  // 電気代の記事は電気代カテゴリの広告（回線タイプで絞らない）。ネット回線の記事は従来どおり
+  const adCategory = columnAdCategory(column)
+  const lineTypes = adCategory === 'electricity' ? 'all' : columnAdLineTypes(column)
   const adLayout = useColumnAdLayout(lineTypes !== null)
   const anchors = useMemo(() => columnAdAnchors(blocks, column.midCta?.beforeHeading), [column.slug]) // eslint-disable-line react-hooks/exhaustive-deps
   const adKey = adLayout ? `${adLayout.sideGutter}:${adLayout.contentWidth}:${adLayout.mobile}` : ''
   const banners = useMemo(
-    () => (adLayout && lineTypes ? selectColumnBanners({ sideGutter: adLayout.sideGutter, contentWidth: adLayout.contentWidth, mobile: adLayout.mobile, lineTypes }) : {}),
+    () => (adLayout && lineTypes ? selectColumnBanners({ sideGutter: adLayout.sideGutter, contentWidth: adLayout.contentWidth, mobile: adLayout.mobile, lineTypes, category: adCategory }) : {}),
     [adKey, column.slug], // eslint-disable-line react-hooks/exhaustive-deps
   )
   // 計測：既存の banner_impression / banner_click に、ページの種類と記事の slug を付けて送る（診断ページの計測は変えない）
