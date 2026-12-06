@@ -7735,3 +7735,132 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   font-size: 0.88rem;
   line-height: 1.7;
 }
+
+/* ネット回線診断 CRO v3：案件カードの装飾イラスト・誘導文・CTA（同梱 affiliate-cta.css を既存の .inet-card に合わせて移植） */
+.inet-card__top img[src*='/card-'] {
+  object-fit: contain;
+  background: #edf7f2;
+}
+.inet-card__action > p.inet-card__invite {
+  margin: 0 0 8px;
+  color: #983600;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.aff-cta-shell {
+  position: relative;
+  min-width: 0;
+}
+/* 個別の ASP 条件で装飾の許容を確認できたテキスト広告だけ（ctaStyleApprovedOfferIds）。広告 HTML は変えない */
+.aff-cta-shell.aff-style-approved {
+  margin-bottom: 5px;
+}
+.aff-cta-shell.aff-style-approved .affiliate-ad a {
+  width: 100%;
+  min-height: 64px;
+  padding: 13px 44px 13px 36px;
+  border: 1px solid #b54700;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #c14b00, #a63b00);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.5;
+  box-shadow: 0 5px 0 #793000;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+/* 右側の白い円形矢印（装飾） */
+.aff-cta-shell.aff-style-approved .affiliate-ad a::before {
+  content: none;
+}
+.aff-cta-shell.aff-style-approved .affiliate-ad a::after {
+  content: '›';
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 23px;
+  height: 23px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #a63b00;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+  transform: translateY(-50%);
+  transition: none;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .aff-cta-shell.aff-style-approved .affiliate-ad a:hover {
+    background: #993c00;
+    box-shadow: 0 5px 0 #793000;
+    transform: translateY(-1px);
+  }
+  .aff-cta-shell.aff-style-approved .affiliate-ad a:hover::after {
+    right: 10px;
+  }
+}
+.aff-cta-shell.aff-style-approved .affiliate-ad a:active {
+  box-shadow: 0 1px 0 #793000;
+  transform: translateY(3px);
+}
+.aff-cta-shell.aff-style-approved .affiliate-ad a:focus-visible {
+  outline: 3px solid #1769aa;
+  outline-offset: 4px;
+}
+@media (max-width: 375px) {
+  .aff-cta-shell.aff-style-approved .affiliate-ad a {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aff-cta-shell.aff-style-approved .affiliate-ad a {
+    transition: none;
+  }
+  .aff-cta-shell.aff-style-approved .affiliate-ad a:hover,
+  .aff-cta-shell.aff-style-approved .affiliate-ad a:active {
+    transform: none;
+  }
+}
+/* 結果の理由（候補の直前） */
+.inet-rdetails--reasons {
+  margin-bottom: 18px;
+}
+/* 診断前：掲載一覧への補助リンク・回線種別の絞り込み */
+.inet-fv__list {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.88rem;
+}
+.inet-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.inet-filter button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--inet-line);
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.inet-filter button[aria-pressed='true'] {
+  border-color: var(--inet-green);
+  background: var(--inet-green);
+  color: #fff;
+}
+.inet-filter button:focus-visible {
+  outline: 3px solid #1769aa;
+  outline-offset: 2px;
+}

@@ -8,7 +8,7 @@ import { trackEvent } from './analytics.ts'
  * 送るのは診断の種類・結果のタイプID・案件ID・表示位置だけ。回答内容や個人情報は送らない。
  * A8.net のクリックは成果ではない（成果の確認は A8.net のレポートで行う）。
  */
-export type InternetEventName = 'diagnosis_start' | 'diagnosis_complete' | 'offer_click' | 'banner_impression' | 'banner_click'
+export type InternetEventName = 'diagnosis_start' | 'diagnosis_complete' | 'offer_click' | 'banner_impression' | 'banner_click' | 'inpage_nav_click'
 
 export interface InternetEventParams {
   result_type?: string
@@ -18,6 +18,10 @@ export interface InternetEventParams {
   /** バナーの素材（案件キー＋素材ID）と、A8.net の素材ID */
   banner_id?: string
   material_id?: string
+  /** ページ内移動（inpage_nav_click）：service_list（診断前の掲載一覧へ）/ list_filter（回線種別の絞り込み）/ result_offers_sticky（結果後の固定CTA） */
+  nav_id?: 'service_list' | 'list_filter' | 'result_offers_sticky'
+  /** 絞り込みで選んだ回線の種類 */
+  line_kind?: string
 }
 
 export function trackInternet(name: InternetEventName, params: InternetEventParams = {}) {

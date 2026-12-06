@@ -10,6 +10,45 @@ export interface InternetOfferCopy {
   tagline: string
 }
 
+/**
+ * CTA 直上の案件別の誘導文（表示専用）。各案件の既存データ（説明・セット割・対象地域・通信容量）で確認できる範囲の文言だけ
+ */
+export const internetOfferInvite: Record<string, string> = {
+  biglobe: '自宅のネット環境を見直す',
+  'gmo-hikari': '毎月のネット料金を比較',
+  'softbank-air': '自宅で使えるかチェック',
+  'biglobe-wimax': '自分に合う端末をチェック',
+  'gmo-wimax': '工事不要の回線を検討',
+  'au-hikari': 'スマホとのセット割の条件を確認',
+  bbiq: 'お住まいの地域が対象か確認',
+  'softbank-hikari': 'スマホ代も含めて見直す',
+  nifty: '月額料金とセット割の条件を確認',
+  mec: '月額料金と初期費用をチェック',
+  otegaru: '料金と契約期間をチェック',
+  'monster-mobile': '自分に合う通信容量を確認',
+  freemax: '端末の利用条件を確認',
+}
+
+/**
+ * テキスト広告リンクそのものを濃橙のボタンに装飾してよい案件（CSS 装飾の許可は確認済み。個別案件に装飾の禁止条件がないテキスト広告だけ）。
+ * 広告 HTML・文言・計測画像は変えない。画像広告や、個別条件が不明な案件は入れない（従来表示のまま）
+ */
+export const ctaStyleApprovedOfferIds: ReadonlySet<string> = new Set<string>([
+  'biglobe',
+  'gmo-hikari',
+  'gmo-wimax',
+  'softbank-air',
+  'au-hikari',
+  'nifty',
+  'bbiq',
+  'softbank-hikari',
+  'mec',
+  'otegaru',
+  'biglobe-wimax',
+  'monster-mobile',
+  'freemax',
+])
+
 const fiber = { label: '自宅でのネット利用を見直したい方へ' }
 
 export const internetOfferCopy: Record<string, InternetOfferCopy> = {

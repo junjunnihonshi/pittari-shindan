@@ -12,7 +12,7 @@ import {
   type InternetAnswers,
   type InternetDiagnosisType,
 } from '../data/fixedCosts/internetDiagnosis.ts'
-import { internetOfferCopy } from '../data/fixedCosts/internetOfferCopy.ts'
+import { ctaStyleApprovedOfferIds, internetOfferCopy, internetOfferInvite } from '../data/fixedCosts/internetOfferCopy.ts'
 import { internetOffers, paidLpOfferIds, paidLpOffers, type InternetOffer, type OfferConditions } from '../data/fixedCosts/internetOffers.ts'
 import { diagnoseInternet, isOfferCompatible, isOfferEligible, selectExtraOffers, selectInternetOfferGroups } from '../engine/internetDiagnosis.ts'
 import { BANNER_MARGIN, selectBanners, type BannerSelection } from '../lib/banners.ts'
@@ -30,6 +30,12 @@ const lineImage: Record<LineKind, string> = {
   fiber: img('type-fiber.svg'),
   'home-router': img('type-home-router.svg'),
   'mobile-wifi': img('type-mobile-wifi.svg'),
+}
+/** 案件カードの装飾イラスト（回線の種類のイメージ。実機ではない） */
+const cardImage: Record<LineKind, string> = {
+  fiber: img('card-fiber.svg'),
+  'home-router': img('card-home-router.svg'),
+  'mobile-wifi': img('card-mobile-wifi.svg'),
 }
 const resultKind: Record<InternetDiagnosisType, LineKind> = {
   'speed-fiber': 'fiber',
@@ -182,6 +188,28 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
     return () => io.disconnect()
   }, [beforeStart])
 
+  const resultOfferCount = groups.matched.length + groups.alternatives.length
+  const [showResultSticky, setShowResultSticky] = useState(false)
+  useEffect(() => {
+    if (!finished || resultOfferCount === 0 || typeof IntersectionObserver === 'undefined') return
+    const offersEl = document.getElementById('inet-offers')
+    const footer = document.querySelector('.site-footer')
+    const targets = [offersEl, footer].filter((t): t is HTMLElement => !!t)
+    if (!offersEl) return
+    const visible = new Map<Element, boolean>()
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) visible.set(e.target, e.isIntersecting)
+      setShowResultSticky(!targets.some((t) => visible.get(t) !== false))
+    })
+    targets.forEach((t) => io.observe(t))
+    return () => {
+      io.disconnect()
+      setShowResultSticky(false)
+    }
+  }, [finished, resultOfferCount])
+  // 診断前：掲載一覧の回線種別の絞り込み（表示だけ。案件の選定・順番・計測は変えない）
+  const [listFilter, setListFilter] = useState<LineKind | 'all'>('all')
+
   const question = questions[step]
   const answer = (id: string) => {
     if (answeredStep.current === step) return
@@ -303,6 +331,18 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
               無料で自分に合う回線を調べる<span aria-hidden="true">›</span>
             </a>
             <p className="inet-fv__sub">個人情報の入力不要・診断だけでもOK</p>
+            {listedOffers.length > 0 && (
+              <a
+                href="#inet-services"
+                className="inet-textlink inet-fv__list"
+                onClick={(e) => {
+                  jumpTo(e)
+                  trackInternet('inpage_nav_click', { nav_id: 'service_list' })
+                }}
+              >
+                掲載中のサービス一覧を見る<span aria-hidden="true"> ↓</span>
+              </a>
+            )}
           </div>
           <div className="inet-fv__art">
             <p className="inet-fv__art-title">3種類から、暮らしに合う回線を診断</p>
@@ -519,7 +559,7 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
 
       {/* 6. 掲載中のサービス（診断結果に出したものは除く） */}
       {listedOffers.length > 0 && (
-        <section className="inet-section inet-services" aria-labelledby="inet-services-title">
+        <section id="inet-services" className="inet-section inet-services" tabIndex={-1} aria-labelledby="inet-services-title">
           <div className="inet-wrap">
             <h2 id="inet-services-title" className="inet-h2">
               {finished ? 'そのほかの掲載サービス' : '掲載中のネット回線サービス'}
@@ -528,10 +568,37 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
               <span className="inet-pr">PR</span>
               広告リンクのあるサービスを掲載しています。掲載順はおすすめの順位ではありません。どれが合いやすいかは、上の診断で確認できます。画像は回線タイプのイメージで、実際の製品ではありません。
             </p>
+            {!finished && (
+              <div className="inet-filter" role="group" aria-label="回線の種類で絞り込む">
+                {(
+                  [
+                    ['all', 'すべて'],
+                    ['fiber', '光回線'],
+                    ['home-router', 'ホームルーター'],
+                    ['mobile-wifi', 'モバイル回線'],
+                  ] as const
+                ).map(([k, name]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={listFilter === k}
+                    onClick={() => {
+                      if (listFilter === k) return
+                      setListFilter(k)
+                      trackInternet('inpage_nav_click', { nav_id: 'list_filter', line_kind: k })
+                    }}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            )}
             <div className="inet-cards">
-              {listedOffers.map((o) => (
-                <OfferCard key={o.id} offer={o} placement="list" />
-              ))}
+              {listedOffers
+                .filter((o) => finished || listFilter === 'all' || offerKind(o) === listFilter)
+                .map((o) => (
+                  <OfferCard key={o.id} offer={o} placement="list" />
+                ))}
             </div>
           </div>
         </section>
@@ -605,6 +672,21 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
       </section>
 
       {/* 診断を始める前だけ、最初のCTAが画面外に出たときに表示する（スマホのみ。診断への内部リンクで、広告リンクは置かない） */}
+      {finished && resultOfferCount > 0 && (
+        <div className={`inet-sticky${showResultSticky ? ' is-visible' : ''}`} aria-hidden={!showResultSticky}>
+          <a
+            href="#inet-offers"
+            className="inet-cta"
+            tabIndex={showResultSticky ? 0 : -1}
+            onClick={(e) => {
+              jumpTo(e)
+              trackInternet('inpage_nav_click', { nav_id: 'result_offers_sticky', ...(result ? { result_type: result.type } : {}) })
+            }}
+          >
+            あなたに合う候補を見る<span aria-hidden="true">›</span>
+          </a>
+        </div>
+      )}
       {beforeStart && (
         <div className={`inet-sticky${showSticky ? ' is-visible' : ''}`} aria-hidden={!showSticky}>
           <a href="#diagnosis" className="inet-cta" tabIndex={showSticky ? 0 : -1} onClick={startDiagnosis}>
@@ -733,6 +815,18 @@ function InternetResult({ type, reasons, matched, alternatives, extras, conditio
         <img className="inet-rhead__art" src={lineImage[resultKind[type]]} alt="" width="200" height="150" />
       </section>
 
+      <section className="inet-rdetails inet-rdetails--reasons" aria-labelledby="inet-reasons-title">
+        <h4 id="inet-reasons-title">この診断結果になった理由</h4>
+        <ol className="inet-reasons">
+          {reasons.map((r, i) => (
+            <li key={r}>
+              <b aria-hidden="true">{i + 1}</b>
+              {r}
+            </li>
+          ))}
+        </ol>
+      </section>
+
       {offers.length === 0 ? (
         <section className="inet-empty" aria-labelledby="inet-empty-title">
           <img className="inet-empty__art" src={img('guide.svg')} alt="" width="156" height="150" />
@@ -800,16 +894,7 @@ function InternetResult({ type, reasons, matched, alternatives, extras, conditio
         </section>
       )}
 
-      <section className="inet-rdetails" aria-labelledby="inet-reasons-title">
-        <h4 id="inet-reasons-title">この診断結果になった理由</h4>
-        <ol className="inet-reasons">
-          {reasons.map((r, i) => (
-            <li key={r}>
-              <b aria-hidden="true">{i + 1}</b>
-              {r}
-            </li>
-          ))}
-        </ol>
+      <section className="inet-rdetails" aria-labelledby="inet-checks-title">
         <p className="inet-rdetails__desc">{description}</p>
         <h4 id="inet-checks-title">申し込み前に確認したいポイント</h4>
         <ul className="inet-rdetails__checks" aria-labelledby="inet-checks-title">
@@ -888,6 +973,7 @@ function OfferCard({ offer, alternative, placement, type }: OfferCardProps) {
   }
   const id = placement === 'result' ? `offer-${offer.id}` : placement === 'result_extra' ? `extra-${offer.id}` : `listed-${offer.id}`
   const copy = internetOfferCopy[offer.id]
+  const invite = internetOfferInvite[offer.id]
   return (
     <article className="inet-card" id={id} tabIndex={-1} aria-labelledby={`${id}-name`} onClickCapture={onClickCapture}>
       <div className={`inet-card__head${alternative ? ' is-alt' : ''}`}>
@@ -897,7 +983,7 @@ function OfferCard({ offer, alternative, placement, type }: OfferCardProps) {
       <div className="inet-card__body">
         <div className="inet-card__top">
           <figure>
-            <img src={lineImage[offerKind(offer)]} alt="" width="200" height="150" loading="lazy" />
+            <img src={cardImage[offerKind(offer)]} alt="" width="88" height="76" loading="lazy" />
             <figcaption>イメージ</figcaption>
           </figure>
           <div>
@@ -924,7 +1010,10 @@ function OfferCard({ offer, alternative, placement, type }: OfferCardProps) {
           {offer.compare.check}
         </p>
         <div className="inet-card__action">
-          <AffiliateAdHtml html={offer.affiliateHtml} />
+          {invite && <p className="inet-card__invite">{invite}</p>}
+          <div className={`aff-cta-shell${ctaStyleApprovedOfferIds.has(offer.id) ? ' aff-style-approved' : ''}`}>
+            <AffiliateAdHtml html={offer.affiliateHtml} />
+          </div>
           <p className="inet-card__dest">最新の料金・提供エリア・契約条件はリンク先でご確認ください。</p>
           <details className="inet-card__more">
             <summary>サービスの補足説明</summary>
@@ -944,7 +1033,7 @@ function CompareTable({ offers, alternativeIds }: { offers: InternetOffer[]; alt
       <table role="table" aria-labelledby="inet-compare-title">
         <thead role="rowgroup">
           <tr role="row">
-            {['サービス', '回線タイプ', '工事', '主な使い方', '確認したいポイント', '詳細'].map((h) => (
+            {['サービス', '回線タイプ', '工事', '確認したいポイント', '詳細'].map((h) => (
               <th key={h} role="columnheader" scope="col">
                 {h}
               </th>
@@ -963,9 +1052,6 @@ function CompareTable({ offers, alternativeIds }: { offers: InternetOffer[]; alt
               </td>
               <td role="cell" data-label="工事">
                 {o.compare.construction}
-              </td>
-              <td role="cell" data-label="主な使い方">
-                {o.compare.usage}
               </td>
               <td role="cell" data-label={'確認したい\nポイント'}>
                 {o.compare.check}
