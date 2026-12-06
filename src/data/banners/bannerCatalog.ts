@@ -17,6 +17,12 @@ export type BannerPlacement =
   | 'side_left_3'
   | 'side_right_3'
   | 'entry_inline'
+  // ネット回線診断の診断前：ファーストビュー直下（PC 最大3・スマホ最大2）と、診断説明の後（PC 最大2・スマホ最大1）
+  | 'entry_fv_1'
+  | 'entry_fv_2'
+  | 'entry_fv_3'
+  | 'entry_intro_1'
+  | 'entry_intro_2'
   | 'body_inline'
   | 'body_inline_2'
   | 'result_bottom'
@@ -389,6 +395,11 @@ export const bannerPrograms: Record<string, { organic: boolean; paid: boolean }>
 export const categoryPlacementSwitch: Partial<Record<BannerCategory, Partial<Record<BannerPlacement, boolean>>>> = {
   electricity: {
     entry_inline: false,
+    entry_fv_1: false,
+    entry_fv_2: false,
+    entry_fv_3: false,
+    entry_intro_1: false,
+    entry_intro_2: false,
     column_left: false,
     column_right: false,
     column_inline: false,
@@ -406,6 +417,12 @@ export const bannerPlacements: Record<BannerPlacement, { organic: boolean; paid:
   side_left_3: { organic: true, paid: true },
   side_right_3: { organic: true, paid: true },
   entry_inline: { organic: true, paid: true },
+  // 素材ごとの許可（organicEnabled / paidEnabled・案件の許可）が先に効く。広告専用ページは許可済み素材がある場合だけ出る
+  entry_fv_1: { organic: true, paid: true },
+  entry_fv_2: { organic: true, paid: true },
+  entry_fv_3: { organic: true, paid: true },
+  entry_intro_1: { organic: true, paid: true },
+  entry_intro_2: { organic: true, paid: true },
   body_inline: { organic: true, paid: true },
   body_inline_2: { organic: true, paid: true },
   result_bottom: { organic: true, paid: true },

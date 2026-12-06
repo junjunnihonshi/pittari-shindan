@@ -123,6 +123,70 @@ export function selectBanners(ctx: BannerContext): BannerSelection {
   return selection
 }
 
+/** 診断前の追加枠（FV直下・診断説明後）の並びの間隔と、PR 表記の高さ（px） */
+export const ENTRY_ROW_GAP = 16
+const ENTRY_ROW_LABEL = 24
+/** 追加枠で使う素材サイズ（優先順）。縦長の大型素材は画面を占めすぎるため使わない */
+const entryRowSizes: [number, number][] = [
+  [300, 250],
+  [468, 60],
+  [234, 60],
+  [120, 120],
+]
+export interface EntryRows {
+  fv: BannerCreative[]
+  intro: BannerCreative[]
+}
+/**
+ * ネット回線診断の診断前に足すバナー（FV直下：PC 最大3・スマホ最大2、診断説明後：PC 最大2・スマホ最大1）。
+ * - 既存の枠（selectBanners）で使った素材は使わない（同じ素材はページ内で1回だけ）。同じ並びに同じ案件は置かない
+ * - 光回線・ホームルーター・モバイル回線が偏らないよう、まだ少ない回線タイプの素材から選ぶ（同じ条件なら大きい素材・既存の優先順）
+ * - 並びの広告の面積は画面の面積の35%以下。並びの高さは rowHeight（FV直下は最初の HTML で確保した高さ。PR 表記を含む）以内。
+ *   PC は横並び、スマホは縦に積む。本文の幅に収まる素材だけ（縮小しない）
+ */
+export function selectEntryRows(
+  ctx: BannerContext & { viewportWidth: number; viewportHeight: number },
+  takenIds: readonly string[],
+  introMax: number,
+  rowHeight: number,
+): EntryRows {
+  const rows: EntryRows = { fv: [], intro: [] }
+  if (ctx.phase !== 'entry' || ctx.category !== 'internet') return rows
+  const areaBudget = ctx.viewportWidth * ctx.viewportHeight * 0.35
+  const used = new Set(takenIds)
+  const sizeIndex = (c: BannerCreative) => entryRowSizes.findIndex(([w, h]) => c.width === w && c.height === h)
+  const pool = eligibleBanners(ctx, 'entry_fv_1').filter((c) => sizeIndex(c) >= 0)
+  const typeCount: Record<ColumnAdLineType, number> = { fiber: 0, 'home-router': 0, 'mobile-wifi': 0 }
+  const typeScore = (c: BannerCreative) => {
+    const types = offerLineTypes(c.offerId)
+    return types.length ? Math.min(...types.map((t) => typeCount[t])) : Number.MAX_SAFE_INTEGER
+  }
+  const fill = (max: number) => {
+    const row: BannerCreative[] = []
+    const fits = (c: BannerCreative) => {
+      if (row.some((r) => r.offerId === c.offerId)) return false
+      const items = [...row, c]
+      const gaps = ENTRY_ROW_GAP * (items.length - 1)
+      if (items.reduce((s, x) => s + x.width * x.height, 0) > areaBudget) return false
+      if (ctx.mobile) return c.width <= ctx.contentWidth && items.reduce((s, x) => s + x.height + ENTRY_ROW_LABEL, 0) + gaps <= rowHeight
+      return items.reduce((s, x) => s + x.width, 0) + gaps <= ctx.contentWidth && Math.max(...items.map((x) => x.height)) + ENTRY_ROW_LABEL <= rowHeight
+    }
+    while (row.length < max) {
+      const pick = pool
+        .filter((c) => !used.has(c.id) && fits(c))
+        .sort((a, b) => typeScore(a) - typeScore(b) || sizeIndex(a) - sizeIndex(b))[0]
+      if (!pick) break
+      row.push(pick)
+      used.add(pick.id)
+      for (const t of offerLineTypes(pick.offerId)) typeCount[t]++
+    }
+    return row
+  }
+  rows.fv = fill(ctx.mobile ? 2 : 3)
+  rows.intro = fill(Math.max(0, introMax))
+  return rows
+}
+
 /** 固定費見直しコラムの広告で扱う回線タイプ */
 export type ColumnAdLineType = 'fiber' | 'home-router' | 'mobile-wifi'
 

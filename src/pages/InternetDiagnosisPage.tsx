@@ -15,8 +15,8 @@ import {
 import { ctaStyleApprovedOfferIds, internetOfferCopy, internetOfferInvite } from '../data/fixedCosts/internetOfferCopy.ts'
 import { internetOffers, paidLpOfferIds, paidLpOffers, type InternetOffer, type OfferConditions } from '../data/fixedCosts/internetOffers.ts'
 import { diagnoseInternet, isOfferCompatible, isOfferEligible, selectExtraOffers, selectInternetOfferGroups } from '../engine/internetDiagnosis.ts'
-import { BANNER_MARGIN, selectBanners, type BannerSelection } from '../lib/banners.ts'
-import type { BannerPlacement } from '../data/banners/bannerCatalog.ts'
+import { BANNER_MARGIN, selectBanners, type BannerSelection, selectEntryRows } from '../lib/banners.ts'
+import type { BannerCreative, BannerPlacement } from '../data/banners/bannerCatalog.ts'
 import { trackInternet } from '../lib/internetEvents.ts'
 import { useSeo } from '../lib/seo.ts'
 import { FixedCostColumnCard } from './FixedCostColumnPages.tsx'
@@ -270,6 +270,55 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
           : undefined,
     })
   }, [bannerPhase, layout, paid, resultOfferKey, answers, conditions])
+  // 診断前の追加枠（FV直下・診断説明後）：既存の枠で使っていない素材から。診断説明後は、診断開始CTA下の枠（entry_inline）と合わせて上限まで
+  const entryRows = useMemo(
+    () =>
+      bannerPhase === 'entry' && layout
+        ? selectEntryRows(
+            {
+              category: 'internet',
+              page: paid ? 'paid' : 'organic',
+              phase: 'entry',
+              sideGutter: layout.sideGutter,
+              contentWidth: layout.contentWidth,
+              mobile: layout.mobile,
+              allowOfferIds: paid ? paidLpOfferIds : undefined,
+              viewportWidth: document.documentElement.clientWidth,
+              viewportHeight: window.innerHeight,
+            },
+            Object.values(banners).map((c) => c!.id),
+            (layout.mobile ? 1 : 2) - (banners.entry_inline ? 1 : 0),
+            entryRowHeight(),
+          )
+        : { fv: [], intro: [] },
+    [bannerPhase, layout, paid, banners],
+  )
+  const entryRowKey = [...entryRows.fv, ...entryRows.intro].map((c) => c.id).join()
+  const [adRowVisible, setAdRowVisible] = useState(false)
+  useEffect(() => {
+    if (!entryRowKey || typeof IntersectionObserver === 'undefined') return
+    const visible = new Map<Element, boolean>()
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) visible.set(e.target, e.isIntersecting)
+      setAdRowVisible([...visible.values()].some(Boolean))
+    })
+    document.querySelectorAll('.inet-adrow').forEach((el) => io.observe(el))
+    return () => {
+      io.disconnect()
+      setAdRowVisible(false)
+    }
+  }, [entryRowKey])
+  const entrySticky = showSticky && !adRowVisible
+  // FV直下の枠は、診断前の自然検索ページでは最初の HTML から高さを確保しておく（後から広告が入っても下の内容を動かさない）
+  const entryRow = (row: BannerCreative[], name: 'fv' | 'intro') =>
+    (row.length > 0 || (name === 'fv' && !paid && bannerPhase === 'entry')) && (
+      <div className={`inet-wrap inet-adrow inet-adrow--${name}`}>
+        {row.map((c, i) => {
+          const placement = `entry_${name}_${i + 1}` as BannerPlacement
+          return <BannerSlot key={`${placement}-${c.id}`} creative={c} placement={placement} track={trackBanner} />
+        })}
+      </div>
+    )
   // 左右の余白の枠（group 1：入口の説明 / 結果、2：比較表、3：よくある質問）
   const sides = (group: '' | '_2' | '_3') =>
     layout &&
@@ -359,6 +408,7 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
           </div>
         </div>
       </section>
+      {entryRow(entryRows.fv, 'fv')}
 
       {/* 2. よくある悩みと診断の流れ → 再CTA */}
       <section className="inet-section inet-intro" aria-labelledby="inet-troubles-title">
@@ -408,6 +458,7 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
         </div>
         {bannerPhase === 'entry' && sides('')}
       </section>
+      {entryRow(entryRows.intro, 'intro')}
 
       {/* 3. 質問と診断結果 */}
       <section id="diagnosis" className={`inet-diagnosis${finished ? ' is-result' : ''}`} tabIndex={-1} aria-labelledby="inet-diagnosis-title">
@@ -688,8 +739,8 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
         </div>
       )}
       {beforeStart && (
-        <div className={`inet-sticky${showSticky ? ' is-visible' : ''}`} aria-hidden={!showSticky}>
-          <a href="#diagnosis" className="inet-cta" tabIndex={showSticky ? 0 : -1} onClick={startDiagnosis}>
+        <div className={`inet-sticky${entrySticky ? ' is-visible' : ''}`} aria-hidden={!entrySticky}>
+          <a href="#diagnosis" className="inet-cta" tabIndex={entrySticky ? 0 : -1} onClick={startDiagnosis}>
             無料診断を始める<span aria-hidden="true">›</span>
           </a>
         </div>
@@ -716,6 +767,14 @@ interface BannerLayout {
  * バナーを置ける余白を実測する（本文の幅は変えない）。最初の表示（プリレンダリング）ではバナーを出さず、
  * 表示後に測る。画面幅が変わっても、値が変わらなければ再描画しない
  */
+/** FV直下の枠で確保した高さ（CSS の min-height から上下の余白を除いたもの）。並びの広告はこの高さに収める */
+function entryRowHeight(): number {
+  const el = document.querySelector('.inet-adrow--fv')
+  if (!el) return 0
+  const s = getComputedStyle(el)
+  return parseFloat(s.minHeight) - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom)
+}
+
 function useBannerLayout(phase: 'entry' | 'result' | null): BannerLayout | null {
   const [layout, setLayout] = useState<BannerLayout | null>(null)
   useEffect(() => {

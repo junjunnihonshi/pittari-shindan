@@ -7864,3 +7864,32 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   outline: 3px solid #1769aa;
   outline-offset: 2px;
 }
+
+/* ネット回線診断 CRO V4：診断前の追加バナー（FV直下・診断説明後）。PC は横並び、スマホは縦に積む。素材は縮小しない */
+.inet-adrow {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  padding-top: 20px;
+  padding-bottom: 4px;
+}
+.inet-adrow > .ad-banner {
+  margin: 0;
+}
+@media (max-width: 767px) {
+  .inet-adrow {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+/* FV直下：300×250（＋PR 表記）が入る高さを最初から確保する。本文が 300px 未満の狭い画面は小さい素材の高さ */
+.inet-adrow--fv {
+  box-sizing: border-box;
+  min-height: 298px;
+}
+@media (max-width: 331px) {
+  .inet-adrow--fv {
+    min-height: 208px;
+  }
+}
