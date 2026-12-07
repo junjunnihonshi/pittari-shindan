@@ -309,9 +309,9 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
     }
   }, [entryRowKey])
   const entrySticky = showSticky && !adRowVisible
-  // FV直下の枠は、診断前の自然検索ページでは最初の HTML から高さを確保しておく（後から広告が入っても下の内容を動かさない）
+  // FV直下の枠は、診断前は最初の HTML から高さを確保しておく（後から広告が入っても下の内容を動かさない）
   const entryRow = (row: BannerCreative[], name: 'fv' | 'intro') =>
-    (row.length > 0 || (name === 'fv' && !paid && bannerPhase === 'entry')) && (
+    (row.length > 0 || (name === 'fv' && bannerPhase === 'entry')) && (
       <div className={`inet-wrap inet-adrow inet-adrow--${name}`}>
         {row.map((c, i) => {
           const placement = `entry_${name}_${i + 1}` as BannerPlacement

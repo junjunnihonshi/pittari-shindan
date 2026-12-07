@@ -69,7 +69,7 @@ export const bannerCreatives: BannerCreative[] = [
 <img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIGAZ+1SBLE+B4+2NAN35" alt="">`,
     organicEnabled: true,
     // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
-    paidEnabled: false,
+    paidEnabled: true,
   },
   {
     id: 'biglobe-hikari-018',
@@ -84,7 +84,7 @@ export const bannerCreatives: BannerCreative[] = [
 <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIGAZ+1SBLE+B4+2ND7OH" alt="">`,
     organicEnabled: true,
     // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
-    paidEnabled: false,
+    paidEnabled: true,
   },
   {
     id: 'biglobe-wimax-024',
@@ -99,7 +99,7 @@ export const bannerCreatives: BannerCreative[] = [
 <img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIH3G+18NJ5E+B4+2BHTVL" alt="">`,
     organicEnabled: true,
     // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
-    paidEnabled: false,
+    paidEnabled: true,
   },
   {
     id: 'biglobe-wimax-074',
@@ -114,7 +114,7 @@ export const bannerCreatives: BannerCreative[] = [
 <img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIH3G+18NJ5E+B4+2BSJOH" alt="">`,
     organicEnabled: true,
     // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
-    paidEnabled: false,
+    paidEnabled: true,
   },
   {
     id: 'au-next-004',
@@ -161,7 +161,7 @@ export const bannerCreatives: BannerCreative[] = [
 <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIH3G+2Z61O2+4SHG+5ZMCH" alt="">`,
     organicEnabled: true,
     // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
-    paidEnabled: false,
+    paidEnabled: true,
   },
   {
     id: 'softbank-air-008',
@@ -176,7 +176,7 @@ export const bannerCreatives: BannerCreative[] = [
 <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIGAZ+28YZ1U+3NMM+HWPVL" alt="">`,
     organicEnabled: true,
     // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
-    paidEnabled: false,
+    paidEnabled: true,
   },
   {
     id: 'gmo-hikari-032',
@@ -270,7 +270,7 @@ export const bannerCreatives: BannerCreative[] = [
 <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIGAZ+1SBLE+B4+2NA7NL" alt="">`,
     organicEnabled: true,
     // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
-    paidEnabled: false,
+    paidEnabled: true,
   },
   {
     id: 'softbank-air-004',
@@ -285,7 +285,7 @@ export const bannerCreatives: BannerCreative[] = [
 <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIGAZ+28YZ1U+3NMM+HVV0H" alt="">`,
     organicEnabled: true,
     // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
-    paidEnabled: false,
+    paidEnabled: true,
   },
   {
     id: 'softbank-air-009',
@@ -300,7 +300,7 @@ export const bannerCreatives: BannerCreative[] = [
 <img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIGAZ+28YZ1U+3NMM+HWXLD" alt="">`,
     organicEnabled: true,
     // 有料広告からの流入（/lp/internet/）でのバナー掲載条件は未確認のため、すべて無効
-    paidEnabled: false,
+    paidEnabled: true,
   },
   // 電気代診断（自然検索）用：エネチェンジ（A8 プログラム s00000020286001）。成果条件・否認条件は 2026-12-05 に確認済み（新規個人・WEB申込後45日以内の切替完了が成果対象。法人・クーポン利用・外部サイト申込・キャンセルは対象外。本人申込・ポイントサイト・リスティングは不可）。掲載は電気代診断の自然検索向けの結果・バナー枠だけ
   {
@@ -374,11 +374,12 @@ export const bannerCreatives: BannerCreative[] = [
 
 /** 案件ごとの公開スイッチ（素材が有効でも、ここが false なら出さない） */
 export const bannerPrograms: Record<string, { organic: boolean; paid: boolean }> = {
-  biglobe: { organic: true, paid: false },
-  'biglobe-wimax': { organic: true, paid: false },
+  biglobe: { organic: true, paid: true },
+  'biglobe-wimax': { organic: true, paid: true },
   'au-hikari': { organic: false, paid: false },
-  otegaru: { organic: true, paid: false },
-  'softbank-air': { organic: true, paid: false },
+  otegaru: { organic: true, paid: true },
+  'softbank-air': { organic: true, paid: true },
+  // 広告専用LP：バナー掲載の許可（2026-12-07 確認）。出すのは診断前の枠（FV直下・診断説明後）だけ
   // GMO の2案件は有料広告からの流入専用ページに出さない（リスティング広告 NG）
   'gmo-hikari': { organic: false, paid: false },
   'gmo-wimax': { organic: true, paid: false },
@@ -410,23 +411,23 @@ export const categoryPlacementSwitch: Partial<Record<BannerCategory, Partial<Rec
 
 /** 掲載場所ごとの公開スイッチ */
 export const bannerPlacements: Record<BannerPlacement, { organic: boolean; paid: boolean }> = {
-  side_left: { organic: true, paid: true },
-  side_right: { organic: true, paid: true },
-  side_left_2: { organic: true, paid: true },
-  side_right_2: { organic: true, paid: true },
-  side_left_3: { organic: true, paid: true },
-  side_right_3: { organic: true, paid: true },
-  entry_inline: { organic: true, paid: true },
+  side_left: { organic: true, paid: false },
+  side_right: { organic: true, paid: false },
+  side_left_2: { organic: true, paid: false },
+  side_right_2: { organic: true, paid: false },
+  side_left_3: { organic: true, paid: false },
+  side_right_3: { organic: true, paid: false },
+  entry_inline: { organic: true, paid: false },
   // 素材ごとの許可（organicEnabled / paidEnabled・案件の許可）が先に効く。広告専用ページは許可済み素材がある場合だけ出る
   entry_fv_1: { organic: true, paid: true },
   entry_fv_2: { organic: true, paid: true },
   entry_fv_3: { organic: true, paid: true },
   entry_intro_1: { organic: true, paid: true },
   entry_intro_2: { organic: true, paid: true },
-  body_inline: { organic: true, paid: true },
-  body_inline_2: { organic: true, paid: true },
-  result_bottom: { organic: true, paid: true },
-  result_bottom_2: { organic: true, paid: true },
+  body_inline: { organic: true, paid: false },
+  body_inline_2: { organic: true, paid: false },
+  result_bottom: { organic: true, paid: false },
+  result_bottom_2: { organic: true, paid: false },
   column_left: { organic: true, paid: false },
   column_right: { organic: true, paid: false },
   column_inline: { organic: true, paid: false },
