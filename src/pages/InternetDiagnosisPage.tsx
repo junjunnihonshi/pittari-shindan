@@ -61,6 +61,12 @@ const lineTypes: { name: string; kind: LineKind; hint: string }[] = [
   { name: 'ホームルーター', kind: 'home-router', hint: '工事は原則不要' },
   { name: 'モバイルWi-Fi', kind: 'mobile-wifi', hint: '外出先でも' },
 ]
+/** 広告専用LPの hero：回線タイプ別に掲載一覧を比較するリンクの補足（既存の分類 offerKind で絞り込む） */
+const compareHints: Record<LineKind, string> = {
+  fiber: '自宅の通信環境を重視したい',
+  'home-router': '回線工事を避けたい',
+  'mobile-wifi': '外出先でも利用したい',
+}
 const lineRows: { label: string; cells: { mark?: string; text: string; good?: boolean }[] }[] = [
   {
     label: '通信の安定性',
@@ -209,6 +215,14 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
   }, [finished, resultOfferCount])
   // 診断前：掲載一覧の回線種別の絞り込み（表示だけ。案件の選定・順番・計測は変えない）
   const [listFilter, setListFilter] = useState<LineKind | 'all'>('all')
+
+  // 広告専用LPの hero：回線タイプ別リンク。既存の絞り込みを選んだ状態で掲載一覧へ移動する（計測は1操作1件。絞り込みボタンの計測は送らない）
+  const compareType = (e: MouseEvent<HTMLAnchorElement>, kind: LineKind) => {
+    setListFilter(kind)
+    jumpTo(e)
+    requestAnimationFrame(() => document.getElementById('inet-services')?.focus({ preventScroll: true }))
+    trackInternet('inpage_nav_click', { nav_id: 'hero_type_compare', line_kind: kind })
+  }
 
   const question = questions[step]
   const answer = (id: string) => {
@@ -361,21 +375,44 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
         <div className="inet-wrap inet-fv__inner">
           <div className="inet-fv__copy">
             <p className="inet-fv__brand">ネット回線ピッタリ診断</p>
-            <p className="inet-fv__eyebrow">ネット回線選びで迷っている方へ</p>
-            <h1 id="inet-title">
-              <span className="phrase">あなたの暮らしに合う</span>
-              <em className="phrase">ネット回線はどれ？</em>
-            </h1>
-            <p className="inet-fv__lead">
-              光回線・ホームルーター・モバイルWi-Fi。8つの質問で、
-              <span className="phrase">使い方に合いやすい回線と</span>
-              <span className="phrase">確認したいサービスがわかります。</span>
-            </p>
-            <ul className="inet-chips" aria-label="この診断の特徴">
-              <li>完全無料</li>
-              <li>登録不要</li>
-              <li>約1分</li>
-            </ul>
+            {paid ? (
+              <>
+                {/* 広告専用LPだけの hero（自然検索のページは従来どおり） */}
+                <p className="inet-fv__eyebrow">ネット料金・通信速度・工事のことでお悩みの方へ</p>
+                <h1 id="inet-title">
+                  <span className="phrase">あなたに合うネット回線を</span>
+                  <em className="phrase">約1分で診断</em>
+                </h1>
+                <p className="inet-fv__lead">
+                  光回線・ホームルーター・モバイルWi-Fi。8つの質問で、
+                  <span className="phrase">暮らしに合いやすい回線タイプと</span>
+                  <span className="phrase">サービス候補がわかります。</span>
+                </p>
+                <ul className="inet-chips" aria-label="この診断の特徴">
+                  <li>完全無料</li>
+                  <li>登録不要</li>
+                  <li>8問だけ</li>
+                </ul>
+              </>
+            ) : (
+              <>
+                <p className="inet-fv__eyebrow">ネット回線選びで迷っている方へ</p>
+                <h1 id="inet-title">
+                  <span className="phrase">あなたの暮らしに合う</span>
+                  <em className="phrase">ネット回線はどれ？</em>
+                </h1>
+                <p className="inet-fv__lead">
+                  光回線・ホームルーター・モバイルWi-Fi。8つの質問で、
+                  <span className="phrase">使い方に合いやすい回線と</span>
+                  <span className="phrase">確認したいサービスがわかります。</span>
+                </p>
+                <ul className="inet-chips" aria-label="この診断の特徴">
+                  <li>完全無料</li>
+                  <li>登録不要</li>
+                  <li>約1分</li>
+                </ul>
+              </>
+            )}
             <a ref={heroCtaRef} href="#diagnosis" className="inet-cta inet-fv__cta" onClick={startDiagnosis}>
               無料で自分に合う回線を調べる<span aria-hidden="true">›</span>
             </a>
@@ -393,6 +430,30 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
               </a>
             )}
           </div>
+          {paid ? (
+            // 広告専用LP：回線タイプが決まっている方向けに、掲載一覧（既存の絞り込み）へのリンク。診断開始CTAが主役
+            <nav className="inet-v5nav" aria-labelledby="inet-v5nav-title">
+              <p id="inet-v5nav-title" className="inet-v5nav__title">
+                回線タイプが決まっている方へ
+              </p>
+              <p className="inet-v5nav__sub">診断せずに掲載サービスを比較できます。</p>
+              <div className="inet-v5nav__list">
+                {lineTypes.map((t) => (
+                  <a key={t.kind} href="#inet-services" className="inet-v5nav__choice" onClick={(e) => compareType(e, t.kind)}>
+                    <img src={cardImage[t.kind]} alt="" width="48" height="48" />
+                    <span>
+                      <strong>{t.name}を比較する</strong>
+                      <small>{compareHints[t.kind]}</small>
+                    </span>
+                    <span className="inet-v5nav__chevron" aria-hidden="true">
+                      ›
+                    </span>
+                  </a>
+                ))}
+              </div>
+              <p className="inet-v5nav__note">イラストは回線タイプのイメージです。</p>
+            </nav>
+          ) : (
           <div className="inet-fv__art">
             <p className="inet-fv__art-title">3種類から、暮らしに合う回線を診断</p>
             <ul>
@@ -406,6 +467,7 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
             </ul>
             <p className="inet-fv__art-note">回線タイプのイメージ（実際の製品ではありません）</p>
           </div>
+          )}
         </div>
       </section>
       {entryRow(entryRows.fv, 'fv')}

@@ -7893,3 +7893,108 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
     min-height: 208px;
   }
 }
+
+/* ネット回線 CRO V5：広告専用LPの hero の回線タイプ別リンク（同梱 lp-v5.css を既存 hero に合わせて移植。広告 HTML には当てない） */
+.inet-v5nav {
+  align-self: center;
+  padding: 16px;
+  border: 1px solid #d2e3da;
+  border-radius: 20px;
+  background: #fff;
+  color: #173e32;
+}
+.inet-v5nav__title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.inet-v5nav__sub {
+  margin: 0 0 12px;
+  color: #465f56;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.inet-v5nav__list {
+  display: grid;
+  gap: 8px;
+}
+.inet-v5nav__choice {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 11px;
+  border: 1px solid #d2e3da;
+  border-radius: 12px;
+  background: #fff;
+  color: #173e32;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    border-color 150ms,
+    background 150ms;
+}
+.inet-v5nav__choice:hover {
+  border-color: #17634e;
+  background: #eaf6ef;
+  color: #173e32;
+}
+.inet-v5nav__choice:focus-visible {
+  outline: 3px solid #17634e;
+  outline-offset: 3px;
+}
+.inet-v5nav__choice img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.inet-v5nav__choice strong {
+  display: block;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+.inet-v5nav__choice small {
+  display: block;
+  margin-top: 2px;
+  color: #465f56;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+.inet-v5nav__chevron {
+  justify-self: end;
+  color: #17634e;
+  font-size: 22px;
+  font-weight: 800;
+}
+.inet-v5nav__note {
+  margin: 8px 0 0;
+  color: #465f56;
+  font-size: 0.75rem;
+  text-align: center;
+}
+#inet-services {
+  scroll-margin-top: 80px;
+}
+@media (max-width: 767px) {
+  .inet-v5nav {
+    padding: 12px;
+  }
+  .inet-v5nav__choice {
+    min-height: 52px;
+    padding: 6px 10px;
+  }
+  .inet-v5nav__choice img {
+    width: 40px;
+    height: 40px;
+  }
+  .inet-v5nav__choice {
+    grid-template-columns: 40px minmax(0, 1fr) 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inet-v5nav__choice {
+    transition: none;
+  }
+}

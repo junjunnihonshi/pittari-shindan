@@ -18,8 +18,8 @@ export interface InternetEventParams {
   /** バナーの素材（案件キー＋素材ID）と、A8.net の素材ID */
   banner_id?: string
   material_id?: string
-  /** ページ内移動（inpage_nav_click）：service_list（診断前の掲載一覧へ）/ list_filter（回線種別の絞り込み）/ result_offers_sticky（結果後の固定CTA） */
-  nav_id?: 'service_list' | 'list_filter' | 'result_offers_sticky'
+  /** ページ内移動（inpage_nav_click）：service_list（診断前の掲載一覧へ）/ list_filter（回線種別の絞り込み）/ result_offers_sticky（結果後の固定CTA）/ hero_type_compare（広告専用LPの hero の回線タイプ別リンク） */
+  nav_id?: 'service_list' | 'list_filter' | 'result_offers_sticky' | 'hero_type_compare'
   /** 絞り込みで選んだ回線の種類 */
   line_kind?: string
 }
