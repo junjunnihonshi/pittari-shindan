@@ -77,11 +77,11 @@ export function blockTextLength(b: FixedCostBlock): number {
 }
 
 /** 見出し（## の文言）が本文全体の何割の位置から始まるか（見つからなければ -1） */
-export function headingPosition(blocks: FixedCostBlock[], heading: string): number {
+export function headingPosition(blocks: FixedCostBlock[], heading: string, level: 2 | 3 = 2): number {
   const total = blocks.reduce((s, b) => s + blockTextLength(b), 0)
   let acc = 0
   for (const b of blocks) {
-    if (b.type === 'h2' && b.text === heading) return total ? acc / total : -1
+    if (b.type === (level === 3 ? 'h3' : 'h2') && b.text === heading) return total ? acc / total : -1
     acc += blockTextLength(b)
   }
   return -1

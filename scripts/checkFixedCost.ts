@@ -495,6 +495,7 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
     for (const s of c.relatedSlugs ?? []) assert.ok(publishedFixedCostColumns.some((x) => x.slug === s), `${c.slug}: 関連記事 ${s}`)
     for (const s of c.relatedColumnSlugs ?? []) assert.ok(getColumnBySlug(s), `${c.slug}: 既存コラム ${s}`)
     assert.ok(c.image && fs.existsSync(`public${c.image.src}`), `${c.slug}: 画像`)
+    for (const img of c.inlineImages ?? []) assert.ok(fs.existsSync(`public${img.src}`), `${c.slug}: 本文画像 ${img.src}`)
     // 本文の中間の誘導：承認済みの文言そのまま、見出しの直前で全体の40〜60%の位置、誘導先は自然検索用の診断
     const approvedMidCta: Record<string, string> = {
       'hikari-construction-fee-free': '工事費の割引だけで回線を選ぶ前に、まずは自分の暮らしに合う回線タイプを確認してみませんか？ 工事の可否や普段の使い方から、比較する候補を絞ることができます。',
@@ -511,12 +512,13 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
       'internet-unused-options': '明細を整理してもネット代が高いと感じたら、回線の種類から見直してみませんか？ 住まいや普段の使い方など8つの質問で、比較したい回線タイプを無料で確認できます。',
       'internet-mobile-bundle-discount': 'セット割に合わせて回線を選ぶ前に、自宅ではどんな回線が合うのか確認してみませんか？ 8つの質問で回線タイプを絞り、スマホ代と合わせて比較する材料にできます。',
       'internet-cashback-checklist': '特典の金額を比べる前に、自分の住まいや使い方に合う回線タイプを確認してみませんか？ 無料診断で候補を絞ってから、各社の料金や受取条件を比べると選びやすくなります。',
+      'winter-electricity-bill': "暖房の使い方に気をつけていても、契約している電気料金プランが現在の暮らしに合っていないことがあります。 住まいや世帯人数、電気の使い方から、ご家庭に合った見直しの方向性を確認してみませんか。",
       'home-router-window-placement': '置き場所を変えても通信に不満があるなら、今の使い方に合う回線タイプも確認してみましょう。診断だけなら、現在の契約を変更する必要はありません。',
     }
     assert.equal(c.midCta?.lead, approvedMidCta[c.slug], `${c.slug}: 中間の誘導文`)
-    const pos = headingPosition(parseFixedCostBody(c.body), c.midCta!.beforeHeading)
+    const pos = headingPosition(parseFixedCostBody(c.body), c.midCta!.beforeHeading, c.midCta!.headingLevel ?? 2)
     assert.ok(pos >= 0.4 && pos <= 0.6, `${c.slug}: 中間の誘導の位置 ${pos}`)
-    assert.equal(fixedCostColumnCategories.find((g) => g.id === c.category)?.diagnosisPath, '/diagnosis/internet/')
+    assert.equal(fixedCostColumnCategories.find((g) => g.id === c.category)?.diagnosisPath, c.category === 'electricity' ? '/diagnosis/electricity/' : '/diagnosis/internet/')
     assert.ok(pages.includes(`${fixedCostColumnListPath}${c.slug}/`), c.slug)
   }
   console.log(`固定費見直しコラム: OK（登録 ${fixedCostColumns.length}本、公開 ${publishedFixedCostColumns.length}本、最終稿との一致 ${publishedFixedCostColumns.length}本、下書きは非公開）`)
@@ -539,6 +541,7 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
     const types = columnAdLineTypes(c)
     if (c.category !== 'internet') {
       assert.equal(types, null, c.slug)
+      for (const layout of layouts) assert.equal(Object.keys(selectColumnBanners({ ...layout, lineTypes: 'all', category: 'electricity' })).length, 0, `${c.slug} ${layout.name}: 電気代コラム広告`)
       continue
     }
     if (types === null) throw new Error(`${c.slug}: 広告の回線タイプ`)

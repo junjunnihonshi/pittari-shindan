@@ -341,7 +341,7 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
         )}
         {blocks.map((b, i) => {
           const midCta =
-            column.midCta && b.type === 'h2' && b.text === column.midCta.beforeHeading ? (
+            column.midCta && b.type === (column.midCta.headingLevel === 3 ? 'h3' : 'h2') && b.text === column.midCta.beforeHeading ? (
               <aside className="fc-midcta" aria-label="診断のご案内">
                 <p className="fc-midcta__lead">{column.midCta.lead}</p>
                 <Link to={category.diagnosisPath} className="fc-midcta__link">
@@ -367,6 +367,13 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
                 </details>
               </nav>
             ) : null
+          const inlineImages = (position: 'before' | 'after') =>
+            (b.type === 'h2' || b.type === 'h3') ? column.inlineImages?.filter((img) => img.heading === b.text && img.position === position).map((img) => (
+              <figure className="fc-article__image" key={img.src}>
+                <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+                {img.caption && <figcaption>{img.caption}</figcaption>}
+              </figure>
+            )) : null
           let el: ReactNode
           switch (b.type) {
             case 'h2':
@@ -458,7 +465,9 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
                 />
               )}
               {before}
+              {inlineImages('before')}
               {el}
+              {inlineImages('after')}
             </Fragment>
           )
         })}

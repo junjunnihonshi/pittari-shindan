@@ -24,6 +24,7 @@ import { internetUnusedOptions } from './articles/internetUnusedOptions.ts'
 import { rentalHikariOutlet } from './articles/rentalHikariOutlet.ts'
 import { rentalNoFiberConstruction } from './articles/rentalNoFiberConstruction.ts'
 import { singlePersonTethering } from './articles/singlePersonTethering.ts'
+import { winterElectricityBill } from './articles/winterElectricityBill.ts'
 
 export type FixedCostColumnCategoryId = 'internet' | 'electricity'
 /** バナー広告の回線タイプ（光回線・ホームルーター・モバイルWi-Fi） */
@@ -92,6 +93,8 @@ export interface FixedCostColumn {
   updatedAt?: string
   /** 記事のメインイラスト（任意。OGP画像にも使う） */
   image?: FixedCostColumnImage
+  /** 本文の見出しの前後に置く任意のイラスト */
+  inlineImages?: (FixedCostColumnImage & { heading: string; position: 'before' | 'after' })[]
   /** 関連記事として優先して出す記事の slug（公開中の記事だけ表示。足りない分は同じカテゴリの新しい記事で補う） */
   relatedSlugs?: string[]
   /** あわせて案内する既存の商品コラム（/column/<slug>/）の slug。既存記事は変更しない */
@@ -107,7 +110,7 @@ export interface FixedCostColumn {
    * 本文の中間（全体の40〜60%付近）に出す診断への誘導（任意）。本文は変えず、beforeHeading の見出しの直前に表示する。
    * lead は承認済みの誘導文。リンク先はカテゴリの診断（自然検索用ページ）
    */
-  midCta?: { lead: string; beforeHeading: string }
+  midCta?: { lead: string; beforeHeading: string; headingLevel?: 3 }
   /** 本文（Markdown。最終稿をそのまま） */
   body: string
 }
@@ -126,6 +129,7 @@ export const fixedCostColumns: FixedCostColumn[] = [
   internetUnusedOptions,
   internetMobileBundleDiscount,
   internetCashbackChecklist,
+  winterElectricityBill,
 ]
 
 export const fixedCostColumnListPath = '/columns/fixed-cost/'
@@ -189,6 +193,11 @@ export function findFixedCostColumnProblems(list: FixedCostColumn[] = fixedCostC
     if (c.image) {
       if (!c.image.src.startsWith('/') || !c.image.alt.trim() || !(c.image.width > 0 && c.image.height > 0)) problems.push(`${at}: image の src・alt・幅・高さを確認してください`)
       else if (fileExists && !fileExists(c.image.src)) problems.push(`${at}: イラスト ${c.image.src} が public/ にありません`)
+    }
+    for (const img of c.inlineImages ?? []) {
+      if (!img.src.startsWith('/') || !img.alt.trim() || !(img.width > 0 && img.height > 0)) problems.push(`${at}: 本文画像の情報が不正です`)
+      else if (fileExists && !fileExists(img.src)) problems.push(`${at}: イラスト ${img.src} が public/ にありません`)
+      if (body.split('\n').filter((line) => line === `## ${img.heading}` || line === `### ${img.heading}`).length !== 1) problems.push(`${at}: 本文画像の見出し ${img.heading} が一意ではありません`)
     }
     for (const s of c.relatedSlugs ?? []) if (!slugs.includes(s)) problems.push(`${at}: relatedSlugs の ${s} がありません`)
   }
