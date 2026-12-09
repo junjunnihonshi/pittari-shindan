@@ -27,7 +27,7 @@ export function Header() {
   const paidLp = path.startsWith(normalizePath(paidInternetPath))
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header${paidLp ? ' site-header--paid-cro' : ''}`}>
         <div className="container container--wide site-header__inner">
           <Link to="/" className="site-logo" aria-label={`${site.name} トップページ`}>
             <span className="site-logo__mark" aria-hidden="true">
@@ -35,7 +35,7 @@ export function Header() {
             </span>
             <span className="site-logo__text">{site.name}</span>
           </Link>
-          <nav className="site-header__nav" aria-label="メイン">
+          {paidLp ? <nav className="paid-cro-header-nav" aria-label="ページ内ナビ"><a href="#inet-services">回線比較</a><a href="#diagnosis">無料診断</a></nav> : <nav className="site-header__nav" aria-label="メイン">
             {links
               .filter((l) => !(paidLp && l.to === internetPath))
               .map((l) => (
@@ -43,7 +43,7 @@ export function Header() {
                   {l.label}
                 </Link>
               ))}
-          </nav>
+          </nav>}
         </div>
       </header>
       <p className="ad-notice">

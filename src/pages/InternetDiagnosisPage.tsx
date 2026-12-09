@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type MouseEvent, type RefObject } from 'react'
+import { PaidInternetCompare } from '../components/PaidInternetCompare.tsx'
 import { AffiliateAdHtml } from '../components/AffiliateAdHtml.tsx'
 import { BannerSlot, type BannerEventName, type BannerEventParams } from '../components/BannerSlot.tsx'
 import { FixedCostCard } from '../components/FixedCostCard.tsx'
@@ -17,7 +18,7 @@ import { internetOffers, paidLpOfferIds, paidLpOffers, type InternetOffer, type 
 import { diagnoseInternet, isOfferCompatible, isOfferEligible, selectExtraOffers, selectInternetOfferGroups } from '../engine/internetDiagnosis.ts'
 import { BANNER_MARGIN, selectBanners, type BannerSelection, selectEntryRows } from '../lib/banners.ts'
 import type { BannerCreative, BannerPlacement } from '../data/banners/bannerCatalog.ts'
-import { trackInternet } from '../lib/internetEvents.ts'
+import { trackInternet, usePaidOfferImpression } from '../lib/internetEvents.ts'
 import { useSeo } from '../lib/seo.ts'
 import { FixedCostColumnCard } from './FixedCostColumnPages.tsx'
 
@@ -232,6 +233,7 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
       attempt.current.started = true
       trackInternet('diagnosis_start')
     }
+    if (paid) trackInternet('paid_full_step', { step_number: step + 1 })
     const next = { ...answers, [question.id]: id }
     setAnswers(next)
     if (step + 1 === questions.length && !attempt.current.completed) {
@@ -249,6 +251,7 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
   const startDiagnosis = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
     if (!scrollToId('diagnosis')) return
+    if (paid) trackInternet('paid_full_cta')
     headingRef.current?.focus({ preventScroll: true })
   }
 
@@ -259,7 +262,7 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
   const listedOffers = selectAllOffers(offers).filter((o) => !resultOffers.some((r) => r.id === o.id))
 
   // バナー広告：診断を始める前と結果だけ（質問の途中は出さない）。本文の幅は変えず、実測した余白に収まる素材だけを出す
-  const bannerPhase = finished ? 'result' : step === 0 ? 'entry' : null
+  const bannerPhase = paid ? null : finished ? 'result' : step === 0 ? 'entry' : null
   const layout = useBannerLayout(bannerPhase)
   const resultOfferKey = resultOffers.map((o) => o.id).join()
   const banners = useMemo<BannerSelection>(() => {
@@ -358,7 +361,8 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
   }
 
   return (
-    <div className="inet">
+    <div className={`inet${paid ? ' inet--paid-cro' : ''}`}>
+      {paid ? <PaidInternetCompare offers={listedOffers} heroRef={heroCtaRef} onFullDiagnosis={startDiagnosis} finished={finished} /> : <>
       <div className="inet-crumb">
         <nav className="inet-wrap breadcrumb" aria-label="パンくずリスト">
           <ol>
@@ -521,6 +525,7 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
         {bannerPhase === 'entry' && sides('')}
       </section>
       {entryRow(entryRows.intro, 'intro')}
+      </>}
 
       {/* 3. 質問と診断結果 */}
       <section id="diagnosis" className={`inet-diagnosis${finished ? ' is-result' : ''}`} tabIndex={-1} aria-labelledby="inet-diagnosis-title">
@@ -671,7 +676,7 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
       </section>
 
       {/* 6. 掲載中のサービス（診断結果に出したものは除く） */}
-      {listedOffers.length > 0 && (
+      {!paid && listedOffers.length > 0 && (
         <section id="inet-services" className="inet-section inet-services" tabIndex={-1} aria-labelledby="inet-services-title">
           <div className="inet-wrap">
             <h2 id="inet-services-title" className="inet-h2">
@@ -771,7 +776,7 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
         </a>
       </section>
 
-      <section id="other-costs" className="inet-wrap inet-others" tabIndex={-1} aria-labelledby="other-costs-title">
+      {!paid && <section id="other-costs" className="inet-wrap inet-others" tabIndex={-1} aria-labelledby="other-costs-title">
         <h2 id="other-costs-title" className="section__title section__title--small">
           ほかの固定費もチェック
         </h2>
@@ -782,7 +787,7 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
               <FixedCostCard key={c.id} category={c} />
             ))}
         </div>
-      </section>
+      </section>}
 
       {/* 診断を始める前だけ、最初のCTAが画面外に出たときに表示する（スマホのみ。診断への内部リンクで、広告リンクは置かない） */}
       {finished && resultOfferCount > 0 && (
@@ -802,8 +807,8 @@ export function InternetDiagnosisPage({ paid = false }: { paid?: boolean }) {
       )}
       {beforeStart && (
         <div className={`inet-sticky${entrySticky ? ' is-visible' : ''}`} aria-hidden={!entrySticky}>
-          <a href="#diagnosis" className="inet-cta" tabIndex={entrySticky ? 0 : -1} onClick={startDiagnosis}>
-            無料診断を始める<span aria-hidden="true">›</span>
+          <a href={paid ? '#inet-services' : '#diagnosis'} className="inet-cta" tabIndex={entrySticky ? 0 : -1} onClick={paid ? (e) => { jumpTo(e); trackInternet('inpage_nav_click', {nav_id:'service_list'}) } : startDiagnosis}>
+            {paid ? '掲載サービスを比較する' : '無料診断を始める'}<span aria-hidden="true">›</span>
           </a>
         </div>
       )}
@@ -1087,6 +1092,8 @@ const conditionLabels = new Set(['九州7県の一部地域', '端末により�
  * 提供条件・制限（申し込み前に確認・工事・地域）は折りたたまない
  */
 function OfferCard({ offer, alternative, placement, type }: OfferCardProps) {
+  const impressionRef = useRef<HTMLElement>(null)
+  usePaidOfferImpression(impressionRef, offer.id, placement, typeof location !== 'undefined' && location.pathname.replace(/\/+$/, '') === '/lp/internet')
   // 広告コードの HTML は変えず、広告リンクそのもののクリックだけを計測する（カードの他の場所では送らない）
   const onClickCapture = (e: MouseEvent<HTMLElement>) => {
     if ((e.target as Element).closest('.affiliate-ad a'))
@@ -1096,7 +1103,7 @@ function OfferCard({ offer, alternative, placement, type }: OfferCardProps) {
   const copy = internetOfferCopy[offer.id]
   const invite = internetOfferInvite[offer.id]
   return (
-    <article className="inet-card" id={id} tabIndex={-1} aria-labelledby={`${id}-name`} onClickCapture={onClickCapture}>
+    <article ref={impressionRef} className="inet-card" id={id} tabIndex={-1} aria-labelledby={`${id}-name`} onClickCapture={onClickCapture}>
       <div className={`inet-card__head${alternative ? ' is-alt' : ''}`}>
         <span>{alternative ? '比較候補（診断タイプとは異なる回線）' : copy?.label}</span>
         <span className="inet-pr">PR</span>
