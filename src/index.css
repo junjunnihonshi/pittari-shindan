@@ -8104,6 +8104,9 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 /* LP only: no blank band between the bottom CTA and the footer */
 body:has(.inet--paid-cro) .site-footer { margin-top: 0; }
 .pv7 .pv7-quiz-start { background: #176d54; color: #fff; border: 1px solid #12523e; box-shadow: 0 3px 0 #104b39; border-radius: 999px; font-weight: 800; min-height: 44px; line-height: 1.35; padding: 6px 12px; transition: transform .15s; }
+.pv7 .pv7-full-start { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 400px; min-height: 44px; margin: 6px auto 0; padding: 6px 12px; background: #fff; color: #176d54; border: 2px solid #176d54; border-radius: 999px; font-size: 14px; font-weight: 800; line-height: 1.35; text-decoration: none; }
+.pv7 .pv7-full-start:hover { background: #edf7eb; color: #135b47; }
+@media (max-width: 640px) { .pv7 .pv7-full-start { margin-top: 5px; font-size: 12px; } }
 .pv7 .pv7-quiz-start:hover { background: #135b47; color: #fff; }
 .pv7 .pv7-quiz-start:active { transform: translateY(2px); box-shadow: 0 1px 0 #104b39; }
 .pv7-hero { background: #fff2cc; }

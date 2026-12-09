@@ -117,6 +117,7 @@ export function PaidInternetCompare({offers, heroRef, onFullDiagnosis, finished}
         <p className="pv7-choice-title">どんなふうに使いたい？</p>
         <div className="pv7-choices" role="group" aria-label="回線の種類">{kinds.map(k=><button key={k.id} type="button" aria-pressed={kind===k.id} onClick={()=>chooseKind(k.id)}><img src={img(k.icon)} alt="" width="48" height="48"/><b>{k.name}</b><small>{k.hint}</small><span aria-hidden="true">⌄</span></button>)}</div>
         <a ref={heroRef} href="#paid-quick" className="pv7-quiz-start paid-cro-primary" role="button" onClick={startQuick}>迷ったら、無料の3問診断<span aria-hidden="true">›</span></a>
+        <a href="#diagnosis" className="pv7-full-start" onClick={onFullDiagnosis}>じっくり選びたい方は8問診断<span aria-hidden="true">›</span></a>
       </div>
     </section>
     {quick!==null && <section id="paid-quick" className="pv7-quiz paid-cro-quick" aria-labelledby="paid-quick-title" aria-live="polite">
