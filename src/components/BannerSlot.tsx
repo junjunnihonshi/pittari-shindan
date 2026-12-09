@@ -71,13 +71,20 @@ export function BannerSlot({ creative, placement, track, style, className }: Ban
   }
 
   return (
-    <aside ref={ref} className={`ad-banner ad-banner--${placement}${className ? ` ${className}` : ''}`} style={style} aria-label="広告" onClickCapture={onClickCapture}>
+    <aside ref={ref} className={`ad-banner ad-banner--${placement}${creative.kind === 'text' ? ' ad-banner--text' : ''}${className ? ` ${className}` : ''}`} style={style} aria-label="広告" onClickCapture={onClickCapture}>
       <p className="ad-banner__label">
         <span className="ad-banner__pr">PR</span>広告
       </p>
-      <div className="ad-banner__frame" style={{ width: creative.width, height: creative.height }}>
+      <div className="ad-banner__frame" style={creative.kind === 'text' ? undefined : { width: creative.width, height: creative.height }}>
         <AffiliateAdHtml html={creative.html} className="ad-banner__code" />
       </div>
+      {creative.notes && (
+        <ul className="ad-banner__notes">
+          {creative.notes.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
+      )}
     </aside>
   )
 }

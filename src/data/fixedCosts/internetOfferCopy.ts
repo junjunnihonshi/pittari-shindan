@@ -27,6 +27,9 @@ export const internetOfferInvite: Record<string, string> = {
   otegaru: '料金と契約期間をチェック',
   'monster-mobile': '自分に合う通信容量を確認',
   freemax: '端末の利用条件を確認',
+  'dti-hikari': '料金と工事費の条件をチェック',
+  commufa: 'お住まいが提供エリアか確認',
+  'fon-hikari': 'お住まいが提供エリアか確認',
 }
 
 /**
@@ -69,4 +72,7 @@ export const internetOfferCopy: Record<string, InternetOfferCopy> = {
     tagline: 'モバイル通信の選択肢',
   },
   freemax: { label: '端末の選択肢を確認したい方へ', tagline: '工事なしで使える端末をレンタル' },
+  'dti-hikari': { ...fiber, tagline: '契約期間の縛りがない光回線' },
+  commufa: { label: '愛知・岐阜・三重・静岡・長野にお住まいの方へ', tagline: '東海・長野の一部地域が対象の光回線' },
+  'fon-hikari': { ...fiber, tagline: '提供エリアが一部地域の光回線' },
 }

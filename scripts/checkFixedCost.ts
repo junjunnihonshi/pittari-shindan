@@ -4,7 +4,7 @@ import { electricityQuestions, prefectures, type ElectricityTypeId, type FixedCo
 import { electricityOffers, type ElectricityOffer } from '../src/data/fixedCosts/electricityOffers.ts'
 import { internetQuestions, internetTypeIds, type InternetAnswers, type InternetDiagnosisType } from '../src/data/fixedCosts/internetDiagnosis.ts'
 import { createHash } from 'node:crypto'
-import { bannerCreatives, bannerPlacements, bannerPrograms, type BannerPlacement } from '../src/data/banners/bannerCatalog.ts'
+import { bannerCreatives, bannerOnlyOffers, bannerPlacements, bannerPrograms, type BannerPlacement } from '../src/data/banners/bannerCatalog.ts'
 import fs from 'node:fs'
 import { fixedCostColumnListMeta, getAllPages } from '../src/config/seo.ts'
 import { getColumnBySlug } from '../src/data/columns/index.ts'
@@ -159,9 +159,9 @@ assert.equal(patterns, 4608)
 assert.equal(reached.size, internetTypeIds.length)
 
 // 提携案件：登録内容。A8.net の広告コード（a8mat、計測用画像のサーバー、リンク文字列）が発行されたままか確認する
-const a8 = (mat: string, server: string, text: string) =>
-  `<a href="https://px.a8.net/svt/ejp?a8mat=${mat}" rel="nofollow">${text}</a>\n<img border="0" width="1" height="1" src="https://${server}.a8.net/0.gif?a8mat=${mat}" alt="">`
-const a8Codes: [id: string, a8mat: string, server: string, text: string][] = [
+const a8 = (mat: string, server: string, text: string, sep = '\n') =>
+  `<a href="https://px.a8.net/svt/ejp?a8mat=${mat}" rel="nofollow">${text}</a>${sep}<img border="0" width="1" height="1" src="https://${server}.a8.net/0.gif?a8mat=${mat}" alt="">`
+const a8Codes: [id: string, a8mat: string, server: string, text: string, sep?: string][] = [
   ['biglobe', '4BIGAZ+1SBLE+B4+2NC53M', 'www17', '【公式】BIGLOBE光　高速・高品質な光回線'],
   ['gmo-hikari', '4BIGAZ+1ELV76+50+6M7QUQ', 'www12', 'シンプルに安い速いGMOとくとくBB光！高性能なWi-Fiルーターレンタル無料！'],
   ['gmo-wimax', '4BIGAZ+1KK78Y+50+3H4VXE', 'www17', 'おトクなインターネットは【GMOとくとくBB】'],
@@ -175,12 +175,16 @@ const a8Codes: [id: string, a8mat: string, server: string, text: string][] = [
   ['biglobe-wimax', '4BIH3G+18NJ5E+B4+2BKM6Q', 'www10', 'WiMAX +5GをはじめるならBIGLOBE'],
   ['monster-mobile', '4BIH3G+4KX3CI+348K+3YW8WI', 'www16', 'モンスターモバイル'],
   ['freemax', '4BIH3G+4OHOZ6+3MKA+NTJWY', 'www19', 'データ容量制限なし！FreeMax+5G'],
+  // 2026-12-10 追加（素材 dti-hikari-002・commufa-002・fon-hikari-002。コミュファ光はリンクと計測用画像の間が空行のまま）
+  ['dti-hikari', '4BIML9+FHAIA+1QFI+356XJ6', 'www15', '最低利用期間も違約金もないお得なインターネット回線は「DTI 光」'],
+  ['commufa', '4BIND2+8IM9BM+3SPO+BQPZ82', 'www14', '超高速インターネットが1年間ずっと月額980円〜！【コミュファ光】', '\n\n'],
+  ['fon-hikari', '4BIND2+AJUKQA+548I+5Z6WY', 'www17', '下り最大2Gbpsの超高速光回線【Fon光】'],
 ]
 assert.deepEqual(internetOffers.map((o) => o.id), ['nuro', ...a8Codes.map(([id]) => id)])
 for (const o of internetOffers) {
   assert.ok(!o.enabled || o.affiliateHtml !== '', `${o.id}: enabled にするには affiliateHtml が必要です`)
   const code = a8Codes.find(([id]) => id === o.id)
-  assert.equal(o.affiliateHtml, code ? a8(code[1], code[2], code[3]) : '', `${o.id}: A8.net の広告コードが、確認用に登録したコードと一致しません`)
+  assert.equal(o.affiliateHtml, code ? a8(code[1], code[2], code[3], code[4]) : '', `${o.id}: A8.net の広告コードが、確認用に登録したコードと一致しません`)
 }
 assert.deepEqual(internetOffers.filter((o) => o.enabled).map((o) => o.id), a8Codes.map(([id]) => id))
 // 計測用画像（a8mat）は案件ごとに別のもの
@@ -232,9 +236,11 @@ const walkOffers = (values: string[]) => {
     }
     assert.ok(!selectExtraOffers(paidLpOffers, type, answers, conditions).length, at)
     extraCount[ci === 0 ? 0 : 1] += extras.length
-    // FreeMax+5G の追加で、既存の結果カード（案件・順番）は変わらない
-    const withoutFreemax = selectInternetOfferGroups(internetOffers.filter((o) => o.id !== 'freemax'), type, answers, conditions)
-    assert.deepEqual(ids, [...withoutFreemax.matched, ...withoutFreemax.alternatives].map((o) => o.id), `FreeMax で結果が変わる ${at}`)
+    // その他の比較候補（FreeMax+5G・コミュファ光・Fon光）の追加で、結果カード（案件・順番）は変わらない
+    const withoutExtras = selectInternetOfferGroups(internetOffers.filter((o) => !o.extraCandidate), type, answers, conditions)
+    assert.deepEqual(ids, [...withoutExtras.matched, ...withoutExtras.alternatives].map((o) => o.id), `その他の比較候補で結果が変わる ${at}`)
+    for (const id of ['commufa', 'fon-hikari']) assert.ok(!ids.includes(id), `${id}: 地域不明で結果カード ${at}`)
+    if (fiberTypes.includes(type) && answers.construction !== 'no' && answers.outside !== 'yes') assert.ok(extras.some((o) => o.id === 'commufa'), `コミュファ光が比較候補にない ${at}`)
     checked++
     assert.ok(shown.length >= 1 && shown.length <= 2, at)
     if (ci === 0) shownCount[shown.length]++
@@ -255,7 +261,7 @@ const walkOffers = (values: string[]) => {
     // 外でも使いたい人には光回線を出さないため、光回線向けの振り分けは自宅だけで使う人が対象
     const fiber = fiberTypes.includes(type) && answers.outside !== 'yes'
     if (ci === 0 && fiber && type === 'balanced-fiber') assert.equal(ids[0], 'biglobe', at)
-    if (ci === 0 && fiber && type === 'cost-fiber') for (const id of ids) assert.ok(['gmo-hikari', 'otegaru', 'mec'].includes(id), at)
+    if (ci === 0 && fiber && type === 'cost-fiber') for (const id of ids) assert.ok(['gmo-hikari', 'otegaru', 'mec', 'dti-hikari'].includes(id), at)
     if (fiber && conditions.carrier === 'au') assert.ok(shown.some((o) => o.setCarriers?.includes('au')), at)
     if (fiber && conditions.carrier === 'softbank') assert.ok(ids.includes('softbank-hikari'), at)
     if (fiber && conditions.region === 'kyushu' && !conditions.carrier) assert.ok(ids.includes('bbiq'), at)
@@ -269,7 +275,7 @@ assert.equal(checked, patterns * conditionsList.length)
 // FreeMax+5G（extraCandidate）は結果カードの選定に使わず、「その他の比較候補」として別に表示する
 console.log(`その他の比較候補（FreeMax+5G）: 条件なしで ${extraCount[0]}通り / 任意条件ありで ${extraCount[1]}通り`)
 assert.ok(extraCount[0] > 0)
-for (const [id, [plain, withConditions]] of perOffer) assert.ok(id === 'freemax' ? plain + withConditions === 0 : plain + withConditions > 0, `${id}: 結果カードの表示パターン`)
+for (const [id, [plain, withConditions]] of perOffer) assert.ok(internetOffers.find((o) => o.id === id)!.extraCandidate ? plain + withConditions === 0 : plain + withConditions > 0, `${id}: 結果カードの表示パターン`)
 
 console.log(
   `固定費診断（ネット回線）のロジック確認: OK（回答パターン${patterns}通り×任意条件${conditionsList.length}通り、条件なしで案件1件 ${shownCount[1]}通り・2件 ${shownCount[2]}通り）`,
@@ -277,7 +283,7 @@ console.log(
 console.log(`案件別の表示パターン数（条件なし / 任意条件あり）: ${[...perOffer].map(([id, [a, b]]) => `${id} ${a}/${b}`).join(', ')}`)
 
 // 有料広告専用ページ（/lp/internet/）：許可リストの10案件だけ。リスティング広告NGの案件は、どの回答・条件でも出さない
-assert.deepEqual([...paidLpOfferIds].sort(), a8Codes.map(([id]) => id).filter((id) => id !== 'gmo-hikari' && id !== 'gmo-wimax' && id !== 'freemax').sort())
+assert.deepEqual([...paidLpOfferIds].sort(), a8Codes.map(([id]) => id).filter((id) => !['gmo-hikari', 'gmo-wimax', 'freemax', 'dti-hikari', 'commufa', 'fon-hikari'].includes(id)).sort())
 assert.equal(bannerPrograms.freemax.paid, false)
 assert.deepEqual(paidLpOffers.map((o) => o.id).sort(), [...paidLpOfferIds].sort())
 const paidShown = [0, 0, 0]
@@ -338,23 +344,55 @@ const bannerSha: Record<string, string> = {
   'enechange-019': '1f5d6976767eef733a6dedbe07372caaa73f853193e17586f10047fbb9284608',
   'enechange-016': 'c1387ac96065922d510287dfb9fdd3978b32460abac7aafad8cf8c2c80d50a58',
   'softbank-air-009': 'f12755fea2fe14a0be8b7b65d7a24e9fdada45109f916d34ee0a63034efb6db8',
+  // 2026-12-10 の新規5案件・18素材（affiliate-batch.json の sha256）
+  'dti-hikari-007': '55f661d7105fcab192fcf7346b5177fde42c80d2b556c10e604c2c5c537d7114',
+  'dti-hikari-002': '1dbdae5348208f8afa81ffae6c6ce4eba19193ae99a3997c45d140cd94af21de',
+  'dti-hikari-008': 'fb38907fade7ca7330a35decc72a67f4a25a1e5f44de20a95a84c30893cb179b',
+  'dti-hikari-004': '86c9f9e4e51099986960d345bab27f95702fca3fa5ae40cdb9ba4066494e90e1',
+  'zoot-native-012': 'd07efbc727679697e80e1a3ed332e31332b3627527639a8a73de7c93a4f5eae2',
+  'zoot-native-009': '026532ac76d0223e4311853778adc1e5569ae04d646c758d734b78a9b57a858c',
+  'zoot-native-003': 'cd880a7cdb81414cbd9abfff72068983c9297dc5d53fb5c76e821262ba0c2532',
+  'zoot-native-010': '23d37c0ab2f538d0e614e0c844241cc680bea7f16ec24c82142b67e7ef71184c',
+  'commufa-008': '5d9deb26c80e7dd7da7c77bd983c066c582f20d6c4351aaf6f36a0a6165d90cc',
+  'commufa-002': '0ff7496c2069c6cad017024f207eaf7b3e54c6ac893844390394966f8883043b',
+  'commufa-009': 'dca8fd8b79b73fe48b0c612d1e247969eb78b17dea89bc68d9bbd72f9034c3b0',
+  'commufa-007': '4831a9d8d81c0b1dab1873effd31b6412ee6e4d76660aa89922ef8d36867b3a0',
+  'fon-hikari-009': '878a12510264842802f48df2dccdb8929829a2b0330e8eb6c3223dad015cd643',
+  'fon-hikari-002': '2620f89856ed9a91dd033ee4f925eaa6b68b21a4aa7d2559605975e7e613a7c6',
+  'fon-hikari-003': '164c17ee255b02ea6ae681f446ff8d05e871ea4c53eeef328b0c0a9e341726ae',
+  'biglobe-aun-006': '8abcf1fda9677f12d74253f7c09ca270e34f3dccdd7c0e4a1269cb86ea651819',
+  'biglobe-aun-004': '77161a6827d438944f25582db5c19f2b1d4e025682d0d06a959fe1270543d035',
+  'biglobe-aun-007': '7ed8d6bdb3b2659d0c1366d51dc9f229662cca439d3c3aaea3a4a6a244f2cfd4',
 }
 assert.deepEqual(bannerCreatives.map((b) => b.id).sort(), Object.keys(bannerSha).sort())
 const a8matPrefix = (html: string) => html.match(/a8mat=([0-9A-Z]+\+[0-9A-Z]+\+[0-9A-Z]+)\+/)?.[1]
 for (const b of bannerCreatives) {
   assert.equal(createHash('sha256').update(b.html).digest('hex'), bannerSha[b.id], `${b.id}: 広告コードが転記したものと一致しません`)
-  const m = b.html.match(
-    /^<a href="https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=([0-9A-Z+]+)" rel="nofollow">\n<img border="0" width="(\d+)" height="(\d+)" alt="" src="https:\/\/www\d+\.a8\.net\/svt\/bgt\?aid=\d+&wid=001&eno=01&mid=(s\d{14})(\d{3})000&mc=1"><\/a>\n<img border="0" width="1" height="1" src="https:\/\/www\d+\.a8\.net\/0\.gif\?a8mat=([0-9A-Z+]+)" alt="">$/,
-  )
-  assert.ok(m, `${b.id}: A8.net のバナー広告コードの形式ではありません`)
-  const [, mat, w, h, programId, materialId, pixelMat] = m
-  assert.equal(mat, pixelMat, `${b.id}: リンクと計測用画像の a8mat が違います`)
-  assert.deepEqual([Number(w), Number(h), programId, materialId], [b.width, b.height, b.programId, b.materialId], b.id)
+  if (b.kind === 'text') {
+    // テキスト広告：リンク文字列と計測用画像だけ（寸法なし）。案件カードで使う素材は案件の広告コードと同一
+    const t = b.html.match(/^<a href="https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=([0-9A-Z+]+)" rel="nofollow">[^<]+<\/a>\n\n?<img border="0" width="1" height="1" src="https:\/\/www\d+\.a8\.net\/0\.gif\?a8mat=([0-9A-Z+]+)" alt="">$/)
+    assert.ok(t && t[1] === t[2] && b.width === 0 && b.height === 0, `${b.id}: A8.net のテキスト広告コードの形式ではありません`)
+    const card = internetOffers.find((o) => o.id === b.offerId)
+    if (b.organicEnabled && !b.columnSlugs) assert.equal(card?.affiliateHtml, b.html, `${b.id}: 案件カードの広告コードと一致しません`)
+  } else {
+    const m = b.html.match(
+      /^<a href="https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=([0-9A-Z+]+)" rel="nofollow">\n<img border="0" width="(\d+)" height="(\d+)" alt="" src="https:\/\/www\d+\.a8\.net\/svt\/bgt\?aid=\d+&wid=001&eno=01&mid=(s\d{14})(\d{3})000&mc=1"><\/a>\n<img border="0" width="1" height="1" src="https:\/\/www\d+\.a8\.net\/0\.gif\?a8mat=([0-9A-Z+]+)" alt="">$/,
+    )
+    assert.ok(m, `${b.id}: A8.net のバナー広告コードの形式ではありません`)
+    const [, mat, w, h, programId, materialId, pixelMat] = m
+    assert.equal(mat, pixelMat, `${b.id}: リンクと計測用画像の a8mat が違います`)
+    assert.deepEqual([Number(w), Number(h), programId, materialId], [b.width, b.height, b.programId, b.materialId], b.id)
+  }
   assert.equal(b.id, `${b.id.slice(0, -4)}-${b.materialId}`)
   // 既存の案件（承認済みのテキスト広告）と同じプログラム：a8mat の先頭3つが一致する
-  // 案件はカテゴリごとの既存データから探す（電気代は electricityOffers）
+  // 案件はカテゴリごとの既存データから探す（電気代は electricityOffers）。広告カタログだけの案件（bannerOnlyOffers）は同じ案件の素材どうしで一致する
   const offer = (b.category === 'electricity' ? electricityOffers : internetOffers).find((o) => o.id === b.offerId)
-  assert.ok(offer && a8matPrefix(offer.affiliateHtml) === a8matPrefix(b.html), `${b.id}: 既存の案件 ${b.offerId} とプログラムが一致しません`)
+  if (bannerOnlyOffers[b.offerId]) {
+    assert.ok(!offer, `${b.id}: 広告カタログだけの案件が診断の案件にもあります`)
+    assert.ok(bannerCreatives.filter((x) => x.offerId === b.offerId).every((x) => a8matPrefix(x.html) === a8matPrefix(b.html)), `${b.id}: 案件 ${b.offerId} とプログラムが一致しません`)
+  } else assert.ok(offer && a8matPrefix(offer.affiliateHtml) === a8matPrefix(b.html), `${b.id}: 既存の案件 ${b.offerId} とプログラムが一致しません`)
+  // a8mat（計測用画像）は素材ごとに別のもの
+  assert.equal(bannerCreatives.filter((x) => x.html.match(/a8mat=([0-9A-Z+]+)"/)?.[1] === b.html.match(/a8mat=([0-9A-Z+]+)"/)?.[1]).length, 1, `${b.id}: a8mat の重複`)
   // 有料流入専用ページ：GMO の2案件は不可。有効にできるのは許可リストの案件だけ
   if (b.paidEnabled) assert.ok(paidLpOfferIds.includes(b.offerId) && !b.offerId.startsWith('gmo-'), b.id)
   if (!b.organicEnabled || !b.paidEnabled) assert.ok(b.organicEnabled || b.holdReason, `${b.id}: 無効の理由を記録してください`)
@@ -416,6 +454,8 @@ for (const page of ['organic', 'paid'] as const) {
       assert.equal(new Set(placed.map(([, c]) => c.offerId)).size, placed.length, '同じ案件のバナーが重複しています')
       for (const [placement, c] of placed) {
         assert.ok(page === 'paid' ? c.paidEnabled && paidLpOfferIds.includes(c.offerId) : c.organicEnabled, c.id)
+        // 診断ページ：テキスト広告・記事を指定した素材（ZOOT NATIVE など）・広告カタログだけの案件は出さない
+        assert.ok(!c.kind && !c.columnSlugs && !bannerOnlyOffers[c.offerId], `${c.id}: 診断ページに出さない素材`)
         if (placement.startsWith('side')) assert.ok(!layout.mobile && layout.sideGutter >= c.width + 16, `${c.id} ${layout.name}`)
         else assert.ok(layout.contentWidth >= c.width, `${c.id} ${layout.name}`)
         if (layout.mobile) assert.ok(c.width <= layout.contentWidth && ['result_bottom', 'entry_inline', 'body_inline', 'body_inline_2'].includes(placement), `${c.id} ${layout.name}`)
@@ -563,7 +603,7 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
     }
     const row: string[] = []
     for (const layout of layouts) {
-      const sel = selectColumnBanners({ ...layout, lineTypes: types! })
+      const sel = selectColumnBanners({ ...layout, lineTypes: types!, slug: c.slug })
       const placed = Object.entries(sel) as [string, (typeof bannerCreatives)[number]][]
       assert.equal(new Set(placed.map(([, b]) => b.offerId)).size, placed.length, `${c.slug} ${layout.name}: 同じ案件`)
       assert.equal(new Set(placed.map(([, b]) => b.id)).size, placed.length, `${c.slug} ${layout.name}: 同じ素材`)
@@ -571,10 +611,15 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
         assert.ok(['column_left', 'column_right', 'column_inline', 'column_inline_upper', 'column_bottom'].includes(placement), placement)
         assert.ok(b.organicEnabled && bannerPrograms[b.offerId]?.organic === true, `${c.slug}: ${b.id} は無効`)
         assert.ok(!b.id.startsWith('freemax-') && !b.holdReason, `${c.slug}: 保留・停止中の素材 ${b.id}`)
-        if (types !== 'all') assert.ok(offerLineTypes(b.offerId).some((t) => types!.includes(t)), `${c.slug}: ${b.id} は記事の回線タイプと合わない`)
+        // 記事を指定したテキスト広告（columnSlugs）は、その記事の本文前半だけ
+        if (b.columnSlugs) assert.ok(b.kind === 'text' && b.columnSlugs.includes(c.slug) && placement === 'column_inline_upper', `${c.slug}: ${b.id} は対象外の記事・枠`)
+        else if (types !== 'all') assert.ok(offerLineTypes(b.offerId).some((t) => types!.includes(t)), `${c.slug}: ${b.id} は記事の回線タイプと合わない`)
         if (placement === 'column_inline' || placement === 'column_inline_upper' || placement === 'column_bottom') assert.ok(b.width <= layout.contentWidth, `${c.slug} ${layout.name}`)
         else assert.ok(!layout.mobile && layout.sideGutter >= b.width + 16, `${c.slug} ${layout.name}`)
       }
+      // 記事を指定したテキスト広告がある記事では、本文前半に必ず1つ出る（ZOOT NATIVE：夜の速度低下の記事、DTI光：解約・乗り換えの記事）
+      const texts = bannerCreatives.filter((b) => b.kind === 'text' && b.organicEnabled && b.columnSlugs?.includes(c.slug))
+      if (texts.length) assert.ok(texts.some((t) => sel.column_inline_upper?.id === t.id), `${c.slug} ${layout.name}: 記事のテキスト広告がない`)
       // 工事ができない住まいの記事に、工事が必要な光回線の広告を出さない
       if (c.slug === 'rental-no-fiber-construction') assert.ok(placed.every(([, b]) => !offerLineTypes(b.offerId).includes('fiber')), c.slug)
       assert.ok(placed.length <= (layout.mobile ? 3 : 5), `${c.slug} ${layout.name}: 枠数`)

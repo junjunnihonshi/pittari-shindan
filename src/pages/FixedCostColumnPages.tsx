@@ -281,7 +281,7 @@ export function FixedCostColumnArticlePage({ column }: { column: FixedCostColumn
   const anchors = useMemo(() => columnAdAnchors(blocks, column.midCta?.beforeHeading), [column.slug]) // eslint-disable-line react-hooks/exhaustive-deps
   const adKey = adLayout ? `${adLayout.sideGutter}:${adLayout.contentWidth}:${adLayout.mobile}` : ''
   const banners = useMemo(
-    () => (adLayout && lineTypes ? selectColumnBanners({ sideGutter: adLayout.sideGutter, contentWidth: adLayout.contentWidth, mobile: adLayout.mobile, lineTypes, category: adCategory }) : {}),
+    () => (adLayout && lineTypes ? selectColumnBanners({ sideGutter: adLayout.sideGutter, contentWidth: adLayout.contentWidth, mobile: adLayout.mobile, lineTypes, category: adCategory, slug: column.slug }) : {}),
     [adKey, column.slug], // eslint-disable-line react-hooks/exhaustive-deps
   )
   // 計測：既存の banner_impression / banner_click に、ページの種類と記事の slug を付けて送る（診断ページの計測は変えない）

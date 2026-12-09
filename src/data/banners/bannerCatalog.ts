@@ -53,6 +53,26 @@ export interface BannerCreative {
   paidEnabled: boolean
   /** 無効にしている理由（管理用。画面には出さない） */
   holdReason?: string
+  /**
+   * テキスト広告（width・height は 0）。サイズで選ぶバナー枠には入らない。
+   * columnSlugs があればそのコラム記事のテキスト枠（本文前半）だけ、なければ案件カード（internetOffers の affiliateHtml）で使う
+   */
+  kind?: 'text'
+  /** この素材を出してよいコラム記事（slug）。指定した素材は診断ページ・ほかの記事には出さない */
+  columnSlugs?: string[]
+  /** 広告枠の外側に出す注記（広告 HTML は変えない） */
+  notes?: string[]
+}
+
+/**
+ * 診断結果の案件（internetOffers）には入れず、広告カタログだけで扱う案件。
+ * serviceGroup：同じサービスの別申込窓口（同じページ・同じ並びで既存案件と重ねて出さない）
+ */
+export const bannerOnlyOffers: Record<string, { name: string; serviceGroup?: string }> = {
+  // プロバイダー（回線ではない）。通常の光回線の候補・順位には入れない
+  'zoot-native': { name: 'ZOOT NATIVE' },
+  // 既存の BIGLOBE光（offerId biglobe）とは別の申込窓口。素材は無効（キャッシュバック額・専用窓口を確認できないため）
+  'biglobe-aun': { name: 'BIGLOBE光（アウンカンパニー）', serviceGroup: 'biglobe' },
 }
 
 export const bannerCreatives: BannerCreative[] = [
@@ -363,6 +383,262 @@ export const bannerCreatives: BannerCreative[] = [
     // 有料広告からの流入ページ・ネット回線関連には出さない
     paidEnabled: false,
   },
+  // 2026-12-10 の新規5案件・18素材（DTI光・ZOOT NATIVE・コミュファ光・Fon光・BIGLOBE光（アウンカンパニー））。広告専用LP（paidEnabled）はリスティング条件の確認まで全件 OFF
+  {
+    id: 'dti-hikari-007',
+    offerId: 'dti-hikari',
+    category: 'internet',
+    programId: 's00000008091019',
+    materialId: '007',
+    width: 300,
+    height: 250,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIML9+FHAIA+1QFI+355UY9\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www21.a8.net/svt/bgt?aid=261209565026&wid=001&eno=01&mid=s00000008091019007000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BIML9+FHAIA+1QFI+355UY9\" alt=\"\">",
+    organicEnabled: false,
+    paidEnabled: false,
+    holdReason: '画像の「月額基本料2,900円〜（税込3,190円）〜」が公式（dream.jp/ftth/dti/・/prm/dtihikari/）に無い（2026-12-10 確認）',
+  },
+  {
+    id: 'dti-hikari-002',
+    offerId: 'dti-hikari',
+    category: 'internet',
+    programId: 's00000008091019',
+    materialId: '002',
+    kind: 'text',
+    width: 0,
+    height: 0,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIML9+FHAIA+1QFI+356XJ6\" rel=\"nofollow\">最低利用期間も違約金もないお得なインターネット回線は「DTI 光」</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BIML9+FHAIA+1QFI+356XJ6\" alt=\"\">",
+    // 結果カード・掲載サービス一覧のテキスト広告（internetOffers の dti-hikari の affiliateHtml と同一）。利用規約第16条「本サービスには、最低利用期間はありません」・契約解除料の規定なし（2026-12-10 確認）。工事費の分割残額は別（カードに明記）
+    organicEnabled: true,
+    paidEnabled: false,
+  },
+  {
+    id: 'dti-hikari-008',
+    offerId: 'dti-hikari',
+    category: 'internet',
+    programId: 's00000008091019',
+    materialId: '008',
+    width: 320,
+    height: 50,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIML9+FHAIA+1QFI+3562O1\" rel=\"nofollow\">\n<img border=\"0\" width=\"320\" height=\"50\" alt=\"\" src=\"https://www20.a8.net/svt/bgt?aid=261209565026&wid=001&eno=01&mid=s00000008091019008000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BIML9+FHAIA+1QFI+3562O1\" alt=\"\">",
+    organicEnabled: false,
+    paidEnabled: false,
+    holdReason: '画像の「月額基本料2,900円〜（税込3,190円）〜」が公式（dream.jp/ftth/dti/・/prm/dtihikari/）に無い（2026-12-10 確認）',
+  },
+  {
+    id: 'dti-hikari-004',
+    offerId: 'dti-hikari',
+    category: 'internet',
+    programId: 's00000008091019',
+    materialId: '004',
+    kind: 'text',
+    width: 0,
+    height: 0,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIML9+FHAIA+1QFI+356PTE\" rel=\"nofollow\">DTIの光回線サービス「DTI 光」は最低利用期間も違約金もなし！</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www19.a8.net/0.gif?a8mat=4BIML9+FHAIA+1QFI+356PTE\" alt=\"\">",
+    // 解約・乗り換えのコラムのテキスト枠だけ。根拠は dti-hikari-002 と同じ
+    organicEnabled: true,
+    paidEnabled: false,
+    columnSlugs: ['internet-cancellation-fee-balance','internet-switching-order'],
+    notes: [
+      '最低利用期間はありませんが、工事費の分割払いの途中で解約すると、残りの工事費をまとめて支払います。',
+      '提供エリア・月額料金はリンク先で確認してください。',
+    ],
+  },
+  {
+    id: 'zoot-native-012',
+    offerId: 'zoot-native',
+    category: 'internet',
+    programId: 's00000001004013',
+    materialId: '012',
+    width: 300,
+    height: 250,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+5YC2K2+7QW+25GX8H\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www20.a8.net/svt/bgt?aid=261210566360&wid=001&eno=01&mid=s00000001004013012000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=4BIND2+5YC2K2+7QW+25GX8H\" alt=\"\">",
+    organicEnabled: false,
+    paidEnabled: false,
+    holdReason: '画像の「混雑しない。遅くならない。」が公式の「通信速度はベストエフォートであり、品質の保証はありません」と整合しない（2026-12-10 確認）',
+  },
+  {
+    id: 'zoot-native-009',
+    offerId: 'zoot-native',
+    category: 'internet',
+    programId: 's00000001004013',
+    materialId: '009',
+    width: 728,
+    height: 90,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+5YC2K2+7QW+25GA35\" rel=\"nofollow\">\n<img border=\"0\" width=\"728\" height=\"90\" alt=\"\" src=\"https://www29.a8.net/svt/bgt?aid=261210566360&wid=001&eno=01&mid=s00000001004013009000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www19.a8.net/0.gif?a8mat=4BIND2+5YC2K2+7QW+25GA35\" alt=\"\">",
+    organicEnabled: false,
+    paidEnabled: false,
+    holdReason: '画像の「混雑しない。遅くならない。」が公式の「通信速度はベストエフォートであり、品質の保証はありません」と整合しない（2026-12-10 確認）',
+  },
+  {
+    id: 'zoot-native-003',
+    offerId: 'zoot-native',
+    category: 'internet',
+    programId: 's00000001004013',
+    materialId: '003',
+    kind: 'text',
+    width: 0,
+    height: 0,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+5YC2K2+7QW+25EKCY\" rel=\"nofollow\">速度重視の新規格のインターネット。最大2カ月の無料体験。</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www19.a8.net/0.gif?a8mat=4BIND2+5YC2K2+7QW+25EKCY\" alt=\"\">",
+    // 速度低下・IPv6 のコラムのテキスト枠だけ。公式 interlink.or.jp/service/zootnative/・price・rule・taiken で確認（2026-12-10）
+    organicEnabled: true,
+    paidEnabled: false,
+    columnSlugs: ['internet-slow-at-night'],
+    notes: [
+      'フレッツ光（光ネクスト・光クロス）向けのプロバイダーです。フレッツ光の回線料金は別にかかります。',
+      'DS-Lite対応ルーター（またはNTTのホームゲートウェイと有料オプション）が必要です。',
+      '無料体験（サービス開始日の翌月末日まで）の終了後は、退会しない限り有料（月額1,100円・税込）で続きます。',
+      '通信速度は保証されません（ベストエフォート）。',
+    ],
+  },
+  {
+    id: 'zoot-native-010',
+    offerId: 'zoot-native',
+    category: 'internet',
+    programId: 's00000001004013',
+    materialId: '010',
+    width: 336,
+    height: 280,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+5YC2K2+7QW+25GHSX\" rel=\"nofollow\">\n<img border=\"0\" width=\"336\" height=\"280\" alt=\"\" src=\"https://www22.a8.net/svt/bgt?aid=261210566360&wid=001&eno=01&mid=s00000001004013010000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www13.a8.net/0.gif?a8mat=4BIND2+5YC2K2+7QW+25GHSX\" alt=\"\">",
+    organicEnabled: false,
+    paidEnabled: false,
+    holdReason: '画像の「混雑しない。遅くならない。」が公式の「通信速度はベストエフォートであり、品質の保証はありません」と整合しない（2026-12-10 確認）',
+  },
+  {
+    id: 'commufa-008',
+    offerId: 'commufa',
+    category: 'internet',
+    programId: 's00000017718071',
+    materialId: '008',
+    width: 100,
+    height: 100,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+8IM9BM+3SPO+BQRH8H\" rel=\"nofollow\">\n<img border=\"0\" width=\"100\" height=\"100\" alt=\"\" src=\"https://www23.a8.net/svt/bgt?aid=261210566515&wid=001&eno=01&mid=s00000017718071008000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www19.a8.net/0.gif?a8mat=4BIND2+8IM9BM+3SPO+BQRH8H\" alt=\"\">",
+    // 訴求（乗りかえ時の契約解除料等の全額還元・新規の初期費用0円）は代理店サイト commufa.shinseikatsu-portal.jp で確認（2026-12-10）。100×100 の枠は既存に無いため、現状は表示されない
+    organicEnabled: true,
+    paidEnabled: false,
+    notes: [
+      '愛知・岐阜・三重・静岡・長野の一部地域限定',
+    ],
+  },
+  {
+    id: 'commufa-002',
+    offerId: 'commufa',
+    category: 'internet',
+    programId: 's00000017718071',
+    materialId: '002',
+    kind: 'text',
+    width: 0,
+    height: 0,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+8IM9BM+3SPO+BQPZ82\" rel=\"nofollow\">超高速インターネットが1年間ずっと月額980円〜！【コミュファ光】</a>\n\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BIND2+8IM9BM+3SPO+BQPZ82\" alt=\"\">",
+    // 「その他の比較候補」・掲載サービス一覧のテキスト広告（internetOffers の commufa の affiliateHtml と同一）。代理店サイトの 1年間980円キャンペーン（ホーム1G 1年目980円・2年目以降5,170円 税込）と一致（2026-12-10 確認）
+    organicEnabled: true,
+    paidEnabled: false,
+  },
+  {
+    id: 'commufa-009',
+    offerId: 'commufa',
+    category: 'internet',
+    programId: 's00000017718071',
+    materialId: '009',
+    width: 300,
+    height: 250,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+8IM9BM+3SPO+BQROY9\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www27.a8.net/svt/bgt?aid=261210566515&wid=001&eno=01&mid=s00000017718071009000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www11.a8.net/0.gif?a8mat=4BIND2+8IM9BM+3SPO+BQROY9\" alt=\"\">",
+    organicEnabled: false,
+    paidEnabled: false,
+    holdReason: '画像の「中部5県でイチバン選ばれている（MM総研 2023年3月末時点）」を確認できない（代理店サイト・公式に記載なし。2026-12-10）',
+  },
+  {
+    id: 'commufa-007',
+    offerId: 'commufa',
+    category: 'internet',
+    programId: 's00000017718071',
+    materialId: '007',
+    width: 468,
+    height: 60,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+8IM9BM+3SPO+BQR9IP\" rel=\"nofollow\">\n<img border=\"0\" width=\"468\" height=\"60\" alt=\"\" src=\"https://www27.a8.net/svt/bgt?aid=261210566515&wid=001&eno=01&mid=s00000017718071007000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www16.a8.net/0.gif?a8mat=4BIND2+8IM9BM+3SPO+BQR9IP\" alt=\"\">",
+    organicEnabled: false,
+    paidEnabled: false,
+    holdReason: '画像の「中部5県でイチバン選ばれている（MM総研 2023年3月末時点）」を確認できない（代理店サイト・公式に記載なし。2026-12-10）',
+  },
+  {
+    id: 'fon-hikari-009',
+    offerId: 'fon-hikari',
+    category: 'internet',
+    programId: 's00000023877001',
+    materialId: '009',
+    width: 300,
+    height: 250,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+AJUKQA+548I+609HT\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www21.a8.net/svt/bgt?aid=261210566638&wid=001&eno=01&mid=s00000023877001009000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BIND2+AJUKQA+548I+609HT\" alt=\"\">",
+    organicEnabled: false,
+    paidEnabled: false,
+    holdReason: '画像の「月額¥3,980（税抜）・税込¥4,378」は旧料金（2026/6/9 までの申込分。現在は税込4,928円）（fon.ne.jp/fon-hikari/ 2026-12-10 確認）',
+  },
+  {
+    id: 'fon-hikari-002',
+    offerId: 'fon-hikari',
+    category: 'internet',
+    programId: 's00000023877001',
+    materialId: '002',
+    kind: 'text',
+    width: 0,
+    height: 0,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+AJUKQA+548I+5Z6WY\" rel=\"nofollow\">下り最大2Gbpsの超高速光回線【Fon光】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BIND2+AJUKQA+548I+5Z6WY\" alt=\"\">",
+    // 「その他の比較候補」・掲載サービス一覧のテキスト広告（internetOffers の fon-hikari の affiliateHtml と同一）。「下り最大2Gbps」は公式 FAQ と一致（技術規格上の最大値・速度保障なし。fon.ne.jp/fon-hikari/faq・/area 2026-12-10 確認）
+    organicEnabled: true,
+    paidEnabled: false,
+  },
+  {
+    id: 'fon-hikari-003',
+    offerId: 'fon-hikari',
+    category: 'internet',
+    programId: 's00000023877001',
+    materialId: '003',
+    kind: 'text',
+    width: 0,
+    height: 0,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+AJUKQA+548I+5ZMCI\" rel=\"nofollow\">2Gbpsを安く使いたいならFon光</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BIND2+AJUKQA+548I+5ZMCI\" alt=\"\">",
+    organicEnabled: false,
+    paidEnabled: false,
+    holdReason: '「2Gbpsを安く使いたいなら」の比較根拠が公式に無い（2026-12-10 確認）',
+  },
+  {
+    id: 'biglobe-aun-006',
+    offerId: 'biglobe-aun',
+    category: 'internet',
+    programId: 's00000016275008',
+    materialId: '006',
+    width: 300,
+    height: 250,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+BH6ULU+3HKU+1BNYOX\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www23.a8.net/svt/bgt?aid=261210566694&wid=001&eno=01&mid=s00000016275008006000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www19.a8.net/0.gif?a8mat=4BIND2+BH6ULU+3HKU+1BNYOX\" alt=\"\">",
+    organicEnabled: false,
+    paidEnabled: false,
+    holdReason: 'キャッシュバック額（画像 最大50,000円・A8のPR文 最大45,000円）と、アウンカンパニーの専用申込窓口の条件を確認できない（2026-12-10）',
+  },
+  {
+    id: 'biglobe-aun-004',
+    offerId: 'biglobe-aun',
+    category: 'internet',
+    programId: 's00000016275008',
+    materialId: '004',
+    width: 468,
+    height: 60,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+BH6ULU+3HKU+1BNJ9D\" rel=\"nofollow\">\n<img border=\"0\" width=\"468\" height=\"60\" alt=\"\" src=\"https://www26.a8.net/svt/bgt?aid=261210566694&wid=001&eno=01&mid=s00000016275008004000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www16.a8.net/0.gif?a8mat=4BIND2+BH6ULU+3HKU+1BNJ9D\" alt=\"\">",
+    organicEnabled: false,
+    paidEnabled: false,
+    holdReason: 'キャッシュバック額（画像 最大50,000円・A8のPR文 最大45,000円）と、アウンカンパニーの専用申込窓口の条件を確認できない（2026-12-10）',
+  },
+  {
+    id: 'biglobe-aun-007',
+    offerId: 'biglobe-aun',
+    category: 'internet',
+    programId: 's00000016275008',
+    materialId: '007',
+    width: 234,
+    height: 60,
+    html: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+BH6ULU+3HKU+1BO6EP\" rel=\"nofollow\">\n<img border=\"0\" width=\"234\" height=\"60\" alt=\"\" src=\"https://www23.a8.net/svt/bgt?aid=261210566694&wid=001&eno=01&mid=s00000016275008007000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www12.a8.net/0.gif?a8mat=4BIND2+BH6ULU+3HKU+1BO6EP\" alt=\"\">",
+    organicEnabled: false,
+    paidEnabled: false,
+    holdReason: 'キャッシュバック額（画像 最大50,000円・A8のPR文 最大45,000円）と、アウンカンパニーの専用申込窓口の条件を確認できない（2026-12-10）',
+  },
 ]
 
 /**
@@ -370,8 +646,7 @@ export const bannerCreatives: BannerCreative[] = [
  * - BIGLOBE WiMAX 024（s00000000040014024000）：既存の biglobe-wimax-024 と同じ素材・同じ a8mat（計測用サーバー名だけ違う）。重複のため既存を維持
  * - s00000021322002 の 015（250×250）・005（240×120）：a8mat が電気料金診断の「リミックスでんき」と同じプログラム。ネット回線ページには掲載しない
  * - s00000017675001 の 022（728×90）・008（320×50）：既存の案件と一致せず、案件名・掲載条件が未確認のため保留
- * - 2026-12-10 の新規5案件・18素材（DTI光・ZOOT NATIVE・コミュファ光・Fon光・BIGLOBE光（アウン））：全素材を公開保留。
- *   素材・保留理由・確認先は docs/maintenance/affiliate-batch-2026-12-10.md
+ * - 2026-12-10 の新規5案件・18素材は bannerCreatives に登録済み（掲載状況・確認先は docs/maintenance/affiliate-batch-2026-12-10.md）
  */
 
 /** 案件ごとの公開スイッチ（素材が有効でも、ここが false なら出さない） */
@@ -389,6 +664,12 @@ export const bannerPrograms: Record<string, { organic: boolean; paid: boolean }>
   freemax: { organic: true, paid: false },
   // エネチェンジ（電気代）：自然検索向けの電気代診断だけ。広告専用LP・有料流入には出さない
   enechange: { organic: true, paid: false },
+  // 2026-12-10 の新規5案件：広告専用LP はリスティング条件の確認まで OFF。BIGLOBE光（アウン）は素材がすべて無効のため案件も OFF
+  'dti-hikari': { organic: true, paid: false },
+  'zoot-native': { organic: true, paid: false },
+  commufa: { organic: true, paid: false },
+  'fon-hikari': { organic: true, paid: false },
+  'biglobe-aun': { organic: false, paid: false },
 }
 
 /**

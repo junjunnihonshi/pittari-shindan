@@ -33,6 +33,8 @@ export interface BannerContext {
   excludeOfferIds?: readonly string[]
   /** 案件ごとの追加条件（回答と明確に合わない案件を除くなど）。false の案件は出さない */
   isOfferAllowed?: (offerId: string) => boolean
+  /** コラム記事の slug（記事を指定した素材 columnSlugs は、その記事でだけ候補にする） */
+  columnSlug?: string
 }
 
 export type BannerSelection = Partial<Record<BannerPlacement, BannerCreative>>
@@ -52,6 +54,7 @@ export function eligibleBanners(ctx: BannerContext, placement: BannerPlacement):
     .filter((c) => bannerPrograms[c.offerId]?.[ctx.page] === true)
     .filter((c) => !ctx.allowOfferIds || ctx.allowOfferIds.includes(c.offerId))
     .filter((c) => !ctx.excludeOfferIds?.includes(c.offerId))
+    .filter((c) => !c.columnSlugs || (ctx.columnSlug !== undefined && c.columnSlugs.includes(ctx.columnSlug)))
     .filter((c) => !ctx.isOfferAllowed || ctx.isOfferAllowed(c.offerId))
     .sort((a, b) => rank(a) - rank(b))
 }
@@ -208,6 +211,8 @@ export interface ColumnBannerContext {
   lineTypes: ColumnAdLineType[] | 'all'
   /** 広告のカテゴリ（記事のカテゴリ。未指定はネット回線） */
   category?: BannerCategory
+  /** 記事の slug（記事を指定したテキスト広告を選ぶ） */
+  slug?: string
 }
 
 /**
@@ -217,7 +222,7 @@ export interface ColumnBannerContext {
  */
 export function selectColumnBanners(ctx: ColumnBannerContext): BannerSelection {
   // eligibleBanners はページ区分・素材・案件・掲載場所の有効設定だけを見る（phase は使わない）
-  const base: BannerContext = { category: ctx.category ?? 'internet', page: 'organic', phase: 'entry', sideGutter: ctx.sideGutter, contentWidth: ctx.contentWidth, mobile: ctx.mobile }
+  const base: BannerContext = { category: ctx.category ?? 'internet', page: 'organic', phase: 'entry', sideGutter: ctx.sideGutter, contentWidth: ctx.contentWidth, mobile: ctx.mobile, columnSlug: ctx.slug }
   const typeRank = (offerId: string) => {
     if (ctx.lineTypes === 'all') return 0
     const ranks = offerLineTypes(offerId).map((t) => (ctx.lineTypes as ColumnAdLineType[]).indexOf(t)).filter((i) => i >= 0)
@@ -241,6 +246,17 @@ export function selectColumnBanners(ctx: ColumnBannerContext): BannerSelection {
   const usedOffers = new Set<string>()
   const usedCreatives = new Set<string>()
   for (const placement of ['column_inline', 'column_inline_upper', 'column_right', 'column_left', 'column_bottom'] as BannerPlacement[]) {
+    // 本文前半：記事を指定したテキスト広告（columnSlugs）があれば、バナーの代わりに1つだけ出す（枠の数は増やさない）
+    const text =
+      placement === 'column_inline_upper'
+        ? eligibleBanners(base, placement).find((c) => c.kind === 'text' && c.columnSlugs && !usedOffers.has(c.offerId))
+        : undefined
+    if (text) {
+      selection[placement] = text
+      usedOffers.add(text.offerId)
+      usedCreatives.add(text.id)
+      continue
+    }
     const sizes = sizesFor(placement)
     if (!sizes.length) continue
     const candidates = eligibleBanners(base, placement)

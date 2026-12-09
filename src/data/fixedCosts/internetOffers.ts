@@ -345,6 +345,75 @@ export const internetOffers: InternetOffer[] = [
     // 結果カード2件とは別の「その他の比較候補」として、診断タイプと回答が合うときだけ表示する
     extraCandidate: true,
   },
+  // 2026-12-10 追加。広告コードは bannerCatalog の同じ素材（dti-hikari-002・commufa-002・fon-hikari-002）と同一
+  {
+    id: 'dti-hikari',
+    name: 'DTI光',
+    supportedTypes: ['cost-fiber'],
+    affiliateHtml: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIML9+FHAIA+1QFI+356XJ6\" rel=\"nofollow\">最低利用期間も違約金もないお得なインターネット回線は「DTI 光」</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BIML9+FHAIA+1QFI+356XJ6\" alt=\"\">",
+    enabled: true,
+    priority: 40,
+    description:
+      '光回線の候補です。利用規約上の最低利用期間はありません（2026年12月確認）。工事費の分割払いの途中で解約すると、残りの工事費をまとめて支払います。提供エリアや月額料金、最新の特典はリンク先で確認してください。',
+    labels: ['光回線', '料金重視'],
+    points: ['毎月の料金を重視したい方', '契約期間の縛りを避けたい方'],
+    compare: {
+      line: '光回線',
+      construction: '必要な場合あり',
+      usage: '自宅',
+      check: '提供エリア・料金・工事費（最低利用期間はなし。工事費の分割払い中に解約すると残額の支払いあり）',
+    },
+    requiresConstruction: true,
+    portable: false,
+    // 最低利用期間がない（利用規約第16条）ため、引越し予定のある人に優先して表示する
+    movingFriendly: true,
+  },
+  {
+    id: 'commufa',
+    name: 'コミュファ光',
+    supportedTypes: ['speed-fiber', 'balanced-fiber', 'cost-fiber'],
+    affiliateHtml: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+8IM9BM+3SPO+BQPZ82\" rel=\"nofollow\">超高速インターネットが1年間ずっと月額980円〜！【コミュファ光】</a>\n\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BIND2+8IM9BM+3SPO+BQPZ82\" alt=\"\">",
+    enabled: true,
+    priority: 40,
+    description:
+      '愛知・岐阜・三重・静岡・長野の一部地域が提供対象の光回線の候補です。お住まいが提供エリアか、建物条件、最新の料金・キャンペーンの条件はリンク先で確認してください。',
+    labels: ['光回線', '愛知・岐阜・三重・静岡・長野の一部地域限定'],
+    points: ['愛知・岐阜・三重・静岡・長野にお住まいの方', '1年目と2年目以降の月額料金を比べて選びたい方'],
+    compare: {
+      line: '光回線',
+      construction: '必要な場合あり',
+      usage: '自宅',
+      check:
+        '提供エリア（愛知・岐阜・三重・静岡・長野の一部地域）。「1年間980円キャンペーン」はホーム1Gの場合、1年目 月額980円・2年目以降 月額5,170円（税込）で、指定のWEBページからの新規申込などが条件です。他社からの乗りかえ特典（光乗りかえキャンペーン2）とは併用できません（2026年12月確認）',
+    },
+    requiresConstruction: true,
+    portable: false,
+    // 地域を回答から判定できないため、結果カード（最大2件）には入れず「その他の比較候補」（地域限定の追加候補）として出す
+    extraCandidate: true,
+  },
+  {
+    id: 'fon-hikari',
+    name: 'Fon光',
+    supportedTypes: ['speed-fiber', 'balanced-fiber'],
+    affiliateHtml: "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIND2+AJUKQA+548I+5Z6WY\" rel=\"nofollow\">下り最大2Gbpsの超高速光回線【Fon光】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BIND2+AJUKQA+548I+5Z6WY\" alt=\"\">",
+    enabled: true,
+    priority: 39,
+    description:
+      '一部地域が提供対象の光回線の候補です。広告の「下り最大2Gbps」は技術規格上の最大値（理論値）で、実際の通信速度を示すものではなく、速度の保証もありません。提供エリア、契約期間、最新の料金はリンク先で確認してください。',
+    labels: ['光回線', '一部地域限定'],
+    points: ['速度を重視して光回線を比較したい方', '提供エリアを確認して選びたい方'],
+    compare: {
+      line: '光回線',
+      construction: '必要',
+      usage: '自宅',
+      check:
+        '提供エリア（2ギガは北海道・関東・東海・関西・福岡・佐賀・広島・岡山の一部地域）。最大速度は理論値で、速度の保証はありません。契約期間・解約時の条件',
+    },
+    requiresConstruction: true,
+    portable: false,
+    // 地域を回答から判定できないため、結果カード（最大2件）には入れず「その他の比較候補」（地域限定の追加候補）として出す
+    extraCandidate: true,
+  },
 ]
 
 /**

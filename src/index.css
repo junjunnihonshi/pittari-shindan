@@ -6556,6 +6556,41 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   top: 0;
   left: 0;
 }
+/* テキスト広告：広告コードはそのまま。リンク文字列を本文の幅で折り返す */
+.ad-banner--text {
+  align-items: stretch;
+  max-width: 100%;
+}
+.ad-banner--text .ad-banner__label {
+  align-self: center;
+}
+.ad-banner--text .ad-banner__frame {
+  overflow: visible;
+  padding: 12px 14px;
+  border: 1px solid #d5e0ea;
+  border-radius: 6px;
+  background: #f7fafc;
+}
+.ad-banner--text .ad-banner__code {
+  line-height: 1.6;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.ad-banner--text .ad-banner__code a {
+  display: inline;
+}
+/* 広告枠の外側の注記（地域・料金・条件） */
+.ad-banner__notes {
+  max-width: 100%;
+  margin: 8px 0 0;
+  padding: 0 0 0 1.2em;
+  color: #3f5568;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.ad-banner__notes li {
+  margin: 0;
+}
 .ad-banner--side {
   position: absolute;
   top: 56px;
