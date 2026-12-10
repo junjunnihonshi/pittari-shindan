@@ -552,6 +552,10 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
       'internet-unused-options': '明細を整理してもネット代が高いと感じたら、回線の種類から見直してみませんか？ 住まいや普段の使い方など8つの質問で、比較したい回線タイプを無料で確認できます。',
       'internet-mobile-bundle-discount': 'セット割に合わせて回線を選ぶ前に、自宅ではどんな回線が合うのか確認してみませんか？ 8つの質問で回線タイプを絞り、スマホ代と合わせて比較する材料にできます。',
       'internet-cashback-checklist': '特典の金額を比べる前に、自分の住まいや使い方に合う回線タイプを確認してみませんか？ 無料診断で候補を絞ってから、各社の料金や受取条件を比べると選びやすくなります。',
+      // 第13〜15回（pittari-columns-internet-13-15。原稿の [[DIAGNOSIS_CTA_MID]] の位置に置く誘導文）
+      'provider-only-switch': '接続サービスの見直しで足りるのか、回線ごと変えるべきか迷ったら、今の住まいや使い方に合う回線タイプを確認してみませんか？ 診断だけなら、現在の契約を変更する必要はありません。',
+      'fiber-for-frequent-moves': '引っ越しの予定がある方は、次の住まいでも使いやすい回線タイプを確認してみませんか？ 工事の可否や使い方など8つの質問から、比較したい回線タイプを無料で整理できます。',
+      'private-fiber-vs-hikari-collab': '光コラボと独自回線のどちらにするか決める前に、自宅に合う回線タイプを確認してみませんか？ 8つの質問で、光回線以外も含めて比較したい候補を無料で整理できます。',
       'winter-electricity-bill': "暖房の使い方に気をつけていても、契約している電気料金プランが現在の暮らしに合っていないことがあります。 住まいや世帯人数、電気の使い方から、ご家庭に合った見直しの方向性を確認してみませんか。",
       'home-router-window-placement': '置き場所を変えても通信に不満があるなら、今の使い方に合う回線タイプも確認してみましょう。診断だけなら、現在の契約を変更する必要はありません。',
     }
@@ -591,9 +595,12 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
     const starts = blockPositions(blocks)
     assert.ok(upperIndex !== undefined, `${c.slug}: 本文前半の広告の位置がありません`)
     assert.ok(starts[upperIndex!] >= 0.25 && starts[upperIndex!] <= 0.35 && starts[upperIndex!] <= headingPosition(blocks, c.midCta!.beforeHeading) - 0.06, `${c.slug}: 本文前半の広告の位置 ${starts[upperIndex!]}`)
-    assert.ok(inline, `${c.slug}: 本文後半の広告の位置がありません`)
-    const ip = headingPosition(blocks, inline!)
-    assert.ok(ip >= 0.65 && ip <= 0.8 && inline !== c.midCta?.beforeHeading, `${c.slug}: 本文後半の広告の位置 ${ip}`)
+    // 第15回は本文の65〜80%に使える見出しが無い（最後の見出しは末尾CTAに近い）ため、本文後半の広告を置かない
+    const noInline = ['private-fiber-vs-hikari-collab']
+    if (noInline.includes(c.slug)) assert.equal(inline, undefined, `${c.slug}: 本文後半の広告`)
+    else assert.ok(inline, `${c.slug}: 本文後半の広告の位置がありません`)
+    const ip = inline ? headingPosition(blocks, inline) : 1
+    if (inline) assert.ok(ip >= 0.65 && ip <= 0.8 && inline !== c.midCta?.beforeHeading, `${c.slug}: 本文後半の広告の位置 ${ip}`)
     if (side) {
       const sp = headingPosition(blocks, side)
       const mp = headingPosition(blocks, c.midCta!.beforeHeading)

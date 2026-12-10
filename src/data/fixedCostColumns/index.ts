@@ -25,6 +25,9 @@ import { rentalHikariOutlet } from './articles/rentalHikariOutlet.ts'
 import { rentalNoFiberConstruction } from './articles/rentalNoFiberConstruction.ts'
 import { singlePersonTethering } from './articles/singlePersonTethering.ts'
 import { winterElectricityBill } from './articles/winterElectricityBill.ts'
+import { providerOnlySwitch } from './articles/providerOnlySwitch.ts'
+import { fiberForFrequentMoves } from './articles/fiberForFrequentMoves.ts'
+import { privateFiberVsHikariCollab } from './articles/privateFiberVsHikariCollab.ts'
 
 export type FixedCostColumnCategoryId = 'internet' | 'electricity'
 /** バナー広告の回線タイプ（光回線・ホームルーター・モバイルWi-Fi） */
@@ -130,6 +133,9 @@ export const fixedCostColumns: FixedCostColumn[] = [
   internetMobileBundleDiscount,
   internetCashbackChecklist,
   winterElectricityBill,
+  providerOnlySwitch,
+  fiberForFrequentMoves,
+  privateFiberVsHikariCollab,
 ]
 
 export const fixedCostColumnListPath = '/columns/fixed-cost/'

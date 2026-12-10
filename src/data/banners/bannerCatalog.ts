@@ -482,7 +482,7 @@ export const bannerCreatives: BannerCreative[] = [
     // 速度低下・IPv6 のコラムのテキスト枠だけ。公式 interlink.or.jp/service/zootnative/・price・rule・taiken で確認（2026-12-10）
     organicEnabled: true,
     paidEnabled: false,
-    columnSlugs: ['internet-slow-at-night'],
+    columnSlugs: ['internet-slow-at-night', 'provider-only-switch'],
     notes: [
       'フレッツ光（光ネクスト・光クロス）向けのプロバイダーです。フレッツ光の回線料金は別にかかります。',
       'DS-Lite対応ルーター（またはNTTのホームゲートウェイと有料オプション）が必要です。',
@@ -532,6 +532,12 @@ export const bannerCreatives: BannerCreative[] = [
     // 「その他の比較候補」・掲載サービス一覧のテキスト広告（internetOffers の commufa の affiliateHtml と同一）。代理店サイトの 1年間980円キャンペーン（ホーム1G 1年目980円・2年目以降5,170円 税込）と一致（2026-12-10 確認）
     organicEnabled: true,
     paidEnabled: false,
+    // コラムは独自回線と光コラボの比較記事の本文前半だけ。注記は案件カード（internetOffers の commufa の compare.check）と同じ地域・キャンペーン条件
+    columnSlugs: ['private-fiber-vs-hikari-collab'],
+    notes: [
+      '提供エリアは愛知・岐阜・三重・静岡・長野の一部地域です。お住まいが提供エリアかはリンク先で確認してください。',
+      '「1年間980円キャンペーン」はホーム1Gの場合、1年目 月額980円・2年目以降 月額5,170円（税込）で、指定のWEBページからの新規申込などが条件です。他社からの乗りかえ特典（光乗りかえキャンペーン2）とは併用できません（2026年12月確認）。',
+    ],
   },
   {
     id: 'commufa-009',

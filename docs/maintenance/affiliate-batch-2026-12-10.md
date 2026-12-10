@@ -18,10 +18,10 @@ A8.net の新規提携5案件・18素材（バナー12・テキスト6）の登�
 | dti-hikari-004 | dti-hikari-004 | テキスト | 掲載 | コラム internet-cancellation-fee-balance・internet-switching-order の本文前半 |
 | zoot-native-001 | zoot-native-012 | バナー 300×250 | 保留 | — |
 | zoot-native-002 | zoot-native-009 | バナー 728×90 | 保留 | — |
-| zoot-native-003 | zoot-native-003 | テキスト | 掲載 | コラム internet-slow-at-night の本文前半だけ（診断ページには出さない） |
+| zoot-native-003 | zoot-native-003 | テキスト | 掲載 | コラム internet-slow-at-night・provider-only-switch（2026-12-10 追加）の本文前半だけ（診断ページには出さない） |
 | zoot-native-004 | zoot-native-010 | バナー 336×280 | 保留 | — |
 | commufa-001 | commufa-008 | バナー 100×100 | 有効（該当サイズの枠が無く、現状は表示されない） | — |
-| commufa-002 | commufa-002 | テキスト | 掲載 | 診断結果の「その他の比較候補」（光回線タイプ）・掲載サービス一覧 |
+| commufa-002 | commufa-002 | テキスト | 掲載 | 診断結果の「その他の比較候補」（光回線タイプ）・掲載サービス一覧・コラム private-fiber-vs-hikari-collab の本文前半（2026-12-10 追加。カードと同じ地域・キャンペーン注記） |
 | commufa-003 | commufa-009 | バナー 300×250 | 保留 | — |
 | commufa-004 | commufa-007 | バナー 468×60 | 保留 | — |
 | fon-hikari-001 | fon-hikari-009 | バナー 300×250 | 保留 | — |
@@ -54,3 +54,16 @@ A8.net の新規提携5案件・18素材（バナー12・テキスト6）の登�
 ## 既存の結果への影響
 
 DTI光の追加で、全18,432通り（回答4,608×任意条件4）のうち 542通りで結果カードが変わる：速度重視・引越し予定ありの比較候補 otegaru+biglobe → otegaru+dti-hikari（429通り）、料金重視・引越し予定ありの otegaru+gmo-hikari → otegaru+dti-hikari（113通り）。コミュファ光・Fon光は「その他の比較候補」だけで、結果カードは変わらない（checkFixedCost で確認）。
+
+## ネット回線コラム第13〜15回の広告（2026-12-10）
+
+| 記事 | 掲載したテキスト広告 | 判断 |
+|---|---|---|
+| provider-only-switch（第13回） | zoot-native-003 | 本文が ZOOT NATIVE をフレッツ光向け IPoE 接続サービスの例として扱う記事。既存の注記（回線料金別・DS-Lite対応機器・無料体験後は有料・速度保証なし）をそのまま表示 |
+| fiber-for-frequent-moves（第14回） | なし（dti-hikari-004 は掲載しない） | 広告文「最低利用期間も違約金もなし」に対し、公式ご注意事項の「最低利用期間内に解約した場合の契約解除料（他の光コラボへの事業者変更）」の例外を確認できていない。転居・短期解約を扱う記事では読者に直接関係するため、既存記事の注記を変えずに例外を表示できない以上、掲載しない。既存の広告選定（回線タイプ 全般）だけで公開 |
+| private-fiber-vs-hikari-collab（第15回） | commufa-002 | 案件カードの compare.check と同じ提供エリア・1年間980円キャンペーン条件（ホーム1G 1年目980円・2年目以降5,170円 税込、指定WEBページからの新規申込、光乗りかえキャンペーン2と併用不可）を注記に表示。本文前半のテキスト枠は1記事1つのため fon-hikari-002 は追加しない |
+
+### A8 提出対象URL（追加分）
+
+- https://pittari-shindan-navi.com/columns/fixed-cost/provider-only-switch/ （zoot-native-003）
+- https://pittari-shindan-navi.com/columns/fixed-cost/private-fiber-vs-hikari-collab/ （commufa-002）
