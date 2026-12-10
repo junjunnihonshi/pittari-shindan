@@ -28,6 +28,9 @@ import { winterElectricityBill } from './articles/winterElectricityBill.ts'
 import { providerOnlySwitch } from './articles/providerOnlySwitch.ts'
 import { fiberForFrequentMoves } from './articles/fiberForFrequentMoves.ts'
 import { privateFiberVsHikariCollab } from './articles/privateFiberVsHikariCollab.ts'
+import { apartmentVdslVsFiber } from './articles/apartmentVdslVsFiber.ts'
+import { fiber1gVs10g } from './articles/fiber1gVs10g.ts'
+import { singleLivingFiberVsHomeRouter } from './articles/singleLivingFiberVsHomeRouter.ts'
 
 export type FixedCostColumnCategoryId = 'internet' | 'electricity'
 /** バナー広告の回線タイプ（光回線・ホームルーター・モバイルWi-Fi） */
@@ -136,6 +139,9 @@ export const fixedCostColumns: FixedCostColumn[] = [
   providerOnlySwitch,
   fiberForFrequentMoves,
   privateFiberVsHikariCollab,
+  apartmentVdslVsFiber,
+  fiber1gVs10g,
+  singleLivingFiberVsHomeRouter,
 ]
 
 export const fixedCostColumnListPath = '/columns/fixed-cost/'

@@ -67,3 +67,17 @@ DTI光の追加で、全18,432通り（回答4,608×任意条件4）のうち 54
 
 - https://pittari-shindan-navi.com/columns/fixed-cost/provider-only-switch/ （zoot-native-003）
 - https://pittari-shindan-navi.com/columns/fixed-cost/private-fiber-vs-hikari-collab/ （commufa-002）
+
+## ネット回線コラム第16〜18回の広告（2026-12-11）
+
+支給の articles.json は3本とも `offers: []`（記事別の許可リストを追加しない）。記事を指定したテキスト広告（columnSlugs）は追加せず、既存の自動選定（adLineTypes）だけで表示する。保留12素材・広告専用LPの新規5案件 OFF は変更なし。
+
+| 記事 | 回線タイプ | 判断 |
+|---|---|---|
+| apartment-vdsl-vs-fiber（第16回） | fiber・home-router | 光回線・工事不要回線の既存有効素材。地域限定のコミュファ光 002 は追加しない。本文の65〜80%に使える見出しが無い（該当は最後の見出しだけ）ため、第15回と同じく本文後半の広告なし |
+| fiber-1g-vs-10g（第17回） | fiber | 既存の光回線素材（BIGLOBE光・おてがる光）だけ。10ギガ対応をうたう素材は無く、Fon光 002（最大2Gbps）は10ギガの候補として追加しない |
+| single-living-fiber-vs-home-router（第18回） | fiber・home-router | 光回線・ホームルーターの既存有効素材を比較文脈で表示。本文の料金例は架空の試算で、広告の案件・料金とは結び付けない |
+
+### A8 提出対象URL（追加分）
+
+なし（2026-12-10 の新規5案件の素材は、第16〜18回には掲載していない）。

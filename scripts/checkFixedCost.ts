@@ -556,6 +556,10 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
       'provider-only-switch': '接続サービスの見直しで足りるのか、回線ごと変えるべきか迷ったら、今の住まいや使い方に合う回線タイプを確認してみませんか？ 診断だけなら、現在の契約を変更する必要はありません。',
       'fiber-for-frequent-moves': '引っ越しの予定がある方は、次の住まいでも使いやすい回線タイプを確認してみませんか？ 工事の可否や使い方など8つの質問から、比較したい回線タイプを無料で整理できます。',
       'private-fiber-vs-hikari-collab': '光コラボと独自回線のどちらにするか決める前に、自宅に合う回線タイプを確認してみませんか？ 8つの質問で、光回線以外も含めて比較したい候補を無料で整理できます。',
+      // 第16〜18回（pittari-columns-internet-16-18 の articles.json の midCta.lead）
+      'apartment-vdsl-vs-fiber': '今の建物で使える設備や工事の可否を踏まえて、光回線と工事不要の回線を比較してみませんか？',
+      'fiber-1g-vs-10g': '速度だけでなく、利用する機器や普段の使い方に合う回線タイプを無料診断で整理してみましょう。',
+      'single-living-fiber-vs-home-router': '住まいの設備や利用期間によって、費用を抑えやすい回線は変わります。自分の条件に合うタイプを無料で確認してみましょう。',
       'winter-electricity-bill': "暖房の使い方に気をつけていても、契約している電気料金プランが現在の暮らしに合っていないことがあります。 住まいや世帯人数、電気の使い方から、ご家庭に合った見直しの方向性を確認してみませんか。",
       'home-router-window-placement': '置き場所を変えても通信に不満があるなら、今の使い方に合う回線タイプも確認してみましょう。診断だけなら、現在の契約を変更する必要はありません。',
     }
@@ -595,8 +599,8 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
     const starts = blockPositions(blocks)
     assert.ok(upperIndex !== undefined, `${c.slug}: 本文前半の広告の位置がありません`)
     assert.ok(starts[upperIndex!] >= 0.25 && starts[upperIndex!] <= 0.35 && starts[upperIndex!] <= headingPosition(blocks, c.midCta!.beforeHeading) - 0.06, `${c.slug}: 本文前半の広告の位置 ${starts[upperIndex!]}`)
-    // 第15回は本文の65〜80%に使える見出しが無い（最後の見出しは末尾CTAに近い）ため、本文後半の広告を置かない
-    const noInline = ['private-fiber-vs-hikari-collab']
+    // 第15回・第16回は本文の65〜80%に使える見出しが無い（最後の見出しは末尾CTAに近い）ため、本文後半の広告を置かない
+    const noInline = ['private-fiber-vs-hikari-collab', 'apartment-vdsl-vs-fiber']
     if (noInline.includes(c.slug)) assert.equal(inline, undefined, `${c.slug}: 本文後半の広告`)
     else assert.ok(inline, `${c.slug}: 本文後半の広告の位置がありません`)
     const ip = inline ? headingPosition(blocks, inline) : 1
