@@ -560,6 +560,14 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
       'apartment-vdsl-vs-fiber': '今の建物で使える設備や工事の可否を踏まえて、光回線と工事不要の回線を比較してみませんか？',
       'fiber-1g-vs-10g': '速度だけでなく、利用する機器や普段の使い方に合う回線タイプを無料診断で整理してみましょう。',
       'single-living-fiber-vs-home-router': '住まいの設備や利用期間によって、費用を抑えやすい回線は変わります。自分の条件に合うタイプを無料で確認してみましょう。',
+      // 第19〜21回（pittari-columns-internet-19-21 の articles.json の midCta.lead）
+      'internet-before-fiber-installation': '光回線の工事を待つ間だけでなく、開通後も使い続ける回線のタイプを整理してみませんか？',
+      'wifi-router-rental-vs-buy': '機器の費用だけでなく、住まいや使い方に合う回線も一緒に見直してみませんか？',
+      'fiber-switch-landline-number': '固定電話を残す予定なら、まず自宅に合うネット回線の種類を整理し、候補の電話サービスを確認してみましょう。',
+      // 第22〜24回（pittari-columns-internet-22-24 の articles.json の midCta.lead）
+      'home-router-vs-mobile-wifi': '家で使う時間や外出先での利用頻度を整理して、生活に合う回線タイプを確認してみませんか？',
+      'online-game-ping-internet': 'ゲームのほかに動画や仕事でも使うなら、住まいと利用目的に合う回線タイプを整理してみましょう。',
+      'fiber-initial-contract-cancellation': '解除の手続きや現在の契約状況を整理できたら、次の契約に向けて住まいと使い方に合う回線タイプを確認しましょう。',
       'winter-electricity-bill': "暖房の使い方に気をつけていても、契約している電気料金プランが現在の暮らしに合っていないことがあります。 住まいや世帯人数、電気の使い方から、ご家庭に合った見直しの方向性を確認してみませんか。",
       'home-router-window-placement': '置き場所を変えても通信に不満があるなら、今の使い方に合う回線タイプも確認してみましょう。診断だけなら、現在の契約を変更する必要はありません。',
     }
@@ -594,6 +602,25 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
     }
     if (types === null) throw new Error(`${c.slug}: 広告の回線タイプ`)
     assert.ok(types === 'all' || (types.length > 0 && types.every((t) => ['fiber', 'home-router', 'mobile-wifi'].includes(t))), c.slug)
+    // 第24回（初期契約解除）は本文中・左右の広告を出さず、記事下部の枠だけ（解約手続き・188 の案内の前後に申込を促す広告を置かない）
+    const bottomOnlySlugs = ['fiber-initial-contract-cancellation']
+    assert.equal(c.bodyAds === false, bottomOnlySlugs.includes(c.slug), `${c.slug}: 本文中の広告の例外`)
+    if (c.bodyAds === false) {
+      const row: string[] = []
+      for (const layout of layouts) {
+        const sel = selectColumnBanners({ ...layout, lineTypes: types, slug: c.slug, bottomOnly: true })
+        assert.deepEqual(Object.keys(sel).filter((p) => p !== 'column_bottom'), [], `${c.slug} ${layout.name}: 本文中・左右の広告`)
+        const b = sel.column_bottom
+        if (b) {
+          assert.ok(b.organicEnabled && bannerPrograms[b.offerId]?.organic === true && !b.holdReason && !b.columnSlugs, `${c.slug}: ${b.id}`)
+          assert.ok(types === 'all' || offerLineTypes(b.offerId).some((t) => types.includes(t)), `${c.slug}: ${b.id} は記事の回線タイプと合わない`)
+          assert.ok(b.width <= layout.contentWidth, `${c.slug} ${layout.name}`)
+        }
+        row.push(`${layout.name}:${b ? `bottom=${b.id}` : '-'}`)
+      }
+      summary.push(`${c.slug} [${types === 'all' ? '全般' : types.join('/')}・記事下部のみ] ${row.join(' ')}`)
+      continue
+    }
     const blocks = parseFixedCostBody(c.body)
     const { inline, side, upperIndex } = columnAdAnchors(blocks, c.midCta?.beforeHeading)
     const starts = blockPositions(blocks)

@@ -213,6 +213,8 @@ export interface ColumnBannerContext {
   category?: BannerCategory
   /** 記事の slug（記事を指定したテキスト広告を選ぶ） */
   slug?: string
+  /** 記事下部の枠だけを選ぶ（本文中・左右の広告を出さない記事） */
+  bottomOnly?: boolean
 }
 
 /**
@@ -246,6 +248,7 @@ export function selectColumnBanners(ctx: ColumnBannerContext): BannerSelection {
   const usedOffers = new Set<string>()
   const usedCreatives = new Set<string>()
   for (const placement of ['column_inline', 'column_inline_upper', 'column_right', 'column_left', 'column_bottom'] as BannerPlacement[]) {
+    if (ctx.bottomOnly && placement !== 'column_bottom') continue
     // 本文前半：記事を指定したテキスト広告（columnSlugs）があれば、バナーの代わりに1つだけ出す（枠の数は増やさない）
     const text =
       placement === 'column_inline_upper'

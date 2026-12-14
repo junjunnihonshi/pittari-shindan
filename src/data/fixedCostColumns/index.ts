@@ -31,6 +31,12 @@ import { privateFiberVsHikariCollab } from './articles/privateFiberVsHikariColla
 import { apartmentVdslVsFiber } from './articles/apartmentVdslVsFiber.ts'
 import { fiber1gVs10g } from './articles/fiber1gVs10g.ts'
 import { singleLivingFiberVsHomeRouter } from './articles/singleLivingFiberVsHomeRouter.ts'
+import { internetBeforeFiberInstallation } from './articles/internetBeforeFiberInstallation.ts'
+import { wifiRouterRentalVsBuy } from './articles/wifiRouterRentalVsBuy.ts'
+import { fiberSwitchLandlineNumber } from './articles/fiberSwitchLandlineNumber.ts'
+import { homeRouterVsMobileWifi } from './articles/homeRouterVsMobileWifi.ts'
+import { onlineGamePingInternet } from './articles/onlineGamePingInternet.ts'
+import { fiberInitialContractCancellation } from './articles/fiberInitialContractCancellation.ts'
 
 export type FixedCostColumnCategoryId = 'internet' | 'electricity'
 /** バナー広告の回線タイプ（光回線・ホームルーター・モバイルWi-Fi） */
@@ -110,6 +116,11 @@ export interface FixedCostColumn {
    * ネット回線カテゴリの記事だけに広告を出す（電気代など他カテゴリの記事には、この指定があっても出さない）
    */
   adLineTypes?: FixedCostAdLineType[] | 'all'
+  /**
+   * false：本文中（本文前半・本文後半）と左右の広告を出さず、関連記事の下の記事下部の枠だけにする。
+   * 解約手続きや相談窓口の案内の前後に申込を促す広告を置かないための記事別の例外（未指定は従来どおり）
+   */
+  bodyAds?: false
   /** 支給された最終稿（Markdown 全体）の SHA-256。npm run check で「# タイトル」＋本文と照合し、本文を改変していないことを確かめる */
   sourceSha256?: string
   /**
@@ -142,6 +153,12 @@ export const fixedCostColumns: FixedCostColumn[] = [
   apartmentVdslVsFiber,
   fiber1gVs10g,
   singleLivingFiberVsHomeRouter,
+  internetBeforeFiberInstallation,
+  wifiRouterRentalVsBuy,
+  fiberSwitchLandlineNumber,
+  homeRouterVsMobileWifi,
+  onlineGamePingInternet,
+  fiberInitialContractCancellation,
 ]
 
 export const fixedCostColumnListPath = '/columns/fixed-cost/'
