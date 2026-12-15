@@ -573,11 +573,20 @@ function OfferCard({ offer, type }: { offer: ElectricityOffer; type: string }) {
                 </ul>
               </div>
             </div>
+            {card.lead && <p className="ele-card__desc">{card.lead}</p>}
+            {card.features && (
+              <ul className="inet-card__points" aria-label="特徴">
+                {card.features.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            )}
             <ul className="inet-card__points" aria-label="こんな方に合いやすい">
               {card.points.map((p) => (
                 <li key={p}>{p}</li>
               ))}
             </ul>
+            {card.caution && <p className="ele-card__desc">{card.caution}</p>}
             <p className="inet-card__check">
               <b>申し込み前に確認：</b>
               {card.check}
@@ -590,6 +599,7 @@ function OfferCard({ offer, type }: { offer: ElectricityOffer; type: string }) {
           </>
         )}
         <div className="inet-card__action">
+          {card?.ctaLabel && <p className="inet-card__dest">{card.ctaLabel}</p>}
           <AffiliateAdHtml html={offer.affiliateHtml} />
           <p className="inet-card__dest">{card ? '最新の料金・契約条件・対象エリアはリンク先でご確認ください。' : '最新の料金・契約条件はリンク先でご確認ください。'}</p>
         </div>

@@ -66,6 +66,17 @@ for (const o of electricityOffers) {
   for (const p of o.excludedPrefectures ?? []) assert.ok(prefectures.includes(p), `${o.id}: 都道府県名が正しくありません（${p}）`)
 }
 
+// Looopでんき（市場連動型）：時間帯を調整しやすいタイプ（日中在宅・EV自宅充電）だけ。広告コード未提供のため非公開
+{
+  const looop = electricityOffers.find((o) => o.id === 'looop')!
+  assert.deepEqual(looop.supportedTypes, ['daytime-home', 'ev-home'])
+  assert.equal(looop.enabled, false, 'Looopでんき：広告コード（A8 素材 C0IZM の原文）が届くまで非公開')
+  assert.equal(looop.affiliateHtml, '')
+  const card = JSON.stringify(looop.card)
+  for (const ng of ['基本料金0円', '必ず安く', '即日開通', '保証']) assert.ok(!card.includes(ng), `Looopでんき：禁止表現 ${ng}`)
+  assert.ok(looop.card?.caution?.includes('高くなる場合があります'), 'Looopでんき：注意書き')
+}
+
 // 登録済みの案件をすべて公開したと仮定したときの、タイプ・地域ごとの表示（URL は確認用で、画面には出ない）
 const published = electricityOffers.map((o) => ({ ...o, enabled: true, affiliateHtml: '#test' }))
 const select = (offers: ElectricityOffer[], prefecture: string, type: ElectricityTypeId) => {
@@ -77,7 +88,7 @@ const expected: Record<ElectricityTypeId, { tokyo: string[]; okinawa: string[] }
   'daytime-home': { tokyo: ['looop', 'octopus'], okinawa: ['looop'] },
   'all-electric': { tokyo: ['octopus', 'idemitsu'], okinawa: [] },
   'night-power-heavy': { tokyo: ['octopus', 'idemitsu'], okinawa: [] },
-  'ev-home': { tokyo: ['octopus', 'idemitsu'], okinawa: [] },
+  'ev-home': { tokyo: ['looop', 'octopus'], okinawa: ['looop'] },
   'solar-storage': { tokyo: [], okinawa: [] },
 }
 const none = { direct: [], comparison: undefined }
