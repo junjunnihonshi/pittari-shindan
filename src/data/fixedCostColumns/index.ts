@@ -37,6 +37,12 @@ import { fiberSwitchLandlineNumber } from './articles/fiberSwitchLandlineNumber.
 import { homeRouterVsMobileWifi } from './articles/homeRouterVsMobileWifi.ts'
 import { onlineGamePingInternet } from './articles/onlineGamePingInternet.ts'
 import { fiberInitialContractCancellation } from './articles/fiberInitialContractCancellation.ts'
+import { fiberEquipmentReturn } from './articles/fiberEquipmentReturn.ts'
+import { homeRouterUnlimitedDataSpeedLimit } from './articles/homeRouterUnlimitedDataSpeedLimit.ts'
+import { fiberIpv6ConnectionCheck } from './articles/fiberIpv6ConnectionCheck.ts'
+import { familyFourInternetChoice } from './articles/familyFourInternetChoice.ts'
+import { detachedHouseFiberChecklist } from './articles/detachedHouseFiberChecklist.ts'
+import { internetLineSelectionGuide } from './articles/internetLineSelectionGuide.ts'
 
 export type FixedCostColumnCategoryId = 'internet' | 'electricity'
 /** バナー広告の回線タイプ（光回線・ホームルーター・モバイルWi-Fi） */
@@ -159,6 +165,12 @@ export const fixedCostColumns: FixedCostColumn[] = [
   homeRouterVsMobileWifi,
   onlineGamePingInternet,
   fiberInitialContractCancellation,
+  fiberEquipmentReturn,
+  homeRouterUnlimitedDataSpeedLimit,
+  fiberIpv6ConnectionCheck,
+  familyFourInternetChoice,
+  detachedHouseFiberChecklist,
+  internetLineSelectionGuide,
 ]
 
 export const fixedCostColumnListPath = '/columns/fixed-cost/'

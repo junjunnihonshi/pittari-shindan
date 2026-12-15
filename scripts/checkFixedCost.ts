@@ -568,12 +568,21 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
       'home-router-vs-mobile-wifi': '家で使う時間や外出先での利用頻度を整理して、生活に合う回線タイプを確認してみませんか？',
       'online-game-ping-internet': 'ゲームのほかに動画や仕事でも使うなら、住まいと利用目的に合う回線タイプを整理してみましょう。',
       'fiber-initial-contract-cancellation': '解除の手続きや現在の契約状況を整理できたら、次の契約に向けて住まいと使い方に合う回線タイプを確認しましょう。',
+      // 第25〜30回（pittari-columns-internet-25-30 の articles.json の midCta.lead）
+      'fiber-equipment-return': '今の回線を解約する前に、次の住まいや使い方に合う回線タイプを整理しておきませんか？',
+      'home-router-unlimited-data-speed-limit': '毎月の通信量や使う時間帯から、工事不要の回線と光回線のどちらが合うか確認してみませんか？',
+      'fiber-ipv6-connection-check': '接続方式を確認しても通信環境に不満が残るなら、今の使い方に合う回線タイプを比較してみませんか？',
+      'family-four-internet-choice': '家族が同時に使う時間帯や住まいの条件を整理して、必要な回線タイプを無料で確認してみませんか？',
+      'detached-house-fiber-checklist': 'お住まいの工事条件と家族の使い方を整理して、比較する回線の種類を絞り込んでみませんか？',
+      'internet-line-selection-guide': '住まい・工事の可否・利用目的など8つの質問から、自分に合いやすい回線タイプを確認してみませんか？',
       'winter-electricity-bill': "暖房の使い方に気をつけていても、契約している電気料金プランが現在の暮らしに合っていないことがあります。 住まいや世帯人数、電気の使い方から、ご家庭に合った見直しの方向性を確認してみませんか。",
       'home-router-window-placement': '置き場所を変えても通信に不満があるなら、今の使い方に合う回線タイプも確認してみましょう。診断だけなら、現在の契約を変更する必要はありません。',
     }
     assert.equal(c.midCta?.lead, approvedMidCta[c.slug], `${c.slug}: 中間の誘導文`)
     const pos = headingPosition(parseFixedCostBody(c.body), c.midCta!.beforeHeading, c.midCta!.headingLevel ?? 2)
-    assert.ok(pos >= 0.4 && pos <= 0.6, `${c.slug}: 中間の誘導の位置 ${pos}`)
+    // 第29回は原稿の [[DIAGNOSIS_CTA_MID]] の位置が本文の 39.9% にあたる（原稿の位置を優先する、この記事だけの例外。下限 0.39）
+    const midMin = c.slug === 'detached-house-fiber-checklist' ? 0.39 : 0.4
+    assert.ok(pos >= midMin && pos <= 0.6, `${c.slug}: 中間の誘導の位置 ${pos}`)
     assert.equal(fixedCostColumnCategories.find((g) => g.id === c.category)?.diagnosisPath, c.category === 'electricity' ? '/diagnosis/electricity/' : '/diagnosis/internet/')
     assert.ok(pages.includes(`${fixedCostColumnListPath}${c.slug}/`), c.slug)
   }
@@ -602,8 +611,9 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
     }
     if (types === null) throw new Error(`${c.slug}: 広告の回線タイプ`)
     assert.ok(types === 'all' || (types.length > 0 && types.every((t) => ['fiber', 'home-router', 'mobile-wifi'].includes(t))), c.slug)
-    // 第24回（初期契約解除）は本文中・左右の広告を出さず、記事下部の枠だけ（解約手続き・188 の案内の前後に申込を促す広告を置かない）
-    const bottomOnlySlugs = ['fiber-initial-contract-cancellation']
+    // 第24回（初期契約解除）・第25回（解約後の機器の返却）は本文中・左右の広告を出さず、記事下部の枠だけ
+    // （解約手続き・188 の案内、機器の返却手順・返却期限・問い合わせの案内の前後に申込を促す広告を置かない）
+    const bottomOnlySlugs = ['fiber-initial-contract-cancellation', 'fiber-equipment-return']
     assert.equal(c.bodyAds === false, bottomOnlySlugs.includes(c.slug), `${c.slug}: 本文中の広告の例外`)
     if (c.bodyAds === false) {
       const row: string[] = []
@@ -626,8 +636,8 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
     const starts = blockPositions(blocks)
     assert.ok(upperIndex !== undefined, `${c.slug}: 本文前半の広告の位置がありません`)
     assert.ok(starts[upperIndex!] >= 0.25 && starts[upperIndex!] <= 0.35 && starts[upperIndex!] <= headingPosition(blocks, c.midCta!.beforeHeading) - 0.06, `${c.slug}: 本文前半の広告の位置 ${starts[upperIndex!]}`)
-    // 第15回・第16回は本文の65〜80%に使える見出しが無い（最後の見出しは末尾CTAに近い）ため、本文後半の広告を置かない
-    const noInline = ['private-fiber-vs-hikari-collab', 'apartment-vdsl-vs-fiber']
+    // 第15回・第16回・第28回・第29回は本文の65〜80%に使える見出しが無い（最後の見出しは末尾CTAに近い）ため、本文後半の広告を置かない
+    const noInline = ['private-fiber-vs-hikari-collab', 'apartment-vdsl-vs-fiber', 'family-four-internet-choice', 'detached-house-fiber-checklist']
     if (noInline.includes(c.slug)) assert.equal(inline, undefined, `${c.slug}: 本文後半の広告`)
     else assert.ok(inline, `${c.slug}: 本文後半の広告の位置がありません`)
     const ip = inline ? headingPosition(blocks, inline) : 1
