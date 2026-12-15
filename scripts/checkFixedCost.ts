@@ -66,12 +66,13 @@ for (const o of electricityOffers) {
   for (const p of o.excludedPrefectures ?? []) assert.ok(prefectures.includes(p), `${o.id}: 都道府県名が正しくありません（${p}）`)
 }
 
-// Looopでんき（市場連動型）：時間帯を調整しやすいタイプ（日中在宅・EV自宅充電）だけ。広告コード未提供のため非公開
+// Looopでんき（市場連動型）：日中在宅型だけ。結果カードは C0IZM、バナー4素材は OFF
 {
   const looop = electricityOffers.find((o) => o.id === 'looop')!
-  assert.deepEqual(looop.supportedTypes, ['daytime-home', 'ev-home'])
-  assert.equal(looop.enabled, false, 'Looopでんき：広告コード（A8 素材 C0IZM の原文）が届くまで非公開')
-  assert.equal(looop.affiliateHtml, '')
+  assert.deepEqual(looop.supportedTypes, ['daytime-home'])
+  assert.equal(looop.enabled, true)
+  assert.deepEqual(bannerCreatives.filter((b) => b.offerId === 'looop').map((b) => [b.id, b.organicEnabled, b.paidEnabled]), [['looop-122', false, false], ['looop-COJ6Q', false, false], ['looop-029', false, false], ['looop-042', false, false]])
+  assert.deepEqual(bannerPrograms.looop, { organic: false, paid: false })
   const card = JSON.stringify(looop.card)
   for (const ng of ['基本料金0円', '必ず安く', '即日開通', '保証']) assert.ok(!card.includes(ng), `Looopでんき：禁止表現 ${ng}`)
   assert.ok(looop.card?.caution?.includes('高くなる場合があります'), 'Looopでんき：注意書き')
@@ -88,7 +89,7 @@ const expected: Record<ElectricityTypeId, { tokyo: string[]; okinawa: string[] }
   'daytime-home': { tokyo: ['looop', 'octopus'], okinawa: ['looop'] },
   'all-electric': { tokyo: ['octopus', 'idemitsu'], okinawa: [] },
   'night-power-heavy': { tokyo: ['octopus', 'idemitsu'], okinawa: [] },
-  'ev-home': { tokyo: ['looop', 'octopus'], okinawa: ['looop'] },
+  'ev-home': { tokyo: ['octopus', 'idemitsu'], okinawa: [] },
   'solar-storage': { tokyo: [], okinawa: [] },
 }
 const none = { direct: [], comparison: undefined }
@@ -201,14 +202,15 @@ assert.deepEqual(internetOffers.filter((o) => o.enabled).map((o) => o.id), a8Cod
 // 計測用画像（a8mat）は案件ごとに別のもの
 assert.equal(new Set(a8Codes.map(([, mat]) => mat)).size, a8Codes.length)
 // 電気：有効なのはエネチェンジ（比較）とリミックスでんき（リンク文字列の先頭のタブも発行されたまま）
-assert.deepEqual(electricityOffers.filter((o) => o.enabled).map((o) => o.id), ['enechange', 'remix'])
+assert.deepEqual(electricityOffers.filter((o) => o.enabled).map((o) => o.id), ['enechange', 'looop', 'remix'])
+assert.equal(electricityOffers.find((o) => o.id === 'looop')!.affiliateHtml, "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGXIO+3NKTGY+4H9U+C0IZM\" rel=\"nofollow\">【Looopでんき】30分ごとに電源料金単価が変わる！</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BGXIO+3NKTGY+4H9U+C0IZM\" alt=\"\">")
 assert.equal(
   electricityOffers.find((o) => o.id === 'remix')!.affiliateHtml,
   a8('4BGXIO+6F07HU+4KIS+BWVTE', 'www19', '\t全世帯対象！毎月の電気代をおトクに！【リミックスでんき】'),
 )
 for (const type of Object.keys(expected) as ElectricityTypeId[]) {
-  assert.deepEqual(select(electricityOffers, '東京都', type), { direct: type === 'standard' ? ['remix'] : [], comparison: 'enechange' })
-  assert.deepEqual(select(electricityOffers, '沖縄県', type), { direct: [], comparison: 'enechange' })
+  assert.deepEqual(select(electricityOffers, '東京都', type), { direct: type === 'standard' ? ['remix'] : type === 'daytime-home' ? ['looop'] : [], comparison: 'enechange' })
+  assert.deepEqual(select(electricityOffers, '沖縄県', type), { direct: type === 'daytime-home' ? ['looop'] : [], comparison: 'enechange' })
 }
 
 // 結果に出す案件：全4,608パターン × 任意条件（携帯会社・地域）で確認する
@@ -374,6 +376,10 @@ const bannerSha: Record<string, string> = {
   'biglobe-aun-006': '8abcf1fda9677f12d74253f7c09ca270e34f3dccdd7c0e4a1269cb86ea651819',
   'biglobe-aun-004': '77161a6827d438944f25582db5c19f2b1d4e025682d0d06a959fe1270543d035',
   'biglobe-aun-007': '7ed8d6bdb3b2659d0c1366d51dc9f229662cca439d3c3aaea3a4a6a244f2cfd4',
+  'looop-122': '8fe5674252f360d4d8e2f2e779992afe2842a9e3532dfa922c4b98d712888470',
+  'looop-COJ6Q': '185efa039a6ca5bb08a50e413337c1062d466ca097c915bb39b9ce8d23ec2cff',
+  'looop-029': '2b8da3c4f005951211e051df2e9fb4e3934828c5587a2806ad743494f9ce86c2',
+  'looop-042': 'e3460a5f0c3301eb9b331451c2af1d95eeae228f536406379ecd15b65106cf0b',
 }
 assert.deepEqual(bannerCreatives.map((b) => b.id).sort(), Object.keys(bannerSha).sort())
 const a8matPrefix = (html: string) => html.match(/a8mat=([0-9A-Z]+\+[0-9A-Z]+\+[0-9A-Z]+)\+/)?.[1]
@@ -394,7 +400,8 @@ for (const b of bannerCreatives) {
     assert.equal(mat, pixelMat, `${b.id}: リンクと計測用画像の a8mat が違います`)
     assert.deepEqual([Number(w), Number(h), programId, materialId], [b.width, b.height, b.programId, b.materialId], b.id)
   }
-  assert.equal(b.id, `${b.id.slice(0, -4)}-${b.materialId}`)
+  // 素材ID：バナーは mid の3桁、テキスト（mid なし）は a8mat の素材コード（Looopでんき COJ6Q）
+  assert.ok(b.id.endsWith(`-${b.materialId}`) && (/^\d{3}$/.test(b.materialId) || (b.kind === 'text' && b.html.includes(`+${b.materialId}"`))), b.id)
   // 既存の案件（承認済みのテキスト広告）と同じプログラム：a8mat の先頭3つが一致する
   // 案件はカテゴリごとの既存データから探す（電気代は electricityOffers）。広告カタログだけの案件（bannerOnlyOffers）は同じ案件の素材どうしで一致する
   const offer = (b.category === 'electricity' ? electricityOffers : internetOffers).find((o) => o.id === b.offerId)
