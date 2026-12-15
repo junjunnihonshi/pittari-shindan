@@ -9,7 +9,7 @@ import fs from 'node:fs'
 import { fixedCostColumnListMeta, getAllPages } from '../src/config/seo.ts'
 import { getColumnBySlug } from '../src/data/columns/index.ts'
 import { blockPositions, columnAdAnchors, headingPosition, parseFixedCostBody } from '../src/lib/fixedCostColumnBody.ts'
-import { offerLineTypes, selectColumnBanners } from '../src/lib/banners.ts'
+import { offerLineTypes, selectColumnBanners, selectCatalogBanners } from '../src/lib/banners.ts'
 import { columnAdLineTypes } from '../src/data/fixedCostColumns/index.ts'
 import { findFixedCostColumnProblems, fixedCostColumnCategories, fixedCostColumnListPath, fixedCostColumns, publishedFixedCostColumns, type FixedCostColumn } from '../src/data/fixedCostColumns/index.ts'
 import { selectBanners, type BannerContext } from '../src/lib/banners.ts'
@@ -704,4 +704,24 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
   assert.equal(columnAdLineTypes({ category: 'electricity', adLineTypes: ['fiber'] }), null)
   console.log('固定費見直しコラムのバナー広告: OK')
   for (const line of summary) console.log('  ' + line)
+}
+
+// 商品選び診断の一覧（/diagnosis/）のバナー：自然検索で有効なネット回線の素材だけ。PC は枠ごとに最大2素材（同じ案件・サイズ違いを並べない）、スマホは1素材。ページ内で同じ素材なし
+{
+  const rows: string[] = []
+  for (const [name, vw, vh, cw, mobile] of [['390', 390, 844, 358, false], ['1280', 1280, 900, 1120, false]] as const) {
+    const isMobile = name === '390' ? true : mobile
+    const sel = selectCatalogBanners({ contentWidth: cw, mobile: isMobile, viewportWidth: vw, viewportHeight: vh })
+    const all = Object.values(sel).flat()
+    assert.equal(new Set(all.map((b) => b.id)).size, all.length, `${name}: 一覧のバナーの重複`)
+    for (const [placement, row] of Object.entries(sel)) {
+      assert.ok(row.length >= 1 && row.length <= (isMobile ? 1 : 2), `${name} ${placement}: 素材数 ${row.length}`)
+      assert.equal(new Set(row.map((b) => b.offerId)).size, row.length, `${name} ${placement}: 同じ案件`)
+      assert.ok(row.every((b) => b.width === row[0].width && b.height === row[0].height), `${name} ${placement}: サイズ`)
+      assert.ok(row.reduce((s2, b) => s2 + b.width, 0) + 16 * (row.length - 1) <= cw && row.reduce((s2, b) => s2 + b.width * b.height, 0) <= vw * vh * 0.35, `${name} ${placement}: 幅・面積`)
+      for (const b of row) assert.ok(b.category === 'internet' && b.organicEnabled && bannerPrograms[b.offerId]?.organic === true && !b.holdReason && !b.columnSlugs && b.kind !== 'text', `${name} ${placement}: ${b.id}`)
+      rows.push(`${name}/${placement}=${row.map((b) => b.id).join('+')}`)
+    }
+  }
+  console.log('商品選び診断の一覧のバナー: OK ' + rows.join(' '))
 }

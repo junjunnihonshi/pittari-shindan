@@ -8211,3 +8211,17 @@ body:has(.inet--paid-cro) .site-footer { margin-top: 0; }
   .pv7 .pv7-quiz-start:active { transform: none; }
   .pv7 *, .pv7 *::before, .pv7 *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* 商品選び診断の一覧のバナー（PC 最大2素材の横並び・スマホ1素材。PR 表記は BannerSlot） */
+.pd-ad-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 24px 0;
+  /* 300×250 と PR 表記の高さ（最初の表示から確保してレイアウトのずれを防ぐ） */
+  min-height: 268px;
+}
+.pd-ad-row .ad-banner {
+  margin: 0;
+}

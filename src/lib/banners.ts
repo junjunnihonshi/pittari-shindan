@@ -190,6 +190,45 @@ export function selectEntryRows(
   return rows
 }
 
+/** 商品選び診断の一覧（/diagnosis/）の4枠 */
+export const catalogPlacements = ['catalog_1', 'catalog_2', 'catalog_3', 'catalog_4'] as const
+export type CatalogPlacement = (typeof catalogPlacements)[number]
+// 300×250 だけ（並びの高さを一定にし、最初の表示で確保した高さと合わせてレイアウトのずれを防ぐ）
+const catalogSizes: [number, number][] = [[300, 250]]
+/**
+ * 商品選び診断の一覧に出すバナー（PC：枠ごとに最大2素材の横並び、スマホ：枠ごとに1素材）。
+ * - 自然検索用で有効なネット回線の素材だけ（電気代はカテゴリの掲載場所スイッチで除外。記事指定・テキスト素材は使わない）
+ * - 同じ素材はページ内で1回だけ。同じ並びに同じ案件は置かない。まだ使っていない案件を先に使う。300×250 だけ（高さを最初の表示で確保）
+ * - 並びの広告の面積は画面の面積の35%以下。本文の幅に収まる素材だけ（縮小しない）。PC の並びは同じサイズでそろえる
+ */
+export function selectCatalogBanners(ctx: { contentWidth: number; mobile: boolean; viewportWidth: number; viewportHeight: number }): Record<CatalogPlacement, BannerCreative[]> {
+  const base: BannerContext = { category: 'internet', page: 'organic', phase: 'entry', sideGutter: 0, contentWidth: ctx.contentWidth, mobile: ctx.mobile }
+  const areaBudget = ctx.viewportWidth * ctx.viewportHeight * 0.35
+  const usedIds = new Set<string>()
+  const usedOffers = new Map<string, number>()
+  const sizeIndex = (c: BannerCreative) => catalogSizes.findIndex(([w, h]) => c.width === w && c.height === h)
+  const out = Object.fromEntries(catalogPlacements.map((p) => [p, [] as BannerCreative[]])) as Record<CatalogPlacement, BannerCreative[]>
+  // 1巡目で各枠に1素材、2巡目（PC だけ）で残りの素材を枠の順に2つ目として足す（素材が足りなくても全枠に1つずつ出す）
+  for (let round = 0; round < (ctx.mobile ? 1 : 2); round++) {
+    for (const placement of catalogPlacements) {
+      const row = out[placement]
+      if (row.length !== round) continue
+      const pick = eligibleBanners(base, placement)
+        .filter((c) => c.kind !== 'text' && !c.columnSlugs && sizeIndex(c) >= 0 && c.width <= ctx.contentWidth)
+        .filter((c) => !usedIds.has(c.id) && !row.some((r) => r.offerId === c.offerId))
+        .filter((c) => !row.length || (c.width === row[0].width && c.height === row[0].height))
+        .filter((c) => [...row, c].reduce((s, x) => s + x.width * x.height, 0) <= areaBudget)
+        .filter((c) => [...row, c].reduce((s, x) => s + x.width, 0) + ENTRY_ROW_GAP * row.length <= ctx.contentWidth)
+        .sort((x, y) => (usedOffers.get(x.offerId) ?? 0) - (usedOffers.get(y.offerId) ?? 0) || sizeIndex(x) - sizeIndex(y))[0]
+      if (!pick) continue
+      row.push(pick)
+      usedIds.add(pick.id)
+      usedOffers.set(pick.offerId, (usedOffers.get(pick.offerId) ?? 0) + 1)
+    }
+  }
+  return out
+}
+
 /** 固定費見直しコラムの広告で扱う回線タイプ */
 export type ColumnAdLineType = 'fiber' | 'home-router' | 'mobile-wifi'
 

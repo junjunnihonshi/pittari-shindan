@@ -1,10 +1,13 @@
-import { useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
+import { BannerSlot, type BannerEventName, type BannerEventParams } from '../components/BannerSlot.tsx'
 import { Link } from '../components/Link.tsx'
 import { ProductDiagnosisIllustration } from '../components/SiteIllustrations.tsx'
 import { categoryGroups } from '../config/categories.ts'
 import { diagnosisPath, productDiagnosisListMeta } from '../config/seo.ts'
 import { enabledDiagnoses } from '../data/diagnoses/index.ts'
 import { electricityPath, internetPath } from '../data/fixedCosts/categories.ts'
+import { trackEvent } from '../lib/analytics.ts'
+import { selectCatalogBanners, type CatalogPlacement } from '../lib/banners.ts'
 import { catalogMatches, catalogTerms } from '../lib/catalogSearch.ts'
 import { useSeo } from '../lib/seo.ts'
 import type { CategoryGroupId, Diagnosis } from '../types/diagnosis.ts'
@@ -44,6 +47,34 @@ export function ProductDiagnosisListPage() {
     .filter((group) => group.total > 0)
   // 検索中は、該当のないカテゴリを一覧・カテゴリ移動の両方から外す（解除すると全件に戻る）
   const shownGroups = groups.filter((group) => group.items.length > 0)
+  // バナー（①ヒーロー後 ②暮らし後 ③デジタル前 ④一覧の下）。最初の表示（プリレンダリング）では出さず、表示後に本文の幅を測って選ぶ
+  const [adLayout, setAdLayout] = useState<{ contentWidth: number; mobile: boolean; viewportWidth: number; viewportHeight: number } | null>(null)
+  useEffect(() => {
+    const measure = () => {
+      const el = document.querySelector('.pd-catalog')
+      if (!el) return
+      const next = { contentWidth: Math.floor(el.getBoundingClientRect().width), mobile: window.innerWidth <= 767, viewportWidth: document.documentElement.clientWidth, viewportHeight: window.innerHeight }
+      // 幅と表示区分が変わらなければ選び直さない（スクロールでアドレスバーの高さが変わっても入れ替えない）
+      setAdLayout((prev) => (prev && prev.contentWidth === next.contentWidth && prev.mobile === next.mobile ? prev : next))
+    }
+    const frame = requestAnimationFrame(measure)
+    window.addEventListener('resize', measure)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('resize', measure)
+    }
+  }, [])
+  const ads = useMemo(() => (adLayout ? selectCatalogBanners(adLayout) : null), [adLayout])
+  const trackCatalogBanner = (name: BannerEventName, params: BannerEventParams) => trackEvent(name, { page_type: 'product_diagnosis_list', ...params })
+  // 枠の高さは最初の表示から確保する（表示後にバナーが入っても下の一覧がずれない）。選べる素材が無い枠だけ表示後に閉じる
+  const adRow = (placement: CatalogPlacement) =>
+    ads && ads[placement].length === 0 ? null : (
+      <div className={`pd-ad-row pd-ad-row--${placement}`}>
+        {ads?.[placement].map((c) => (
+          <BannerSlot key={c.id} creative={c} placement={placement} track={trackCatalogBanner} />
+        ))}
+      </div>
+    )
 
   return (
     <div className="container container--wide page">
@@ -73,6 +104,8 @@ export function ProductDiagnosisListPage() {
             <ProductDiagnosisIllustration />
           </div>
         </header>
+
+        {adRow('catalog_1')}
 
         <section className="pd-discovery" aria-labelledby="pd-discovery-title">
           <h2 id="pd-discovery-title" className="pd-discovery__title">
@@ -148,7 +181,9 @@ export function ProductDiagnosisListPage() {
         )}
 
         {shownGroups.map((group) => (
-          <section className="pd-section" id={`category-${group.id}`} key={group.id} aria-labelledby={`category-${group.id}-title`}>
+          <Fragment key={group.id}>
+          {group.id === 'digital' && adRow('catalog_3')}
+          <section className="pd-section" id={`category-${group.id}`} aria-labelledby={`category-${group.id}-title`}>
             <div className="pd-section__heading">
               <h2 id={`category-${group.id}-title`}>
                 <span aria-hidden="true">{categoryIcons[group.id]}</span>
@@ -176,7 +211,11 @@ export function ProductDiagnosisListPage() {
               ))}
             </div>
           </section>
+          {group.id === 'life' && adRow('catalog_2')}
+          </Fragment>
         ))}
+
+        {adRow('catalog_4')}
 
         <section className="pd-related" aria-labelledby="pd-related-title">
           <h2 id="pd-related-title">毎月の固定費も見直してみませんか？</h2>

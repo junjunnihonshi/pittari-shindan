@@ -33,6 +33,11 @@ export type BannerPlacement =
   | 'column_inline'
   | 'column_inline_upper'
   | 'column_bottom'
+  // 商品選び診断の一覧（/diagnosis/）：①ヒーロー後 ②暮らし後 ③デジタル前 ④全診断一覧の下（PC 最大2素材の横並び・スマホ1素材）
+  | 'catalog_1'
+  | 'catalog_2'
+  | 'catalog_3'
+  | 'catalog_4'
 
 export interface BannerCreative {
   /** 案件キーと素材IDを合わせた一意のID */
@@ -751,6 +756,11 @@ export const categoryPlacementSwitch: Partial<Record<BannerCategory, Partial<Rec
     column_inline: false,
     column_inline_upper: false,
     column_bottom: false,
+    // 商品選び診断の一覧：エネチェンジの掲載許可は電気代診断だけのため出さない
+    catalog_1: false,
+    catalog_2: false,
+    catalog_3: false,
+    catalog_4: false,
   },
 }
 
@@ -778,6 +788,10 @@ export const bannerPlacements: Record<BannerPlacement, { organic: boolean; paid:
   column_inline: { organic: true, paid: false },
   column_inline_upper: { organic: true, paid: false },
   column_bottom: { organic: true, paid: false },
+  catalog_1: { organic: true, paid: false },
+  catalog_2: { organic: true, paid: false },
+  catalog_3: { organic: true, paid: false },
+  catalog_4: { organic: true, paid: false },
 }
 
 /** 枠ごとに試す素材の順番（固定。表示のたびに入れ替えない）。許可・条件の確認が先で、この順は同じ条件のときだけ効く */
