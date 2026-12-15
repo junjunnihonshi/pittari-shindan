@@ -43,6 +43,12 @@ import { fiberIpv6ConnectionCheck } from './articles/fiberIpv6ConnectionCheck.ts
 import { familyFourInternetChoice } from './articles/familyFourInternetChoice.ts'
 import { detachedHouseFiberChecklist } from './articles/detachedHouseFiberChecklist.ts'
 import { internetLineSelectionGuide } from './articles/internetLineSelectionGuide.ts'
+import { singlePersonElectricityBill } from './articles/singlePersonElectricityBill.ts'
+import { electricityBillBreakdown } from './articles/electricityBillBreakdown.ts'
+import { electricityContractAmperage } from './articles/electricityContractAmperage.ts'
+import { newElectricityProvider } from './articles/newElectricityProvider.ts'
+import { rentalElectricitySwitch } from './articles/rentalElectricitySwitch.ts'
+import { allElectricHomeBill } from './articles/allElectricHomeBill.ts'
 
 export type FixedCostColumnCategoryId = 'internet' | 'electricity'
 /** バナー広告の回線タイプ（光回線・ホームルーター・モバイルWi-Fi） */
@@ -171,6 +177,12 @@ export const fixedCostColumns: FixedCostColumn[] = [
   familyFourInternetChoice,
   detachedHouseFiberChecklist,
   internetLineSelectionGuide,
+  singlePersonElectricityBill,
+  electricityBillBreakdown,
+  electricityContractAmperage,
+  newElectricityProvider,
+  rentalElectricitySwitch,
+  allElectricHomeBill,
 ]
 
 export const fixedCostColumnListPath = '/columns/fixed-cost/'

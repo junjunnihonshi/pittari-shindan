@@ -575,13 +575,20 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
       'family-four-internet-choice': '家族が同時に使う時間帯や住まいの条件を整理して、必要な回線タイプを無料で確認してみませんか？',
       'detached-house-fiber-checklist': 'お住まいの工事条件と家族の使い方を整理して、比較する回線の種類を絞り込んでみませんか？',
       'internet-line-selection-guide': '住まい・工事の可否・利用目的など8つの質問から、自分に合いやすい回線タイプを確認してみませんか？',
+      // 電気代第2〜7回（electricity-columns-02-07 の articles.json の midCta.lead）
+      'single-person-electricity-bill': '一人暮らしでも、家にいる時間や給湯設備によって電気の使い方は違います。自分に合う見直しの優先度を確認してみませんか。',
+      'electricity-bill-breakdown': '明細の内訳を確認したら、次は自分の生活スタイルに合った見直し方を整理しましょう。',
+      'electricity-contract-amperage': '契約容量だけでなく、使用量や暮らし方も含めて、電気代の見直しポイントを確認できます。',
+      'new-electricity-provider': '電力会社を比較する前に、電気を使う時間や世帯人数など、自分の家庭の特徴を整理してみましょう。',
+      'rental-electricity-switch': '契約を変えられる場合も、変えられない場合も、まずは暮らしに合う見直し方法を確認してみましょう。',
+      'all-electric-home-bill': 'オール電化や太陽光発電、EVの自宅充電なども含め、暮らしに合う電気代の見直し方を無料で診断できます。',
       'winter-electricity-bill': "暖房の使い方に気をつけていても、契約している電気料金プランが現在の暮らしに合っていないことがあります。 住まいや世帯人数、電気の使い方から、ご家庭に合った見直しの方向性を確認してみませんか。",
       'home-router-window-placement': '置き場所を変えても通信に不満があるなら、今の使い方に合う回線タイプも確認してみましょう。診断だけなら、現在の契約を変更する必要はありません。',
     }
     assert.equal(c.midCta?.lead, approvedMidCta[c.slug], `${c.slug}: 中間の誘導文`)
     const pos = headingPosition(parseFixedCostBody(c.body), c.midCta!.beforeHeading, c.midCta!.headingLevel ?? 2)
-    // 第29回は原稿の [[DIAGNOSIS_CTA_MID]] の位置が本文の 39.9% にあたる（原稿の位置を優先する、この記事だけの例外。下限 0.39）
-    const midMin = c.slug === 'detached-house-fiber-checklist' ? 0.39 : 0.4
+    // 第29回・電気代第7回は原稿の [[DIAGNOSIS_CTA_MID]] の位置が本文の 39.9%・39.8% にあたる（原稿の位置を優先する、この2記事だけの例外。下限 0.39）
+    const midMin = ['detached-house-fiber-checklist', 'all-electric-home-bill'].includes(c.slug) ? 0.39 : 0.4
     assert.ok(pos >= midMin && pos <= 0.6, `${c.slug}: 中間の誘導の位置 ${pos}`)
     assert.equal(fixedCostColumnCategories.find((g) => g.id === c.category)?.diagnosisPath, c.category === 'electricity' ? '/diagnosis/electricity/' : '/diagnosis/internet/')
     assert.ok(pages.includes(`${fixedCostColumnListPath}${c.slug}/`), c.slug)
