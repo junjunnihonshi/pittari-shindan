@@ -165,7 +165,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qj7mo.d8zuec9b.g00qj7mo.d8zufd21/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fd-rise%2Fp000000919776%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fd-rise%2Fi%2F23283179%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/d-rise/cabinet/img057/p000000919776_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/d-rise/cabinet/img057/p000000919776_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       capacity: 4,

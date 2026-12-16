@@ -236,7 +236,7 @@ const products: Product[] = [
     caution: 'リンク先は白（NX-AB10-WZ）の出品です。2026年発売の新製品で、価格が変わりやすい点にご注意ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H1VX3WDH/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00twuto.d8zuec5a.g00twuto.d8zufd48/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsurprise-shop%2Fnx-ab10-wz%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsurprise-shop%2Fi%2F10036050%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/surprise-shop/cabinet/13443136/nx-ab10-wz.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/surprise-shop/cabinet/13443136/nx-ab10-wz.jpg?_ex=128x128',
     attributes: {
       heatingControl: 5,
       keepWarm: 5,

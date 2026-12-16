@@ -29,18 +29,6 @@ import { budgetQuestion } from './shared.ts'
  * 商品はメーカー公式情報で評価した実商品10機種（2026-09-25 確認）。根拠は data/rakuten-candidates/humidifier/product-evaluations.json。
  */
 
-/** 楽天の商品画像（300×300） */
-const img = (path: string) => `https://thumbnail.image.rakuten.co.jp/@0_mall/${path}?_ex=300x300`
-/** 楽天アフィリエイトURL（商品ページとスマホ版ページ） */
-const rakuten = (id: string, shop: string, item: string, mobileId: string) =>
-  `https://hb.afl.rakuten.co.jp/hgc/${id}/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2F${shop}%2F${item}%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2F${shop}%2Fi%2F${mobileId}%2F`
-const AFL = {
-  siroca: 'g00u50qo.d8zue695.g00u50qo.d8zuf217',
-  xprice: 'g00qn68o.d8zuee0f.g00qn68o.d8zuf9b5',
-  iris: 'g00t3zto.d8zuee14.g00t3zto.d8zuf2f4',
-  zojirushi: 'g00unkuo.d8zue41b.g00unkuo.d8zufb4e',
-  cutestyle: 'g00rd00o.d8zue612.g00rd00o.d8zuf99b',
-}
 /** スチーム式の注意（公式の安全機能とは別に、置き場所の一般的な注意） */
 const STEAM_CAUTION = 'スチーム式は湯を沸かして加湿します。運転中や運転直後は本体や蒸気に注意し、小さなお子さまの手が届かない場所に置いてください。'
 
@@ -213,8 +201,8 @@ const products: Product[] = [
     cons: ['本体が大きく重め（約9.8kg）です', '強運転の連続加湿時間は約6時間です', '価格は高めです'],
     recommendFor: '広いリビングや大きな部屋を、電気代を抑えて加湿したい人',
     amazonUrl: '',
-    rakutenUrl: rakuten(AFL.cutestyle, 'e-cutestyle', 'p000000070669', '19768644'),
-    imageUrl: img('e-cutestyle/cabinet/img041/p000000070669_1.jpg'),
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rd00o.d8zue612.g00rd00o.d8zuf99b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fe-cutestyle%2Fp000000070669%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fe-cutestyle%2Fi%2F19768644%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/e-cutestyle/cabinet/img041/p000000070669_1.jpg?_ex=128x128',
     enabled: true,
     attributes: { method: 'vaporize', humidificationPower: 5, easeOfCare: 2, quietness: 3, energyEfficiency: 5, runtime: 2, refillEase: 2, room10: true, room14: true, room19: true },
   },

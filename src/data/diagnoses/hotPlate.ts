@@ -144,7 +144,7 @@ const products: Product[] = [
     caution: 'リンク先はアイリスオーヤマ公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0C4T39285/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3zto.d8zuee14.g00t3zto.d8zuf2f4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Firisplaza-r%2F296765%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Firisplaza-r%2Fi%2F10152124%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/11073544/13177444/imgrc0119893706.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/11073544/13177444/imgrc0119893706.jpg?_ex=128x128',
     attributes: {
       small: 3,
       medium: 4,

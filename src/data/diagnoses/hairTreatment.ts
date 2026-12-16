@@ -136,7 +136,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 445g の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r452o.d8zue3a0.g00r452o.d8zuf106/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fehac%2F4589546892233%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fehac%2Fi%2F10206992%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ehac/cabinet/gazo87/4589546892233.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ehac/cabinet/gazo87/4589546892233.jpg?_ex=128x128',
     attributes: {
       damageRepair: 4,
       moisture: 5,

@@ -520,7 +520,7 @@ const products: Product[] = [
     caution: 'ベージュ（HKA-042BG）の本体単品です。くつ乾燥アタッチメント付きのセット（HKA-042BGS）とは別の型番です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rvzfo.d8zuecd1.g00rvzfo.d8zuf1bc/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flucentstyle%2Fdss-hka-042bg%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flucentstyle%2Fi%2F10009376%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/lucentstyle/cabinet/item/dss/pic/dss-hka-042bg_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/lucentstyle/cabinet/item/dss/pic/dss-hka-042bg_1.jpg?_ex=128x128',
     attributes: {
       W: 3,
       D: 3,

@@ -32,8 +32,6 @@ import { budgetQuestion } from './shared.ts'
  * 商品はメーカー公式情報で評価した実商品9機種（2026-09-25 確認）。根拠は data/rakuten-candidates/suitcase/product-evaluations.json。
  */
 
-/** 楽天の商品画像（300×300） */
-const img = (path: string) => `https://thumbnail.image.rakuten.co.jp/@0_mall/${path}?_ex=300x300`
 /** 機内持ち込みサイズの目安内の商品に表示する注意（「機内持ち込み可」とは断定しない） */
 const CARRY_ON_CAUTION = '外寸は一般的な機内持ち込みサイズの目安内ですが、機内持ち込みの可否は航空会社・座席数・重量によって異なります。航空会社の規定を確認してください。'
 
@@ -158,7 +156,7 @@ const products: Product[] = [
     caution: CARRY_ON_CAUTION,
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ps5uo.d8zuef58.g00ps5uo.d8zufb88/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fglv%2Fsn9-bm%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fglv%2Fi%2F10100227%2F',
-    imageUrl: img('glv/cabinet/allsix21/sn9-bm_1.jpg'),
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/glv/cabinet/newsingle202601/sn9-bmrank.jpg?_ex=128x128',
     enabled: true,
     attributes: { capacity: 1, lightness: 5, durability: 3, mobility: 3, expandable: true, frontOpen: false, wheelStopper: false },
   },

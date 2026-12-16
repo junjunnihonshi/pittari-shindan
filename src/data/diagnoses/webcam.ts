@@ -719,9 +719,9 @@ const products: Product[] = [
     recommendFor: '手頃な価格でフルHDの会議カメラがほしい人',
     caution: '確認時の価格は2,599円（税込・送料込）で、AmazonのEMEET OFFICIAL・楽天市場のEMEET 公式ストアとも同じです。楽天市場のリンクは「ブラック」を選んだ状態で開きます。価格は変動するため、購入前に販売ページでご確認ください。PC側の接続端子：USB-A。オートフォーカスには対応していません（固定フォーカス）。自動フレーミングには対応していません。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B07M6Y7355/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00up6io.d8zuea9b.g00up6io.d8zuf40a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Femeet-creative%2Fc960%2F%3FvariantId%3D6971337721149&m=http%3A%2F%2Fm.rakuten.co.jp%2Femeet-creative%2Fi%2F10000020%2F',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00up6io.d8zuea9b.g00up6io.d8zuf40a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Femeet-creative%2Fc960%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Femeet-creative%2Fi%2F10000020%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/emeet-creative/cabinet/11810775/imgrc0125287818.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/emeet-creative/cabinet/imgrc0134141854.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       resolution: 3,
@@ -781,7 +781,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CJFCTBH9/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00up6io.d8zuea9b.g00up6io.d8zuf40a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Femeet-creative%2Fc9604k%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Femeet-creative%2Fi%2F10000007%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/emeet-creative/cabinet/11508413/imgrc0123697083.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/emeet-creative/cabinet/imgrc0134141853.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       resolution: 5,

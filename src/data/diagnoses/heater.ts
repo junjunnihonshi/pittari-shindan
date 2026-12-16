@@ -197,7 +197,7 @@ const products: Product[] = [
     recommendFor: 'リビングで長時間使う、すぐ暖まって機能も充実したヒーターがほしい人',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q3omo.d8zueabb.g00q3omo.d8zuf668/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Femedama%2F4962365031685%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Femedama%2Fi%2F11188913%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/emedama/cabinet/1685/4962365031685_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/emedama/cabinet/1685/4962365031685_1.jpg?_ex=128x128',
     enabled: true,
     attributes: { heatingPower: 4, quickHeat: 5, quietness: 3, safety: 4, ecoFeatures: 4, convenience: 2, lightness: 2, room6: false, room8: false },
   },

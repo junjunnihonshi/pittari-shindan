@@ -1202,9 +1202,9 @@ const products: Product[] = [
     recommendFor: '水道から離れた場所を洗いたい人',
     caution: '確認時の価格は楽天市場のアイリスオーヤマ公式で16,999円（税込・送料込）です。価格は変動するため、購入前に販売ページでご確認ください。電源：AC100V（50Hz／60Hz共用）。圧力：最大許容圧力10MPa・常用吐出圧力7.5MPa（最大許容圧力はポンプの限界値で、使用時の圧力ではありません）。給水：水道直結・付属タンク（24L）。水道ホース（蛇口と本体をつなぐホース）は付属しないため、別途用意が必要です。標準セットだけではバケツなどの水から自吸できません。タンク式でもAC電源（コンセント）が必要です。騒音：66.3dB（本体のみ・水なしの稼働音（無響室・距離2m・4方向の平均））。測定条件がメーカーごとに異なるため、数値だけで単純に比較できません。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3zto.d8zuee14.g00t3zto.d8zuf2f4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Firisplaza-r%2F568833%2F%3FvariantId%3D1105290&m=http%3A%2F%2Fm.rakuten.co.jp%2Firisplaza-r%2Fi%2F10093243%2F',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3zto.d8zuee14.g00t3zto.d8zuf2f4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Firisplaza-r%2F568833%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Firisplaza-r%2Fi%2F10093243%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/11073544/12380730/imgrc0112169053.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/11685175/imgrc0109643457.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       pressure: 4,

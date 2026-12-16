@@ -75,7 +75,7 @@ const products: Product[] = [
     caution: 'リンク先はBenQ公式店の出品（GW2790QT-JP）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BWJB63FR/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tkdfo.d8zue9ed.g00tkdfo.d8zufde6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbenq-directshop%2Fmonitor-gw2790qt%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbenq-directshop%2Fi%2F10000297%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/benq-directshop/cabinet/monitor/gw2790qt/gw2790qt-1-3.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/benq-directshop/cabinet/monitor/gw2790qt/gw2790qt-1-3.jpg?_ex=128x128',
     attributes: {
       office: 5,
       coding: 5,
@@ -521,7 +521,7 @@ const products: Product[] = [
     caution: 'リンク先はムラウチドットコムの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F4P9D1L1/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q02so.d8zue9d9.g00q02so.d8zuf4be/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmurauchi-denki%2F4582724745680%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmurauchi-denki%2Fi%2F149079486%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/murauchi-denki/cabinet/m2/01266/4582724745680.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/murauchi-denki/cabinet/m2/01266/4582724745680.jpg?_ex=128x128',
     attributes: {
       office: 5,
       coding: 5,

@@ -436,7 +436,7 @@ const products: Product[] = [
     caution: 'リンク先はLifeStage Nana!の出品です（本体のみ）。200V機種です。設置場所のコンセント・専用回路をご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0G718RP8X/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r62zo.d8zue8c5.g00r62zo.d8zuf424/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fl-nana%2F4573535489740%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fl-nana%2Fi%2F10159890%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/l-nana/cabinet/gazou75/s406atrp-w.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/l-nana/cabinet/gazou75/s406atrp-w.jpg?_ex=128x128',
     attributes: {
       cooling: 5,
       heating: 5,
@@ -748,7 +748,7 @@ const products: Product[] = [
     caution: 'リンク先は家電のSAKURAの出品です（本体のみ）。200V機種です。設置場所のコンセント・専用回路をご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0G71YHX3J/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q4jmo.d8zue02d.g00q4jmo.d8zuf7a0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkaden-sakura%2F4573535489856%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkaden-sakura%2Fi%2F10184820%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kaden-sakura/cabinet/gazou75/s806atrp-w.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kaden-sakura/cabinet/gazou75/s806atrp-w.jpg?_ex=128x128',
     attributes: {
       cooling: 5,
       heating: 5,

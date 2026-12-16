@@ -332,7 +332,7 @@ const products: Product[] = [
     caution: 'リンク先はShopNフィールドの出品です。色はアッシュブラックです。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rjpvo.d8zueae4.g00rjpvo.d8zuf5be/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnfield%2F10001025%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnfield%2Fi%2F10000984%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nfield/cabinet/05673644/imgrc0107265373.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nfield/cabinet/05673644/imgrc0107265373.jpg?_ex=128x128',
     attributes: {
       power: 5,
       circulation: 5,

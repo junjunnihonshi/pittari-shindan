@@ -291,7 +291,7 @@ const products: Product[] = [
     caution: 'リンク先はLenovo公式店の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qzxso.d8zue415.g00qzxso.d8zufb8c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flenovopc%2Fzah20015jp%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flenovopc%2Fi%2F10007055%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_gold/lenovopc/images/thumbnail-1/default/zah20015jp.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_gold/lenovopc/images/thumbnail-1/default/zah20015jp.jpg?_ex=128x128',
     attributes: {
       performance: 5,
       displayQuality: 5,

@@ -129,7 +129,7 @@ const products: Product[] = [
     recommendFor: '限られた床スペースで、加湿と空気清浄を1台で済ませたい人',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DBQFBYKS/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pj47o.d8zue125.g00pj47o.d8zufaa6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmitsuyoshi%2Fdkn00000000124%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmitsuyoshi%2Fi%2F10057941%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/mitsuyoshi/cabinet/2024/dkn/01/dkn00000000124-01.jpg?_ex=128x128',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/mitsuyoshi/cabinet/top/rkyan/1218-1/dkn00000000124.jpg?_ex=128x128',
     enabled: true,
     attributes: { cleanSpeed: 3, deodorize: 4, quietness: 4, easeOfCare: 3, compactness: 2, humidify: true, room10: true, room18: true, room25: false, room32: false },
   },

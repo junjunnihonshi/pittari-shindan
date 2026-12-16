@@ -651,7 +651,7 @@ const products: Product[] = [
     caution: 'ストーンブラック（TAS-X80(K)）の出品です。コードレスでの使用時間とスチーム量は、コード付きのときより少なくなります。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0G5YTYBL5/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u2bxo.d8zue506.g00u2bxo.d8zuff5f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdenkichiweb%2F4904530136269%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdenkichiweb%2Fi%2F10031964%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/denkichiweb/cabinet/11943255/4904530136269_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/denkichiweb/cabinet/11943255/4904530136269_1.jpg?_ex=128x128',
     attributes: {
       P: 4,
       H: 5,
@@ -700,7 +700,7 @@ const products: Product[] = [
     caution: 'アイボリーホワイト（DV8070J0）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00s805o.d8zueaee.g00s805o.d8zuf62b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhdirect%2F560-dv8070j0%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhdirect%2Fi%2F10002404%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/hdirect/cabinet/a2025/560-dv8070j0-01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/hdirect/cabinet/a2025/560-dv8070j0-01.jpg?_ex=128x128',
     attributes: {
       P: 3,
       H: 5,

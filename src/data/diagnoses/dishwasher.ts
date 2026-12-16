@@ -363,7 +363,7 @@ const products: Product[] = [
     caution: 'リンク先はシロカ公式店の出品です。 購入前に実際の設置寸法を確認してください。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u50qo.d8zue695.g00u50qo.d8zuf217/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsiroca%2Fss-lh451%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsiroca%2Fi%2F10000222%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/siroca/cabinet/ss-lh451/thumb_ss-lh451_new.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/siroca/cabinet/ss-lh451/thumb_ss-lh451_new.jpg?_ex=128x128',
     attributes: {
       capacity: 5,
       washingPower: 5,

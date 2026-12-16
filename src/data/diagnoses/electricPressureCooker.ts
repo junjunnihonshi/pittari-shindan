@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はT-fal公認ショップの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CGD2DYL9/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q1q9o.d8zueef4.g00q1q9o.d8zufcee/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbellevie-harima%2Ft-fal-282%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbellevie-harima%2Fi%2F10164263%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bellevie-harima/cabinet/0121/default/s1/t-fal-282_s1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bellevie-harima/cabinet/0121/default/s1/t-fal-282_s1.jpg?_ex=128x128',
     attributes: {
       pressure: 4,
       stirring: 1,
@@ -324,7 +324,7 @@ const products: Product[] = [
     caution: 'リンク先はT-fal公認ショップの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q1q9o.d8zueef4.g00q1q9o.d8zufcee/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbellevie-harima%2Ft-fal-330%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbellevie-harima%2Fi%2F10166124%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bellevie-harima/cabinet/0121/default/s1/t-fal-330_s1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bellevie-harima/cabinet/0121/default/s1/t-fal-330_s1.jpg?_ex=128x128',
     attributes: {
       pressure: 4,
       stirring: 1,
@@ -362,7 +362,7 @@ const products: Product[] = [
     caution: 'リンク先はアイリスオーヤマ公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DP63DFNS/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3zto.d8zuee14.g00t3zto.d8zuf2f4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Firisplaza-r%2F203682%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Firisplaza-r%2Fi%2F10160370%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/top/203682_ranking.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/top/203682_ranking.jpg?_ex=128x128',
     attributes: {
       pressure: 1,
       stirring: 5,

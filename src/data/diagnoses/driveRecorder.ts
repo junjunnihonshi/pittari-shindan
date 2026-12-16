@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: '本体単品の出品です。駐車監視を使う場合は別売のHDROP-14と配線作業が必要です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DG8J377H/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qjlqo.d8zue1ff.g00qjlqo.d8zuf768/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsyatihoko%2Fhdr003%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsyatihoko%2Fi%2F10004372%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/syatihoko/cabinet/02548057/1-hdr003.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/syatihoko/cabinet/02548057/1-hdr003.jpg?_ex=128x128',
     attributes: {
       N: 3,
       F: 3,

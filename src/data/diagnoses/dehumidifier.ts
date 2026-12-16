@@ -25,7 +25,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト（IJC-P70-W）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0C1S1S2VS/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tak5o.d8zue462.g00tak5o.d8zuffe9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdaiyu8%2F4967576654197%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdaiyu8%2Fi%2F10116740%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/daiyu8/cabinet/images30/4967576654197_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/daiyu8/cabinet/images30/4967576654197_1.jpg?_ex=128x128',
     attributes: {
       dehumidPower: 2,
       dryingSpeed: 2,
@@ -321,7 +321,7 @@ const products: Product[] = [
     caution: 'リンク先はグレー系（CV-UH160-H）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qj7mo.d8zuec9b.g00qj7mo.d8zufd21/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fd-rise%2Fp000000974928%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fd-rise%2Fi%2F23280263%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/d-rise/cabinet/img055/p000000974928_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/d-rise/cabinet/img055/p000000974928_1.jpg?_ex=128x128',
     attributes: {
       dehumidPower: 5,
       dryingSpeed: 5,
@@ -358,7 +358,7 @@ const products: Product[] = [
     caution: 'リンク先はパナソニック公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GSFWB6BW/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubhyo.d8zue3ff.g00ubhyo.d8zuf4bd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpanasonic-store%2Ff-yex200d-w%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpanasonic-store%2Fi%2F10001945%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/thumb/f-yex200d_main01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/thumb/f-yex200d_main01.jpg?_ex=128x128',
     attributes: {
       dehumidPower: 5,
       dryingSpeed: 5,

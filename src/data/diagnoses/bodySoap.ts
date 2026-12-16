@@ -62,7 +62,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 450mL の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B00N0C0B9U/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qvyfo.d8zue927.g00qvyfo.d8zufab8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsundrug%2F4987107615923%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsundrug%2Fi%2F10024487%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sundrug/cabinet/22/4987107615923.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sundrug/cabinet/22/4987107615923.jpg?_ex=128x128',
     attributes: {
       dryCare: 5,
       sensitiveCare: 5,

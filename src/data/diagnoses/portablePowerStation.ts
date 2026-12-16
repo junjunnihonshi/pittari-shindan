@@ -796,7 +796,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FRFSFCQH/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fa1783%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10002468%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/listing/product/a1783/a1783_sub_1_v3.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a1/a1783_normal.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       capacity: 5,
