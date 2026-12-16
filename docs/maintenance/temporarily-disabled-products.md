@@ -85,3 +85,4 @@
 楽天の商品ページが無くなり（HTTP 404）、同じ型番の新品も楽天市場商品検索APIで見つからない商品のうち、ほかの購入先リンクがない5件を非表示にした。後継・代わりの商品を評価して追加するまでの一時対応。
 
 - heater-106、robot-vacuum-111、air-fryer-101、external-ssd-101、soundbar-115
+- 2026-12-17：robot-vacuum-111・air-fryer-101・external-ssd-101・soundbar-115 を再表示（`disabled-5-replacement-2026-12-17.md`）。非表示のままは heater-106 の1件。

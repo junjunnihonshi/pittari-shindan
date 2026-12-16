@@ -149,4 +149,5 @@ suitcase-107、humidifier-110、heater-110、electric-blanket-102、electric-bla
   - ほかの購入先リンクがない5件は非表示（`temporarily-disabled-products.md`）：heater-106、robot-vacuum-111、air-fryer-101、external-ssd-101、soundbar-115
   - Amazon のリンクが残る8件：electric-blanket-108、coffee-maker-106、tablet-114、tv-106、circulator-fan-110、portable-power-station-101、usb-c-hub-114、external-ssd-111
   - もともと非表示の2件：monitor-101、drive-recorder-105
-- 未対応：上の15件の後継・代わりの商品の選定（評価値の作成が必要）。
+- 2026-12-17：非表示5件のうち4件を再表示（robot-vacuum-111・external-ssd-101 は同じ型番の新品、air-fryer-101・soundbar-115 は代わりの商品。`disabled-5-replacement-2026-12-17.md`）。heater-106 は見送り。
+- 未対応：残りの後継・代わりの商品の選定（heater-106、Amazon のリンクが残る8件）。

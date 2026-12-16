@@ -377,10 +377,10 @@ const products: Product[] = [
     pros: ['低い家具の下にも入りやすい', '日本の住宅に合わせた全自動モデル'],
     cons: ['価格は高めです'],
     recommendFor: '低い家具の多い家で、全自動のルンバを使いたい人',
-    caution: 'リンク先はJoshinの出品（N285060）です。',
+    caution: 'リンク先はエディオンの出品（N285060）です。',
     amazonUrl: '',
-    rakutenUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0091/0885155054982.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r9svo.d8zue4d3.g00r9svo.d8zuf0f9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fedion%2F0885155054982%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fedion%2Fi%2F10909675%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_585/0885155054982_1.jpg?_ex=128x128',
     attributes: {
       vacuum: 4,
       mopping: 5,
@@ -399,11 +399,10 @@ const products: Product[] = [
       autoEmpty: true,
       mopWashDry: true,
       within160k: true,
-      priceYen: 108773,
+      priceYen: 99800,
     },
     category: 'robot-vacuum',
-    // 2026-12-16 楽天の商品ページが無くなり、同じ型番の販売も見つからないため非表示（ほかの購入先なし）
-    enabled: false,
+    enabled: true,
   },
   {
     id: 'robot-vacuum-112',

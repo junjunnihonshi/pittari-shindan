@@ -579,27 +579,27 @@
   "products": [
     {
       "id": "air-fryer-101",
-      "name": "MAXZEN ノンオイルフライヤー MAF-LT01",
-      "description": "2Lのコンパクトなノンオイルフライヤー。ダイヤル式のシンプルな操作で、手軽にエアフライを始められます。",
+      "name": "ニトリ 中が見えるノンオイルフライヤー XJ2G02",
+      "description": "2.2Lのコンパクトなノンオイルフライヤー。ガラス製のトレイで調理中の様子が見え、ダイヤル式で手軽に使えます。",
       "priceRange": 1,
       "features": [
-        "2L・1000W",
+        "2.2L・1150W",
         "80〜200℃・最大30分",
-        "約2.8kg・幅20.5cm・ダイヤル式"
+        "約2.3kg・幅21.8cm・ガラス製トレイ"
       ],
       "pros": [
         "とても手頃な価格",
-        "コンパクトで一人暮らしでも置きやすい"
+        "調理中の焼き色を確認できる"
       ],
       "cons": [
-        "調理中の食材は外から見えません",
+        "自動メニューはありません",
         "スチーム・過熱水蒸気の機能はありません"
       ],
-      "recommendFor": "一人暮らしで、手頃な価格のエアフライヤーを試したい人",
-      "caution": "リンク先はMAXZEN公式店の出品です。",
+      "recommendFor": "一人暮らしで、焼き色を見ながら手軽にエアフライを試したい人",
+      "caution": "リンク先はニトリ公式店の出品です。",
       "amazonUrl": "",
-      "rakutenUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ufgpo.d8zue581.g00ufgpo.d8zuf574/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmaxzen%2F4571495434275%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmaxzen%2Fi%2F10000521%2F",
-      "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/maxzen/cabinet/pics/04/0-4571495434268.jpg?_ex=300x300",
+      "rakutenUrl": "https://hb.afl.rakuten.co.jp/hgc/g00py47o.d8zue38e.g00py47o.d8zufd44/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnitori%2F2113400056121s%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnitori%2Fi%2F10326197%2F",
+      "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/nitori/cabinet/3400056/rr2113400056121s00.jpg?_ex=128x128",
       "attributes": {
         "crisp": 3,
         "reheat": 3,
@@ -607,20 +607,20 @@
         "steam": 1,
         "versatility": 2,
         "speed": 3,
-        "visibility": 1,
+        "visibility": 5,
         "automation": 1,
         "cleanup": 3,
         "ease": 5,
         "compact": 5,
         "value": 5,
         "neutralFit": 3,
-        "capacityLiters": 2,
-        "visibleCooking": false,
+        "capacityLiters": 2.2,
+        "visibleCooking": true,
         "steamSupported": false,
         "capacity3": false,
         "capacity5": false,
         "within30k": true,
-        "priceYen": 5480
+        "priceYen": 5990
       }
     },
     {

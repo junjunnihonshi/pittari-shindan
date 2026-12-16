@@ -809,11 +809,11 @@
         "暗号化はWindows専用のソフトウェア方式"
       ],
       "recommendFor": "手軽にPC・スマホ・PS5でデータを移したい人",
-      "caution": "確認時の価格は34,069円（税込・送料込、楽天市場のECJOY!）です。価格は変動するため、購入前に販売ページでご確認ください。転送速度はメーカー公称の最大値（読み込み約1,050MB/s以上・書き込み約950MB/s以上）で、接続する機器・端子・ケーブルによって変わります。PS5ではUSB拡張ストレージとして使えます（メーカー動作確認済み）。PS5用ゲームは保存できますが直接プレイはできず、PS4用ゲームは直接プレイできます。暗号化はSecureLock Mobile2（AES 256bitソフトウェア方式）で、対応はWindowsのみです。",
+      "caution": "確認時の価格は36,800円（税込、楽天市場のエディオン）です。価格は変動するため、購入前に販売ページでご確認ください。転送速度はメーカー公称の最大値（読み込み約1,050MB/s以上・書き込み約950MB/s以上）で、接続する機器・端子・ケーブルによって変わります。PS5ではUSB拡張ストレージとして使えます（メーカー動作確認済み）。PS5用ゲームは保存できますが直接プレイはできず、PS4用ゲームは直接プレイできます。暗号化はSecureLock Mobile2（AES 256bitソフトウェア方式）で、対応はWindowsのみです。",
       "amazonUrl": "",
-      "rakutenUrl": "https://hb.afl.rakuten.co.jp/hgc/g00qet1o.d8zue940.g00qet1o.d8zufa1e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fecjoy%2F21757017%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fecjoy%2Fi%2F92759264%2F",
+      "rakutenUrl": "https://hb.afl.rakuten.co.jp/hgc/g00r9svo.d8zue4d3.g00r9svo.d8zuf0f9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fedion%2F4981254074237%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fedion%2Fi%2F10881017%2F",
       "officialUrl": "",
-      "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/ecjoy/cabinet/image1353/21757017.jpg?_ex=300x300",
+      "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_669/4981254074237_1.jpg?_ex=128x128",
       "enabled": true,
       "attributes": {
         "capacity": 1,
@@ -852,7 +852,7 @@
         "macCompatibility": true,
         "smartphoneCompatibility": "iPhone・iPad・Android（公式の対応情報あり）",
         "warrantyYears": 1,
-        "priceYen": 34069,
+        "priceYen": 36800,
         "priceTier": 1,
         "stockStatus": "in-stock",
         "officialSpecUrl": "https://www.buffalo.jp/product/detail/ssd-sdh500u3-ba.html",
