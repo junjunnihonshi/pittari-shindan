@@ -201,16 +201,33 @@ const catalogSizes: [number, number][] = [[300, 250]]
  * - 同じ素材はページ内で1回だけ。同じ並びに同じ案件は置かない。まだ使っていない案件を先に使う。300×250 だけ（高さを最初の表示で確保）
  * - 並びの広告の面積は画面の面積の35%以下。本文の幅に収まる素材だけ（縮小しない）。PC の並びは同じサイズでそろえる
  */
-export function selectCatalogBanners(ctx: { contentWidth: number; mobile: boolean; viewportWidth: number; viewportHeight: number }): Record<CatalogPlacement, BannerCreative[]> {
+export function selectCatalogBanners(ctx: RowBannerLayout): Record<CatalogPlacement, BannerCreative[]> {
+  return selectRowBanners(catalogPlacements, ctx)
+}
+
+/** 商品の選び方コラム（/column/）の3枠（デジタルの記事だけ。選び方は一覧と同じ） */
+export const productColumnPlacements = ['product_column_top', 'product_column_mid', 'product_column_end'] as const
+export type ProductColumnPlacement = (typeof productColumnPlacements)[number]
+export function selectProductColumnBanners(ctx: RowBannerLayout): Record<ProductColumnPlacement, BannerCreative[]> {
+  return selectRowBanners(productColumnPlacements, ctx)
+}
+
+export interface RowBannerLayout {
+  contentWidth: number
+  mobile: boolean
+  viewportWidth: number
+  viewportHeight: number
+}
+function selectRowBanners<P extends BannerPlacement>(placements: readonly P[], ctx: RowBannerLayout): Record<P, BannerCreative[]> {
   const base: BannerContext = { category: 'internet', page: 'organic', phase: 'entry', sideGutter: 0, contentWidth: ctx.contentWidth, mobile: ctx.mobile }
   const areaBudget = ctx.viewportWidth * ctx.viewportHeight * 0.35
   const usedIds = new Set<string>()
   const usedOffers = new Map<string, number>()
   const sizeIndex = (c: BannerCreative) => catalogSizes.findIndex(([w, h]) => c.width === w && c.height === h)
-  const out = Object.fromEntries(catalogPlacements.map((p) => [p, [] as BannerCreative[]])) as Record<CatalogPlacement, BannerCreative[]>
+  const out = Object.fromEntries(placements.map((p) => [p, [] as BannerCreative[]])) as Record<P, BannerCreative[]>
   // 1巡目で各枠に1素材、2巡目（PC だけ）で残りの素材を枠の順に2つ目として足す（素材が足りなくても全枠に1つずつ出す）
   for (let round = 0; round < (ctx.mobile ? 1 : 2); round++) {
-    for (const placement of catalogPlacements) {
+    for (const placement of placements) {
       const row = out[placement]
       if (row.length !== round) continue
       const pick = eligibleBanners(base, placement)

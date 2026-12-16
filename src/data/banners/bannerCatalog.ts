@@ -38,6 +38,10 @@ export type BannerPlacement =
   | 'catalog_2'
   | 'catalog_3'
   | 'catalog_4'
+  // 商品の選び方コラム（/column/<slug>/）：上部CTAの後・中間CTAの後・末尾CTAの後（デジタルの記事だけ。PC 最大2素材・スマホ1素材）
+  | 'product_column_top'
+  | 'product_column_mid'
+  | 'product_column_end'
 
 export interface BannerCreative {
   /** 案件キーと素材IDを合わせた一意のID */
@@ -761,6 +765,9 @@ export const categoryPlacementSwitch: Partial<Record<BannerCategory, Partial<Rec
     catalog_2: false,
     catalog_3: false,
     catalog_4: false,
+    product_column_top: false,
+    product_column_mid: false,
+    product_column_end: false,
   },
 }
 
@@ -792,6 +799,9 @@ export const bannerPlacements: Record<BannerPlacement, { organic: boolean; paid:
   catalog_2: { organic: true, paid: false },
   catalog_3: { organic: true, paid: false },
   catalog_4: { organic: true, paid: false },
+  product_column_top: { organic: true, paid: false },
+  product_column_mid: { organic: true, paid: false },
+  product_column_end: { organic: true, paid: false },
 }
 
 /** 枠ごとに試す素材の順番（固定。表示のたびに入れ替えない）。許可・条件の確認が先で、この順は同じ条件のときだけ効く */

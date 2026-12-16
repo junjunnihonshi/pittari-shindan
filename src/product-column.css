@@ -1,0 +1,50 @@
+/* Scoped product-column design. Do not apply to fixed-cost columns or diagnosis pages. */
+.pc-column{--pc-ink:#203b32;--pc-muted:#52665e;--pc-brand:#21664d;--pc-brand-dark:#174c39;--pc-line:#dce5df;--pc-soft:#f1f7f2;--pc-accent:#edb65e;color:var(--pc-ink);font-family:inherit;line-height:1.8;overflow-wrap:anywhere;max-width:100%}
+.pc-column *, .pc-column *::before,.pc-column *::after{box-sizing:border-box}
+.pc-column .pc-shell{max-width:860px;margin-inline:auto;padding-inline:clamp(16px,3vw,32px);min-width:0}
+.pc-column .pc-hero{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:24px;align-items:center;padding:24px 0 12px}
+.pc-column .pc-hero h1{font-size:clamp(24px,3vw,36px);line-height:1.42;letter-spacing:.015em;margin:10px 0 12px;font-weight:800;overflow-wrap:anywhere}
+.pc-column .pc-category{display:inline-flex;align-items:center;background:var(--pc-soft);color:var(--pc-brand-dark);font-size:13px;font-weight:700;line-height:1.5;border-radius:99px;padding:5px 12px}
+.pc-column .pc-meta{font-size:12px;color:var(--pc-muted);margin:0;line-height:1.6}
+.pc-column .pc-art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:18px}
+.pc-column .pc-lead{font-size:16px;line-height:1.85;margin:14px 0 20px}
+.pc-column .pc-cta{display:grid;gap:10px;background:linear-gradient(135deg,#f0f8f1,#e3f1e8);border:1px solid #c9e0d1;border-radius:18px;padding:clamp(16px,3vw,26px);margin:22px 0 28px;min-width:0}
+.pc-column .pc-cta__eyebrow{margin:0;color:var(--pc-brand-dark);font-size:12px;font-weight:800;letter-spacing:.08em}
+.pc-column .pc-cta__title{font-size:clamp(18px,2.4vw,24px);font-weight:800;line-height:1.5;margin:0;color:var(--pc-ink)}
+.pc-column .pc-cta__description{font-size:14px;line-height:1.7;margin:0;color:var(--pc-muted)}
+.pc-column .pc-cta__facts{display:flex;flex-wrap:wrap;gap:6px 8px;padding:0;margin:0;list-style:none}
+.pc-column .pc-cta__facts li{background:white;border:1px solid #cfdfd4;border-radius:6px;font-size:12px;padding:3px 9px;line-height:1.5;color:var(--pc-brand-dark);font-weight:700}
+.pc-column .pc-cta__button{display:flex;justify-content:center;align-items:center;gap:12px;min-height:58px;width:100%;border-radius:11px;background:var(--pc-brand);color:white!important;text-decoration:none!important;box-shadow:0 4px 0 var(--pc-brand-dark);font-size:clamp(15px,2vw,18px);font-weight:800;line-height:1.5;padding:14px 16px;text-align:center;margin:3px 0 5px}
+.pc-column .pc-cta__button:hover{background:var(--pc-brand-dark)}
+.pc-column .pc-cta__button:active{transform:translateY(2px);box-shadow:0 2px 0 var(--pc-brand-dark)}
+.pc-column a:focus-visible,.pc-column summary:focus-visible{outline:3px solid #a95800;outline-offset:3px}
+.pc-column .pc-toc{border:1px solid var(--pc-line);border-radius:14px;padding:14px 18px;background:#fafcf9;margin:24px 0 28px}
+.pc-column .pc-toc summary{cursor:pointer;font-weight:800;line-height:1.5;min-height:32px}
+.pc-column .pc-toc ol{padding-inline-start:1.6em;margin:12px 0 4px;font-size:14px}
+.pc-column .pc-toc a{color:var(--pc-brand-dark);text-decoration:underline;text-underline-offset:3px}
+.pc-column .pc-body{min-width:0;font-size:clamp(15px,1.7vw,17px);line-height:1.95}
+.pc-column .pc-body h2{color:var(--pc-ink);font-size:clamp(20px,2.4vw,26px);line-height:1.5;margin:42px 0 16px;border-left:5px solid var(--pc-brand);padding:11px 14px;background:var(--pc-soft);border-radius:0 9px 9px 0;scroll-margin-top:96px}
+.pc-column .pc-body h3{color:var(--pc-ink);font-size:clamp(17px,2vw,20px);line-height:1.55;margin:27px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--pc-line);scroll-margin-top:96px}
+.pc-column .pc-body p{margin:0 0 1em}
+.pc-column .pc-body ul,.pc-column .pc-body ol{padding-inline-start:1.5em}
+.pc-column .pc-body a:not(.pc-cta__button){color:var(--pc-brand-dark);text-underline-offset:3px}
+.pc-column .pc-body img{max-width:100%;height:auto}
+.pc-column .pc-table-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--pc-line);border-radius:10px;margin:20px 0}
+.pc-column .pc-table-scroll table{width:100%;border-collapse:collapse;min-width:440px;font-size:14px}
+.pc-column .pc-table-scroll th,.pc-column .pc-table-scroll td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--pc-line);vertical-align:top}
+.pc-column .pc-table-scroll th{background:var(--pc-soft);font-weight:800}
+.pc-column .pc-ad{border:1px solid var(--pc-line);border-radius:14px;background:#fff;padding:12px; margin:24px 0 30px;min-width:0}
+.pc-column .pc-ad__label{font-size:11px;color:var(--pc-muted);font-weight:700;margin:0 0 8px;text-align:center;line-height:1.4}
+.pc-column .pc-ad__grid{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;min-width:0}
+/* Actual ad wrappers/reserved dimensions remain controlled by existing ad component. */
+.pc-column .pc-related{margin:36px 0 18px;border-top:1px solid var(--pc-line);padding-top:22px}
+.pc-column .pc-related__title{font-size:20px;font-weight:800;margin:0 0 14px}
+.pc-column .pc-related__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pc-column .pc-related__item{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;border:1px solid var(--pc-line);border-radius:12px;padding:14px;background:white;text-decoration:none;color:var(--pc-ink);font-weight:700;line-height:1.5;font-size:14px}
+.pc-column .pc-related__item:hover{background:var(--pc-soft)}
+@media(max-width:640px){.pc-column .pc-shell{padding-inline:16px}.pc-column .pc-hero{grid-template-columns:minmax(0,1fr) 80px;gap:10px;padding:16px 0 8px;align-items:start}.pc-column .pc-hero h1{font-size:24px;line-height:1.45;margin:8px 0}.pc-column .pc-art{margin-top:28px;border-radius:10px}.pc-column .pc-meta{font-size:11px}.pc-column .pc-lead{margin:10px 0 16px;font-size:15px}.pc-column .pc-cta{margin:16px 0 22px;padding:16px;gap:8px}.pc-column .pc-body h2{margin-top:32px}.pc-column .pc-related__grid{grid-template-columns:1fr}.pc-column .pc-ad{padding:8px 0; margin:20px 0}.pc-column .pc-ad__grid{gap:8px}}
+@media(max-width:359px){.pc-column .pc-hero{grid-template-columns:1fr}.pc-column .pc-art{display:none}.pc-column .pc-shell{padding-inline:12px}.pc-column .pc-cta__button{padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){.pc-column .pc-cta__button:active{transform:none}}
+/* 広告枠の高さを最初の表示から確保（300×250＋PR表記）。300px のバナーが収まらない幅では枠を出さない（表示後も選ばれない） */
+.pc-column .pc-ad--reserve .pc-ad__grid{min-height:268px}
+@media(max-width:359px){.pc-column .pc-ad--reserve{display:none}}

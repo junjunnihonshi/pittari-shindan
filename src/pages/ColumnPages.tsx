@@ -2,16 +2,21 @@
  * 選び方コラム・買い替え時期コラム（一覧・記事）。記事の内容は src/data/columns/ に書きます。
  */
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { BannerSlot, type BannerEventName, type BannerEventParams } from '../components/BannerSlot.tsx'
+import { ColumnAd, ColumnCTA, ColumnRelated, type ColumnDiagnosisData } from '../components/ColumnParts.tsx'
 import { Link } from '../components/Link.tsx'
 import { categoryGroups } from '../config/categories.ts'
 import { canonicalUrl, columnListMeta, columnMeta, diagnosisPath, replacementListMeta, usageListMeta } from '../config/seo.ts'
 import { site } from '../config/site.ts'
-import { allColumns, columnPath, columns, getReplacementColumnsForGuide, getUsageColumnsForGuide, replacementColumns, usageColumns, type Column } from '../data/columns/index.ts'
+import { allColumns, columnPath, columns, replacementColumns, usageColumns, type Column } from '../data/columns/index.ts'
 import { getRelatedColumns } from '../data/columns/related.ts'
 import { diagnoses, isDiagnosisEnabled } from '../data/diagnoses/index.ts'
 import { parseColumnBody, type ColumnBlock } from '../lib/columnBody.ts'
 import { normalizeSearchText, toSearchWords } from '../lib/diagnosisSearch.ts'
 import { useSeo } from '../lib/seo.ts'
+import { trackEvent } from '../lib/analytics.ts'
+import { selectProductColumnBanners, type ProductColumnPlacement, type RowBannerLayout } from '../lib/banners.ts'
+import '../product-column.css'
 
 function formatDate(ymd: string): string {
   const [y, m, d] = ymd.split('-').map(Number)
@@ -313,23 +318,99 @@ function articleJsonLd(column: Column): string {
   return JSON.stringify(data).replace(/</g, '\\u003c')
 }
 
+/** 記事の画像（装飾。alt は空）：シャンプーの記事は専用、ほかはカテゴリ共通（ペットなど画像のないカテゴリは出さない） */
+const heroArtByGroup: Partial<Record<string, string>> = { life: 'living', kitchen: 'kitchen', beauty: 'beauty', digital: 'digital', travel: 'travel' }
+function heroArt(column: Column, productKey: string | undefined): string | undefined {
+  const name = productKey === 'shampoo-how-to-choose' ? 'shampoo' : heroArtByGroup[groupIdByLabel.get(column.category) ?? '']
+  return name ? `/images/product-columns/${name}.svg` : undefined
+}
+
+/** ブロックの文字数（中間CTAの位置を本文の文字数の割合で決める） */
+function blockLength(b: ColumnBlock): number {
+  if (b.type === 'ul' || b.type === 'ol') return b.items.join('').length
+  if (b.type === 'table') return [b.caption, ...b.head, ...b.rows.flat(), ...b.notes].join('').length
+  return 'text' in b ? b.text.length : 0
+}
+
+/**
+ * 診断の案内の位置（本文の段落・見出しは変えない）。
+ * mid：最初・最後の見出しを除く見出しのうち、本文の40〜60%に入り50%に近いものの直前（無ければ50%に最も近い見出し）。
+ * end：「まとめ」の見出しの節の最後（無ければ本文の最後）の直後
+ */
+function ctaPositions(blocks: ColumnBlock[]): { mid?: number; end: number } {
+  const total = blocks.reduce((s, b) => s + blockLength(b), 0) || 1
+  let acc = 0
+  const starts = blocks.map((b) => {
+    const at = acc / total
+    acc += blockLength(b)
+    return at
+  })
+  const h2 = blocks.flatMap((b, i) => (b.type === 'h2' ? [i] : []))
+  const inner = h2.slice(1, -1)
+  const inRange = inner.filter((i) => starts[i] >= 0.4 && starts[i] <= 0.6)
+  const byDist = (a: number, b: number) => Math.abs(starts[a] - 0.5) - Math.abs(starts[b] - 0.5)
+  const mid = [...(inRange.length ? inRange : inner)].sort(byDist)[0]
+  const matome = h2.find((i) => blocks[i].type === 'h2' && blocks[i].text.startsWith('まとめ'))
+  const next = matome === undefined ? undefined : h2.find((i) => i > matome)
+  return { mid, end: next === undefined ? blocks.length - 1 : next - 1 }
+}
+
+/** 関連記事（最大4件・自分を除く）：同じ商品の選び方・買い替え時期・使い方 → 既存の関連付け → 同じカテゴリ */
+function relatedLinks(column: Column, productKey: string | undefined): { title: string; href: string }[] {
+  const sameProduct = productKey ? allColumns.filter((c) => c.slug === productKey || c.guideSlug === productKey) : []
+  const curated = productKey ? getRelatedColumns(productKey) : []
+  const sameCategory = allColumns.filter((c) => c.category === column.category)
+  const picked = [...sameProduct, ...curated, ...sameCategory].filter((c) => c.slug !== column.slug)
+  return [...new Map(picked.map((c) => [c.slug, c])).values()].slice(0, 4).map((c) => ({ title: cardTitle(c), href: columnPath(c.slug) }))
+}
+
+/** 広告を出すカテゴリ（ネット回線の素材と関連が強いデジタルだけ。美容・旅行などには無理に出さない） */
+const AD_GROUPS = ['digital']
+const AD_MOBILE_MAX = 767
+
 export function ColumnArticlePage({ column }: { column: Column }) {
   useSeo(columnMeta(column))
   const blocks = parseColumnBody(column.body)
   const toc = blocks.flatMap((b) => (b.type === 'h2' ? [b] : []))
   const firstH2 = blocks.findIndex((b) => b.type === 'h2')
   const diagnosis = diagnoses.find((d) => d.id === column.relatedDiagnosisId && isDiagnosisEnabled(d))
-  const diagnosisUrl = diagnosis ? diagnosisPath(diagnosis.slug) : undefined
   // 目次は <details> で折り畳める。初期 HTML では開いた状態（JavaScript 無効でも見える）、スマホのブラウザでは閉じて表示する
   const tocInitiallyOpen = typeof window === 'undefined' || !window.matchMedia('(max-width: 639px)').matches
-  const relatedColumns = getRelatedColumns(column.slug)
-  const replacementColumns = getReplacementColumnsForGuide(column.slug)
-  // 使い方コラムは、対応する選び方・買い替え時期コラムの末尾から案内する（使い方コラム自身には出さない）
-  const usageGuideSlug = column.articleType === 'replacement' ? column.guideSlug : column.articleType ? undefined : column.slug
-  const usageColumns = usageGuideSlug ? getUsageColumnsForGuide(usageGuideSlug) : []
-  // 導入文の中に診断ボタンがない記事だけ、最初の見出しの前に控えめな診断リンクを出す（文言は本文の診断ボタンと同じ）
-  const ctaBlocks = blocks.flatMap((b) => (b.type === 'cta' ? [b] : []))
-  const quickCtaText = blocks.slice(0, Math.max(firstH2, 0)).some((b) => b.type === 'cta') ? undefined : ctaBlocks[0]?.text
+  // 同じ商品の記事のまとまり（選び方コラムの slug）
+  const productKey = column.articleType ? column.guideSlug : column.slug
+  const art = heroArt(column, productKey)
+  const related = relatedLinks(column, productKey)
+  // 診断の案内（上部・中間・末尾の3か所）。本文の「→」行の診断ボタンと導入の控えめなリンクは、この3か所に置き換える
+  const ctaDiagnosis: ColumnDiagnosisData | undefined = diagnosis
+    ? { name: diagnosis.name.replace(/診断$/, ''), href: diagnosisPath(diagnosis.slug), description: diagnosis.shortDescription, questionCount: diagnosis.questions.length }
+    : undefined
+  const { mid: midIndex, end: endIndex } = ctaPositions(blocks)
+  // 広告（デジタルの記事だけ）。最初の表示では高さだけ確保し、表示後に本文の幅を測って選ぶ
+  const showAds = AD_GROUPS.includes(groupIdByLabel.get(column.category) ?? '') && !!ctaDiagnosis
+  const [adLayout, setAdLayout] = useState<RowBannerLayout | null>(null)
+  useEffect(() => {
+    if (!showAds) return
+    const measure = () => {
+      const el = articleRef.current?.querySelector('.pc-ad__grid')
+      if (!el) return
+      const next = { contentWidth: Math.floor(el.getBoundingClientRect().width), mobile: window.innerWidth <= AD_MOBILE_MAX, viewportWidth: document.documentElement.clientWidth, viewportHeight: window.innerHeight }
+      setAdLayout((prev) => (prev && prev.contentWidth === next.contentWidth && prev.mobile === next.mobile ? prev : next))
+    }
+    const frame = requestAnimationFrame(measure)
+    window.addEventListener('resize', measure)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('resize', measure)
+    }
+  }, [showAds, column.slug])
+  const ads = useMemo(() => (showAds && adLayout ? selectProductColumnBanners(adLayout) : null), [showAds, adLayout])
+  const trackColumnBanner = (name: BannerEventName, params: BannerEventParams) => trackEvent(name, { page_type: 'product_column', article_slug: column.slug, ...params })
+  const adRow = (placement: ProductColumnPlacement) =>
+    !showAds || (ads && ads[placement].length === 0) ? null : (
+      <ColumnAd placement={placement} reserve={!ads}>
+        {ads?.[placement].map((c) => <BannerSlot key={c.id} creative={c} placement={placement} track={trackColumnBanner} />)}
+      </ColumnAd>
+    )
   // 比較表が枠からはみ出すとき（横スクロールできるとき）だけ案内を出す
   const articleRef = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -359,31 +440,40 @@ export function ColumnArticlePage({ column }: { column: Column }) {
           <li aria-current="page">{column.shortTitle}</li>
         </ol>
       </nav>
-      <article className="prose column-article" ref={articleRef}>
-        <header className="column-article__header" id="column-top">
-          <span className="diagnosis-card__meta column-card__category">{column.category}</span>
-          <h1>{column.title}</h1>
-          <p className="column-article__date">
-            公開日：{formatDate(column.publishedAt)}
-            <span className="column-article__by">
-              編集：<Link to="/about/">{site.operator.name}</Link>
-            </span>
-          </p>
-        </header>
-        {groupFaq(blocks).map(({ block: b, index: i, answers }) => {
-          const quickCta =
-            i === firstH2 && quickCtaText && diagnosisUrl ? (
-              <p className="column-quick-cta">
-                自分に合う商品を探すなら
-                <Link to={diagnosisUrl}>
-                  {quickCtaText}
-                  <span aria-hidden="true"> →</span>
-                </Link>
+      <article className="prose column-article pc-column" ref={articleRef}>
+        <header className="column-article__header pc-hero" id="column-top" style={art ? undefined : { gridTemplateColumns: '1fr' }}>
+          <div>
+            <span className="diagnosis-card__meta column-card__category pc-category">{column.category}</span>
+            <h1>{column.title}</h1>
+            <div className="pc-meta">
+              <p className="column-article__date">
+                公開日：{formatDate(column.publishedAt)}
+                <span className="column-article__by">
+                  編集：<Link to="/about/">{site.operator.name}</Link>
+                </span>
               </p>
+            </div>
+          </div>
+          {art && <img className="pc-art" src={art} alt="" width={320} height={240} decoding="async" />}
+        </header>
+        <div className="pc-body">
+        {groupFaq(blocks).map(({ block: b, index: i, answers }) => {
+          // 上部：導入の直後（最初の見出しの前）に診断の案内 → 広告 → 目次
+          const quickCta =
+            i === firstH2 && ctaDiagnosis ? (
+              <>
+                <ColumnCTA diagnosis={ctaDiagnosis} placement="column_top" />
+                {adRow('product_column_top')}
+              </>
+            ) : i === midIndex && ctaDiagnosis ? (
+              <>
+                <ColumnCTA diagnosis={ctaDiagnosis} placement="column_mid" />
+                {adRow('product_column_mid')}
+              </>
             ) : null
           const before =
             i === firstH2 && toc.length > 0 ? (
-              <nav className="column-toc" aria-label="この記事の目次">
+              <nav className="column-toc pc-toc" aria-label="この記事の目次">
                 <details key={column.slug} open={tocInitiallyOpen}>
                   <summary className="column-toc__title">
                     この記事の目次<span className="column-toc__count">{toc.length}項目</span>
@@ -472,14 +562,8 @@ export function ColumnArticlePage({ column }: { column: Column }) {
               )
               break
             case 'cta':
-              el = diagnosisUrl ? (
-                <p className="column-cta">
-                  <Link to={diagnosisUrl} className="button button--primary column-cta__button">
-                    {b.text}
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </p>
-              ) : null
+              // 本文の診断ボタンは上部・中間・末尾の案内に置き換える（同じ案内を重ねない）
+              el = null
               break
             default:
               el = <p>{renderInline(b.text)}</p>
@@ -498,69 +582,24 @@ export function ColumnArticlePage({ column }: { column: Column }) {
               ) : (
                 el
               )}
+              {/* よくある質問の回答は質問とまとめて表示するため、回答を含むまとまりの後に出す */}
+              {i <= endIndex && endIndex <= i + (answers?.length ?? 0) && ctaDiagnosis && (
+                <>
+                  <ColumnCTA diagnosis={ctaDiagnosis} placement="column_end" />
+                  {adRow('product_column_end')}
+                </>
+              )}
             </Fragment>
           )
         })}
+        </div>
+        <ColumnRelated links={related} />
         <p className="column-backtop">
           <a href="#column-top">
             ページの先頭へ戻る<span aria-hidden="true"> ↑</span>
           </a>
         </p>
       </article>
-      {replacementColumns.length > 0 && (
-        <section className="column-related" aria-labelledby="column-replacement-title">
-          <h2 id="column-replacement-title" className="column-related__title">
-            買い替え時期も確認する
-          </h2>
-          <ul className="column-related__list">
-            {replacementColumns.map((c) => (
-              <li key={c.slug}>
-                <Link to={columnPath(c.slug)} className="column-entry column-entry--compact" data-group={groupIdByLabel.get(c.category)}>
-                  <span className="column-entry__category">{c.category}</span>
-                  <span className="column-entry__title">{c.shortTitle}</span>
-                  <span className="column-entry__desc">{c.description}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {usageColumns.length > 0 && (
-        <section className="column-related" aria-labelledby="column-usage-title">
-          <h2 id="column-usage-title" className="column-related__title">
-            使い方・お手入れも確認する
-          </h2>
-          <ul className="column-related__list">
-            {usageColumns.map((c) => (
-              <li key={c.slug}>
-                <Link to={columnPath(c.slug)} className="column-entry column-entry--compact" data-group={groupIdByLabel.get(c.category)}>
-                  <span className="column-entry__category">{c.category}</span>
-                  <span className="column-entry__title">{c.shortTitle}</span>
-                  <span className="column-entry__desc">{c.description}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {relatedColumns.length > 0 && (
-        <section className="column-related" aria-labelledby="column-related-title">
-          <h2 id="column-related-title" className="column-related__title">
-            関連する選び方コラム
-          </h2>
-          <ul className="column-related__list">
-            {relatedColumns.map((c) => (
-              <li key={c.slug}>
-                <Link to={columnPath(c.slug)} className="column-entry column-entry--compact" data-group={groupIdByLabel.get(c.category)}>
-                  <span className="column-entry__category">{c.category}</span>
-                  <span className="column-entry__title">{c.shortTitle}</span>
-                  <span className="column-entry__desc">{c.description}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </div>
   )
 }
