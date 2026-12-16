@@ -42,12 +42,6 @@ export function selectShampooAds<T extends Candidate>(pathname: string, candidat
   return { left, right }
 }
 
-/**
- * 楽天のリンク先（個別商品ページ）が無くなっている商品（2026-12-16 確認：item.rakuten.co.jp が「【楽天市場】エラー」404）。
- * 広告の候補から外す（診断の商品データは変更しない）
- */
-const unavailableOnRakuten = ['shampoo-101', 'shampoo-103']
-
 /** 分類の根拠：既存の商品データの説明・特徴（メーカーの表示から作成した文言）にある語。薬用は「医薬部外品」かつ ふけ・かゆみ の効能表示 */
 function groupsOf(p: Product): ShampooAdGroup[] {
   const text = [p.name, p.description, ...p.features].join(' ')
@@ -61,16 +55,14 @@ function groupsOf(p: Product): ShampooAdGroup[] {
 
 export type ShampooAdProduct = Candidate & { product: Product }
 
-/** 個別商品の楽天アフィリエイトリンク（hb.afl）と楽天の商品画像がある商品だけを候補にする（検索リンクしかない商品は出さない） */
+/** 個別商品の楽天アフィリエイトリンク（hb.afl）がある商品だけを候補にする（検索リンクしかない商品は出さない）。商品画像は利用許可の確認まで出さない */
 export function shampooAdCandidates(): ShampooAdProduct[] {
   return shampoo.products.map((p) => ({
     productKey: p.id,
     category: 'shampoo',
     eligible:
       p.enabled &&
-      !unavailableOnRakuten.includes(p.id) &&
-      /^https:\/\/hb\.afl\.rakuten\.co\.jp\/hgc\/[^/]+\/\?pc=https%3A%2F%2Fitem\.rakuten\.co\.jp%2F/.test(p.rakutenUrl ?? '') &&
-      /^https:\/\/thumbnail\.image\.rakuten\.co\.jp\//.test(p.imageUrl ?? ''),
+      /^https:\/\/hb\.afl\.rakuten\.co\.jp\/hgc\/[^/]+\/\?pc=https%3A%2F%2Fitem\.rakuten\.co\.jp%2F/.test(p.rakutenUrl ?? ''),
     groups: groupsOf(p),
     product: p,
   }))

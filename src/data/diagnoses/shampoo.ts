@@ -19,8 +19,8 @@ const products: Product[] = [
     recommendFor: '乾燥しやすい頭皮で、フケ・かゆみも防ぎたい人',
     caution: 'リンク先はポンプ本体 420mL の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B00BB6P6GA/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qvyfo.d8zue927.g00qvyfo.d8zufab8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsundrug%2F4901301276070%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsundrug%2Fi%2F10025280%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sundrug/cabinet/16/4901301276070.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rbnvo.d8zue07f.g00rbnvo.d8zuf801/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftsuruha%2F10025142%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftsuruha%2Fi%2F10003922%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/tsuruha/cabinet/shouhin71/10025142.jpg?_ex=128x128',
     attributes: {
       scalpDry: 5,
       scalpOily: 3,
@@ -85,8 +85,8 @@ const products: Product[] = [
     recommendFor: 'パサつきを抑えつつ、さらさら軽やかに仕上げたい人',
     caution: 'リンク先はポンプ本体 450mL の出品です。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pyi8o.d8zue54e.g00pyi8o.d8zuf3bf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhb-navi%2F002-1457257%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhb-navi%2Fi%2F10329336%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/hb-navi/cabinet/kao2/4901301457257.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rbnvo.d8zue07f.g00rbnvo.d8zuf801/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftsuruha%2F10179654%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftsuruha%2Fi%2F10111835%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/tsuruha/cabinet/syohin0/10179654.jpg?_ex=128x128',
     attributes: {
       scalpDry: 3,
       scalpOily: 3,
