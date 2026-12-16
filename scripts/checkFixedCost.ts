@@ -725,3 +725,25 @@ console.log('バナーの枠: ' + bannerSummary.join(' '))
   }
   console.log('商品選び診断の一覧のバナー: OK ' + rows.join(' '))
 }
+
+// シャンプー記事の左右の楽天商品広告：支給の選定テスト（7件）と、実データでの選定結果
+{
+  const { selectShampooAds: select, PILOT_PATH: p, shampooAdCandidates } = await import('../src/lib/shampooAds.ts')
+  const c = (productKey: string, groups: ('moisture' | 'damage' | 'refresh' | 'medicated')[], eligible = true, category = 'shampoo') => ({ productKey, groups, eligible, category })
+  const items = [c('A', ['moisture', 'damage']), c('B', ['damage']), c('C', ['refresh']), c('D', ['medicated']), c('E', ['moisture'], false), c('F', ['refresh'], true, 'conditioner')]
+  const ids = (x: ReturnType<typeof select>) => [...x.left, ...x.right].map((s2) => s2.product.productKey)
+  assert.deepEqual(ids(select(p, items)), ['A', 'B', 'C', 'D'])
+  assert.deepEqual(ids(select('/column/other/', items)), [])
+  assert.deepEqual(ids(select(p, items, ['A', 'C'])), ['B', 'D'])
+  assert.deepEqual(ids(select(p, [c('E', ['moisture'], false), c('F', ['refresh'], true, 'conditioner')])), [])
+  assert.deepEqual(ids(select(p, [c('A', ['moisture', 'damage']), c('A', ['refresh'])])), ['A'])
+  assert.deepEqual(ids(select(p, [])), [])
+  assert.deepEqual(ids(select(p, [c('', ['moisture'])])), [])
+  const real = select(p, shampooAdCandidates())
+  const pick = (x: typeof real.left) => x.map((s2) => `${s2.group}:${s2.product.productKey}`)
+  assert.deepEqual([pick(real.left), pick(real.right)], [['moisture:shampoo-104', 'damage:shampoo-105'], ['refresh:shampoo-109', 'medicated:shampoo-102']])
+  for (const s2 of [...real.left, ...real.right]) assert.ok(s2.product.product.rakutenUrl?.startsWith('https://hb.afl.rakuten.co.jp/hgc/') && s2.product.product.imageUrl, s2.product.productKey)
+  // ほかの記事には出さない
+  assert.equal(ids(select('/column/hair-treatment-how-to-choose/', shampooAdCandidates())).length, 0)
+  console.log('シャンプー記事の楽天商品広告: OK ' + JSON.stringify([pick(real.left), pick(real.right)]))
+}

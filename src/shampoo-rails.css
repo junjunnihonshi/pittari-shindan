@@ -1,0 +1,27 @@
+/* シャンプー記事の左右の楽天商品広告（支給の shampoo-rails.css を移植）。
+   本文（.column-article）の実測幅 820px に合わせる。300+24+820+24+300=1468px と左右余白・スクロールバーが収まる 1560px 以上だけ表示。
+   既存の親（.container 960px）の max-width を越えるのはこの1記事のレールラッパーだけ（中央の本文の幅・位置は変えない）。 */
+.shampoo-ad-layout { --shampoo-article-width: 820px; width:100%; margin-inline:auto; }
+.shampoo-ad-layout > .shampoo-ad-main { min-width:0; width:100%; max-width:var(--shampoo-article-width); margin-inline:auto; }
+.shampoo-ad-rail { display:none; }
+@media (min-width:1560px) {
+  .shampoo-ad-layout {
+    display:grid; grid-template-columns:300px minmax(0,var(--shampoo-article-width)) 300px;
+    justify-content:center; align-items:start; gap:24px; box-sizing:border-box;
+    width:1468px; margin-inline:calc((100% - 1468px) / 2);
+  }
+  .shampoo-ad-layout > .shampoo-ad-main { grid-column:2; grid-row:1; }
+  .shampoo-ad-rail:not(:empty) { display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .shampoo-ad-rail--left {grid-column:1; grid-row:1;}
+  .shampoo-ad-rail--right {grid-column:3; grid-row:1;}
+  .shampoo-ad-unit { box-sizing:border-box; width:100%; padding:12px; border:1px solid #dce7e2; border-radius:12px; background:#fff; min-width:0; overflow-wrap:anywhere; }
+  .shampoo-ad-unit__label {font-size:12px; color:#52645b; margin:0 0 8px;}
+  .shampoo-ad-unit__group {font-size:14px; font-weight:600; margin:0 0 8px; color:#244d40;}
+  .shampoo-ad-unit__label .shampoo-ad-unit__pr {display:inline-block; font-weight:700; border:1px solid currentColor; border-radius:4px; padding:0 4px; margin-right:6px; line-height:1.4;}
+  .shampoo-ad-unit__link {display:grid; justify-items:center; gap:8px; text-decoration:none; color:#203b32;}
+  .shampoo-ad-unit__link .product-image {width:160px; height:160px; object-fit:contain;}
+  .shampoo-ad-unit__name {font-size:14px; font-weight:700; line-height:1.5; text-align:center;}
+  .shampoo-ad-unit__cta {display:block; width:100%; text-align:center; border-radius:8px; background:#bf0000; color:#fff; font-size:13px; font-weight:700; padding:8px;}
+  /* 素材そのものは改変しない。既存の許可済み寸法の素材だけを選ぶ。
+     300px固定幅の公式素材には余白を含めた枠幅を調整するか、この外枠を使わない。 */
+}

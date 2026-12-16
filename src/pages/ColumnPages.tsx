@@ -17,6 +17,9 @@ import { useSeo } from '../lib/seo.ts'
 import { trackEvent } from '../lib/analytics.ts'
 import { selectProductColumnBanners, type ProductColumnPlacement, type RowBannerLayout } from '../lib/banners.ts'
 import '../product-column.css'
+import '../shampoo-rails.css'
+import { GROUP_LABELS, selectShampooAds, shampooAdCandidates, type ShampooAdProduct, type Slot } from '../lib/shampooAds.ts'
+import { ProductImage } from '../components/ProductImage.tsx'
 
 function formatDate(ymd: string): string {
   const [y, m, d] = ymd.split('-').map(Number)
@@ -364,6 +367,37 @@ function relatedLinks(column: Column, productKey: string | undefined): { title: 
   return [...new Map(picked.map((c) => [c.slug, c])).values()].slice(0, 4).map((c) => ({ title: cardTitle(c), href: columnPath(c.slug) }))
 }
 
+/** シャンプー記事の左右の楽天商品広告の1枠（PR・分類・商品名・楽天市場へ移動することを表示。価格・順位は出さない） */
+function ShampooAdUnit({ slot, placement }: { slot: Slot<ShampooAdProduct>; placement: 'sidebar_left' | 'sidebar_right' }) {
+  const p = slot.product.product
+  return (
+    <aside className="shampoo-ad-unit" aria-label="広告">
+      <p className="shampoo-ad-unit__label">
+        <span className="shampoo-ad-unit__pr">PR</span>楽天市場の商品
+      </p>
+      <p className="shampoo-ad-unit__group">{GROUP_LABELS[slot.group]}</p>
+      <a
+        className="shampoo-ad-unit__link"
+        href={p.rakutenUrl}
+        target="_blank"
+        rel="sponsored nofollow noopener noreferrer"
+        onClick={() => trackEvent('affiliate_click', { diagnosis_id: 'shampoo', product_id: p.id, shop: 'rakuten', page_type: 'product_column', placement })}
+      >
+        <ProductImage src={p.imageUrl} alt={p.name} icon="🧴" />
+        <span className="shampoo-ad-unit__name">{p.name}</span>
+        <span className="shampoo-ad-unit__cta">
+          楽天市場で見る<span className="visually-hidden">（新しいタブで開きます）</span>
+        </span>
+      </a>
+    </aside>
+  )
+}
+
+/** 左右の商品広告がある記事だけ、本文と左右のレールを並べる枠で包む（ほかの記事の HTML は変えない） */
+function ShampooAdLayout({ on, children }: { on: boolean; children: ReactNode }) {
+  return on ? <div className="shampoo-ad-layout">{children}</div> : <>{children}</>
+}
+
 /** 広告を出すカテゴリ（ネット回線の素材と関連が強いデジタルだけ。美容・旅行などには無理に出さない） */
 const AD_GROUPS = ['digital']
 const AD_MOBILE_MAX = 767
@@ -404,6 +438,8 @@ export function ColumnArticlePage({ column }: { column: Column }) {
     }
   }, [showAds, column.slug])
   const ads = useMemo(() => (showAds && adLayout ? selectProductColumnBanners(adLayout) : null), [showAds, adLayout])
+  // シャンプー記事だけ：左右の楽天商品広告（素材のない枠・レールは出さない）
+  const shampooAds = selectShampooAds(columnPath(column.slug), shampooAdCandidates())
   const trackColumnBanner = (name: BannerEventName, params: BannerEventParams) => trackEvent(name, { page_type: 'product_column', article_slug: column.slug, ...params })
   const adRow = (placement: ProductColumnPlacement) =>
     !showAds || (ads && ads[placement].length === 0) ? null : (
@@ -440,7 +476,13 @@ export function ColumnArticlePage({ column }: { column: Column }) {
           <li aria-current="page">{column.shortTitle}</li>
         </ol>
       </nav>
-      <article className="prose column-article pc-column" ref={articleRef}>
+      <ShampooAdLayout on={shampooAds.left.length + shampooAds.right.length > 0}>
+      {shampooAds.left.length > 0 && (
+        <div className="shampoo-ad-rail shampoo-ad-rail--left">
+          {shampooAds.left.map((s) => <ShampooAdUnit key={s.product.productKey} slot={s} placement="sidebar_left" />)}
+        </div>
+      )}
+      <article className={`prose column-article pc-column${shampooAds.left.length + shampooAds.right.length > 0 ? ' shampoo-ad-main' : ''}`} ref={articleRef}>
         <header className="column-article__header pc-hero" id="column-top" style={art ? undefined : { gridTemplateColumns: '1fr' }}>
           <div>
             <span className="diagnosis-card__meta column-card__category pc-category">{column.category}</span>
@@ -600,6 +642,12 @@ export function ColumnArticlePage({ column }: { column: Column }) {
           </a>
         </p>
       </article>
+      {shampooAds.right.length > 0 && (
+        <div className="shampoo-ad-rail shampoo-ad-rail--right">
+          {shampooAds.right.map((s) => <ShampooAdUnit key={s.product.productKey} slot={s} placement="sidebar_right" />)}
+        </div>
+      )}
+      </ShampooAdLayout>
     </div>
   )
 }
