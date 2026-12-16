@@ -24,8 +24,8 @@ const products: Product[] = [
     recommendFor: '乾燥しやすく、肌荒れしやすい人',
     caution: 'リンク先は本体 480mL の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B00MWKFUTW/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qvyfo.d8zue927.g00qvyfo.d8zufab8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsundrug%2F4901301289377%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsundrug%2Fi%2F10025254%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sundrug/cabinet/22/4901301289377.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rbnvo.d8zue07f.g00rbnvo.d8zuf801/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftsuruha%2F10084457%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftsuruha%2Fi%2F10031012%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/tsuruha/cabinet/shouhin68/10084457.jpg?_ex=128x128',
     attributes: {
       dryCare: 5,
       sensitiveCare: 5,

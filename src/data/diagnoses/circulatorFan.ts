@@ -487,7 +487,7 @@ const products: Product[] = [
     recommendFor: '寝室や個室で、手頃で静かな扇風機が欲しい人',
     caution: 'リンク先は山善 家電店の出品です（YLR-YD301E/YLR-YD302の共通ページ）。色はホワイトです。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GLF9FLND/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tlfdo.d8zuefb3.g00tlfdo.d8zufad3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamazenkaden%2Fqj387%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamazenkaden%2Fi%2F10002693%2F',
+    rakutenUrl: '',
     imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/021/main-t2z04.jpg?_ex=300x300',
     attributes: {
       power: 3,

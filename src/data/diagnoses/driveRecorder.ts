@@ -175,8 +175,8 @@ const products: Product[] = [
     recommendFor: 'トラックなどの24V車で、前後を記録したい人',
     caution: '本体セットの出品です。取り扱い店舗が少ないため、購入前に価格と在庫をご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CGL6L55W/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u87zo.d8zuedda.g00u87zo.d8zuf17c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsea-story-kagoshima%2F2822-003380%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsea-story-kagoshima%2Fi%2F10000946%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sea-story-kagoshima/cabinet/amayahoo/09883783/2822-003380.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ty1uo.d8zue15e.g00ty1uo.d8zufeb7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmanelabo%2F20260530-00011%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmanelabo%2Fi%2F10011969%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/manelabo/cabinet/13261798/imgrc0122629693.jpg?_ex=128x128',
     attributes: {
       N: 3,
       F: 3,
@@ -227,7 +227,7 @@ const products: Product[] = [
     recommendFor: '夜間の運転が多く、駐車記録も追加部品なしで使いたい人',
     caution: 'カー用品量販店向けモデルです。電源の直結配線は取り付け作業が必要です。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u9oco.d8zuea30.g00u9oco.d8zufc16/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fautobacs-ec%2F4968543715217%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fautobacs-ec%2Fi%2F10065973%2F',
+    rakutenUrl: '',
     imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/autobacs-ec/cabinet/item_images/item_images05/201-300/01814180_1.jpg?_ex=300x300',
     attributes: {
       N: 5,
@@ -485,8 +485,8 @@ const products: Product[] = [
     recommendFor: 'ミラー型で後方を見ながら、前後も記録したい人',
     caution: '本体単品の出品です。純正デジタルインナーミラー装着車などには取り付けできません。購入前に車両の適合をご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GTZQMGMX/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u9oco.d8zuea30.g00u9oco.d8zufc16/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fautobacs-ec%2F4952040150695%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fautobacs-ec%2Fi%2F10091288%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/autobacs-ec/cabinet/image/12821157/01853532_1.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rcs2o.d8zue9e0.g00rcs2o.d8zuf036/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgearbox%2Fzdr-880m%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fgearbox%2Fi%2F10005118%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/gearbox/cabinet/zdr-880m.jpg?_ex=128x128',
     attributes: {
       N: 4,
       F: 3,

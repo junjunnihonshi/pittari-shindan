@@ -193,8 +193,8 @@ const products: Product[] = [
     recommendFor: 'カラーやパーマで傷んだ髪を、ツヤのある髪に集中ケアしたい人',
     caution: 'リンク先は本体 180g の出品です。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pyi8o.d8zue54e.g00pyi8o.d8zuf3bf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhb-navi%2F002-6491190%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhb-navi%2Fi%2F10328561%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/hb-navi/cabinet/ftshiseido/4550516491190.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ugyno.d8zueb2c.g00ugyno.d8zuf30b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frakutensokuhaimart%2F4550516491190%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frakutensokuhaimart%2Fi%2F10034709%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakutensokuhaimart/cabinet/rakuten24/190/4550516491190.jpg?_ex=128x128',
     attributes: {
       damageRepair: 5,
       moisture: 4,

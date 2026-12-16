@@ -264,7 +264,7 @@ const products: Product[] = [
     recommendFor: 'Mini LEDの55型を、価格と性能のバランスで選びたい人',
     caution: 'リンク先はXPRICEの出品です。「本体＋メーカー保証」を選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FD9H5M31/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qn68o.d8zuee0f.g00qn68o.d8zuf9b5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-price%2F4571637981179%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fa-price%2Fi%2F11280375%2F',
+    rakutenUrl: '',
     imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/orj/50/2-4571637981179.jpg?_ex=300x300',
     attributes: {
       terrestrial: 4,
@@ -558,8 +558,8 @@ const products: Product[] = [
     recommendFor: '65型の大画面を、価格と性能のバランスで選びたい人',
     caution: 'リンク先はXPRICEの出品です。「本体＋メーカー保証」を選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FH781YGL/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qn68o.d8zuee0f.g00qn68o.d8zuf9b5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-price%2F4571637981162%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fa-price%2Fi%2F11280368%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/orj/50/2-4571637981162.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rtgfo.d8zue4f4.g00rtgfo.d8zuff96/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fd-shop1one%2F4571637981162%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fd-shop1one%2Fi%2F10243103%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/d-shop1one/cabinet/point4/4571637981162.jpg?_ex=128x128',
     attributes: {
       terrestrial: 4,
       movie: 5,
@@ -607,8 +607,8 @@ const products: Product[] = [
     recommendFor: '65型の大画面で、画質・録画・音質のすべてにこだわりたい人',
     caution: 'リンク先はPREMOAの出品です。「本体＋メーカー保証」を選んで購入してください。タイムシフトマシンの利用には別売のUSBハードディスクが必要です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F3XV67W1/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8gxo.d8zue496.g00r8gxo.d8zufe17/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpremoa%2F4580652114325%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpremoa%2Fi%2F11224586%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/premoa/cabinet/orj/47/0-4580652114325.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uuoio.d8zue538.g00uuoio.d8zuf479/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2F8commerce%2F2611177805-122%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2F8commerce%2Fi%2F10000321%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/8commerce/cabinet/imgrc0127531198.jpg?_ex=128x128',
     attributes: {
       terrestrial: 5,
       movie: 5,

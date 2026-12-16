@@ -239,8 +239,8 @@ const products: Product[] = [
     recommendFor: '軽さと装着の安定感を重視し、運動中にも使いたい人',
     caution: 'リンク先はコジマの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DHZZTPV6/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4548736161672%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11537719%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001230/4548736161672_1.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qjy0o.d8zue5f3.g00qjy0o.d8zufbad/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fe-earphone%2Fsony-wfls910n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fe-earphone%2Fi%2F10037800%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/e-earphone/cabinet/sony/imgrc0105041777.jpg?_ex=128x128',
     attributes: {
       soundQuality: 4,
       noiseCancel: 4,

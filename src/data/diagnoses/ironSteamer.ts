@@ -503,8 +503,8 @@ const products: Product[] = [
     recommendFor: '速さ・スチーム・安全機能のバランスがよい2WAYがほしい人',
     caution: 'モカグレージュ（NI-FS60C-H）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GHMP8539/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3jpo.d8zuedce.g00t3jpo.d8zufb63/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamada-denki%2F4475320021%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamada-denki%2Fi%2F10676997%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000503/4475320021.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tit6o.d8zuebed.g00tit6o.d8zuf23f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fksdenki%2F4550719157336%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fksdenki%2Fi%2F10533504%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ksdenki/cabinet/images/n0000000017/4550719157336_1.jpg?_ex=128x128',
     attributes: {
       P: 3,
       H: 4,

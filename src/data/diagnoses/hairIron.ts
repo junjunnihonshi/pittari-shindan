@@ -94,8 +94,8 @@ const products: Product[] = [
     recommendFor: 'ストレートとカールの両方を、温度を調整しながら使いたい人',
     caution: 'リンク先はシェルホワイト（TW553B-W）の出品です。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qn68o.d8zuee0f.g00qn68o.d8zuf9b5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-price%2F4975302455338%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fa-price%2Fi%2F11225926%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/pics/850/4975302455338.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tit6o.d8zuebed.g00tit6o.d8zuf23f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fksdenki%2F4975302455338%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fksdenki%2Fi%2F10549798%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ksdenki/cabinet/images/n0000000039/4975302455338_1.jpg?_ex=128x128',
     attributes: {
       straight: 4,
       curl: 5,

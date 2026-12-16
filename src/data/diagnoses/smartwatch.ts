@@ -59,8 +59,8 @@ const products: Product[] = [
     recommendFor: '小さめで軽いスマートウォッチを、手頃な価格で選びたい人',
     caution: 'リンク先はXiaomi公式店の出品（ブラック・フッ素ゴム製ストラップ）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FHWQ4SZP/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u4hyo.d8zued8c.g00u4hyo.d8zuf50c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fxiaomiofficial%2Fm65118copy2%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fxiaomiofficial%2Fi%2F10000691%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/xiaomiofficial/cabinet/12894714/13024071/m65118.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uiobo.d8zued48.g00uiobo.d8zufb26/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftrend-tech%2F6932554430580%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftrend-tech%2Fi%2F10011124%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/trend-tech/cabinet/item/18/6932554430580_a0.jpg?_ex=128x128',
     attributes: {
       daily: 4,
       health: 4,

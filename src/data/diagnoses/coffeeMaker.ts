@@ -219,7 +219,7 @@ const products: Product[] = [
     recommendFor: '豆の挽き方や味にこだわりつつ、全自動で手軽に淹れたい人',
     caution: 'リンク先はブラック（SC-C251-K）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BBLJ3JSW/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pksho.d8zue004.g00pksho.d8zuf038/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Febest%2F4589919825868%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Febest%2Fi%2F12777084%2F',
+    rakutenUrl: '',
     imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ebest/cabinet/393/4589919825868.jpg?_ex=300x300',
     attributes: {
       extractionControl: 5,

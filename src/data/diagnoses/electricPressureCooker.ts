@@ -57,8 +57,8 @@ const products: Product[] = [
     recommendFor: '3〜4人分の圧力調理を、手頃な価格で始めたい人',
     caution: 'リンク先はXPRICEの出品です。「本体＋メーカー保証」を選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B08DCJ27JY/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qn68o.d8zuee0f.g00qn68o.d8zuf9b5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-price%2F4967576470667%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fa-price%2Fi%2F10841367%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/pics/195/4967576470667.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ramco.d8zue5e3.g00ramco.d8zufed8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frcmdse%2Fi5-4967576470667%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frcmdse%2Fi%2F16164526%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rcmdse/cabinet/i501/i5-4967576470667.jpg?_ex=128x128',
     attributes: {
       pressure: 4,
       stirring: 1,

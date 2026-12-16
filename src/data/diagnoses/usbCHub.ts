@@ -1003,7 +1003,7 @@ const products: Product[] = [
     recommendFor: '在宅勤務で機能をまとめたい人',
     caution: '確認時の価格は楽天市場のコジマで7,980円（税込・送料込）、AmazonのAmazon.co.jpで8,589円（税込・送料込）です。価格は変動するため、購入前に販売ページでご確認ください。ポート構成：HDMI×1（最大4K/60Hz）・USB-A×2（5Gbps×2）・データ用USB-C×2（5Gbps）・有線LAN（1Gbps）・SD・microSD。映像出力には、PC側のUSB-C端子がDisplayPort Alternate Modeなどの映像出力に対応している必要があります。PD給電は入力最大100W・PCへ最大95Wで、USB PD対応の充電器とケーブルは別売りです。PC側がUSB-CからのPD充電に対応している必要があります。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BNBJFFB2/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4595555318961%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11738312%2F',
+    rakutenUrl: '',
     officialUrl: '',
     imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001787/4595555318961_1.jpg?_ex=300x300',
     enabled: true,

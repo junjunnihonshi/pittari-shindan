@@ -19,7 +19,7 @@ const products: Product[] = [
     recommendFor: '仕事や学習用に、手頃な24インチモニターを選びたい人',
     caution: 'リンク先はJoshinの出品（GW2490T-JP）です。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4544438016630-44-25528-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14557618%2F',
+    rakutenUrl: '',
     imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/s_1269/4544438016630b.jpg?_ex=300x300',
     attributes: {
       office: 5,
@@ -687,8 +687,8 @@ const products: Product[] = [
     recommendFor: '大画面の4K有機ELで、PCゲームやPS5を楽しみたい人',
     caution: 'リンク先はMSI公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GS53CD4F/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uhy2o.d8zuee7d.g00uhy2o.d8zuf40d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmsistore%2Fmag-321up-qd-oled-x24%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmsistore%2Fi%2F10000291%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/msistore/cabinet/products/monitor/4711377410786/4711377410786_1.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00um0mo.d8zue2a7.g00um0mo.d8zuf941/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Felectricunagi%2F1311-008209%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Felectricunagi%2Fi%2F10004603%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/electricunagi/cabinet/amayahoo/14257663/1311-008209.jpg?_ex=128x128',
     attributes: {
       office: 3,
       coding: 4,
@@ -799,8 +799,8 @@ const products: Product[] = [
     recommendFor: '長時間の仕事に、信頼性の高い4Kモニターを使いたい人',
     caution: 'リンク先はコジマの出品（ブラック）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0C23MRK8Z/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4995047065180%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11402559%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000827/4995047065180_1.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q632o.d8zue525.g00q632o.d8zuf5b7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fec-current%2F4995047065180%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fec-current%2Fi%2F12772334%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ec-current/cabinet/9086/4995047065180.jpg?_ex=128x128',
     attributes: {
       office: 5,
       coding: 5,

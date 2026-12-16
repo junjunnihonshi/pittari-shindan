@@ -780,9 +780,9 @@ const products: Product[] = [
     recommendFor: '静かでシンプルなキーボードを使いたい人',
     caution: '確認時の価格は3,374円（税込・送料込、楽天市場のひかりTVショッピング）です。価格は変動するため、購入前に販売ページでご確認ください。接続方法：付属USBレシーバー（USB-A）。USBレシーバーの接続にはUSB-A端子が必要です。バックライトはありません。電源：単三形乾電池×1（充電式ではありません）。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t2ngo.d8zuee1f.g00t2ngo.d8zuf8cd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhikaritv%2F5410298190%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhikaritv%2Fi%2F10249827%2F',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4950190384748%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11655196%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/hikaritv/cabinet/plala/541/02981/5410298190_k.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001449/4950190384748_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 2,

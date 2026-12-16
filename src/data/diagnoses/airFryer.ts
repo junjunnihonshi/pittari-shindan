@@ -19,7 +19,7 @@ const products: Product[] = [
     recommendFor: '一人暮らしで、手頃な価格のエアフライヤーを試したい人',
     caution: 'リンク先はMAXZEN公式店の出品です。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ufgpo.d8zue581.g00ufgpo.d8zuf574/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmaxzen%2F4571495434275%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmaxzen%2Fi%2F10000521%2F',
+    rakutenUrl: '',
     imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/maxzen/cabinet/pics/04/0-4571495434268.jpg?_ex=300x300',
     attributes: {
       crisp: 3,
@@ -44,7 +44,8 @@ const products: Product[] = [
       priceYen: 5480,
     },
     category: 'air-fryer',
-    enabled: true,
+    // 2026-12-16 楽天の商品ページが無くなり、同じ型番の販売も見つからないため非表示（ほかの購入先なし）
+    enabled: false,
   },
   {
     id: 'air-fryer-102',

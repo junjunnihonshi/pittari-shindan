@@ -140,8 +140,8 @@ const products: Product[] = [
     recommendFor: '小さめの部屋で、テレビも音楽も手軽に楽しみたい人',
     caution: 'リンク先は楽天ビックの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BF3T9TP8/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F8717755778536%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F13830044%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/7206/00000010419529_a01.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t81xo.d8zue9fa.g00t81xo.d8zuf044/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsuperdeal%2F12036sonosray20221021%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsuperdeal%2Fi%2F10002385%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/superdeal/cabinet/09061004/12863699/13284089/imgrc0339616299.jpg?_ex=128x128',
     attributes: {
       dialogue: 5,
       immersion: 2,
@@ -580,7 +580,7 @@ const products: Product[] = [
     recommendFor: '大画面・広い部屋で、最高クラスのホームシアターを楽しみたい人',
     caution: 'リンク先はケーズデンキの出品です。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tit6o.d8zuebed.g00tit6o.d8zuf23f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fksdenki%2F4968929223978%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fksdenki%2Fi%2F10517884%2F',
+    rakutenUrl: '',
     imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ksdenki/cabinet/images/78_5/4968929223978_5.jpg?_ex=300x300',
     attributes: {
       dialogue: 5,
@@ -606,7 +606,8 @@ const products: Product[] = [
       priceYen: 175998,
     },
     category: 'soundbar',
-    enabled: true,
+    // 2026-12-16 楽天の商品ページが無くなり、同じ型番の販売も見つからないため非表示（ほかの購入先なし）
+    enabled: false,
   },
 ]
 

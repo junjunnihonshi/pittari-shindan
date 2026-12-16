@@ -60,8 +60,8 @@ const products: Product[] = [
     recommendFor: '手頃な価格で、Wi-Fi 7と2.5Gbps回線を使い始めたい人',
     caution: 'リンク先はケーズデンキの出品です。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tit6o.d8zuebed.g00tit6o.d8zuf23f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fksdenki%2F4549550310710%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fksdenki%2Fi%2F10508948%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ksdenki/cabinet/images/10_5/4549550310710_5.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00sjs2o.d8zue9b1.g00sjs2o.d8zufcca/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fb-surprise2%2F4549550310710%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fb-surprise2%2Fi%2F10135994%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/b-surprise2/cabinet/cm169/4549550310710.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 3,
       coverage: 3,
@@ -552,8 +552,8 @@ const products: Product[] = [
     recommendFor: '広い家で、10Gbps回線と10Gbps有線LANをフルに活かしたい人',
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4895252503470-44-35101-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14227293%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0360/4895252503470.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3jpo.d8zuedce.g00t3jpo.d8zufb63/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamada-denki%2F4423650019%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamada-denki%2Fi%2F10612015%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000353/4423650019.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 5,
       coverage: 5,

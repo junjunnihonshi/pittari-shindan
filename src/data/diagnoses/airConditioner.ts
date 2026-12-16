@@ -175,8 +175,8 @@ const products: Product[] = [
     recommendFor: '10畳前後の部屋に、手頃なエアコンを選びたい人',
     caution: 'リンク先はPREMOAの出品です。「工事なし」「本体＋メーカー保証」を選んでください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H4FW3FKY/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8gxo.d8zue496.g00r8gxo.d8zufe17/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpremoa%2F4573637018848%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpremoa%2Fi%2F11328603%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/premoa/cabinet/orj/53/0-4573637018848.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uf3oo.d8zuedea.g00uf3oo.d8zuf327/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnew-life2023%2Fmsz-gv2826-w%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnew-life2023%2Fi%2F10000270%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/new-life2023/cabinet/09641557/imgrc0112138554.jpg?_ex=128x128',
     attributes: {
       cooling: 3,
       heating: 2,
@@ -331,8 +331,8 @@ const products: Product[] = [
     recommendFor: '14畳前後の部屋に、手頃なエアコンを選びたい人',
     caution: 'リンク先はPREMOAの出品です。「工事なし」「本体＋メーカー保証」を選んでください。200V機種です。設置場所のコンセント・専用回路をご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GQFK4F3T/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8gxo.d8zue496.g00r8gxo.d8zufe17/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpremoa%2F4550719037454%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpremoa%2Fi%2F11304649%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/premoa/cabinet/orj/49/0-4550719037454.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rzeyo.d8zuef03.g00rzeyo.d8zufbdc/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fvalue-shopping%2F4550719037454%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fvalue-shopping%2Fi%2F10025854%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/value-shopping/cabinet/11252016/4550719037454.jpg?_ex=128x128',
     attributes: {
       cooling: 4,
       heating: 3,
@@ -487,8 +487,8 @@ const products: Product[] = [
     recommendFor: '18畳前後のリビングに、手頃なエアコンを選びたい人',
     caution: 'リンク先はヒロ電材ショップの出品です（本体のみ）。200V機種です。設置場所のコンセント・専用回路をご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GSQ37ZDM/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qktpo.d8zue51c.g00qktpo.d8zuf5ed/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhiro-den%2F230501003%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhiro-den%2Fi%2F10021964%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/hiro-den/cabinet/04163295/s406atep.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pssbo.d8zuee9b.g00pssbo.d8zuf39d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhomeshop%2Fs6302-hsg-5006%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhomeshop%2Fi%2F10358820%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/homeshop/cabinet/mus10/s6302-hsg-5006_1.jpg?_ex=128x128',
     attributes: {
       cooling: 4,
       heating: 3,

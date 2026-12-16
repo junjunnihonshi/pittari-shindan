@@ -111,8 +111,8 @@ const products: Product[] = [
     cons: ['公式の適用畳数の記載はありません', 'タイマー・人感センサーはありません', '安全装置は転倒OFFスイッチのみの記載です'],
     recommendFor: '寝室やデスクまわりで、静かに自分のまわりを暖めたい人',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DHX6RYZZ/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ux1uo.d8zued05.g00ux1uo.d8zufe48/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgramsky2nd%2F2nd0dhx6ryzz%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fgramsky2nd%2Fi%2F10042267%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/gramsky2nd/cabinet/rakutenpic/systempic041/b0dhx6ryzz-00.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pui9o.d8zue242.g00pui9o.d8zufcf1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fe-kurashi%2F1484958%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fe-kurashi%2Fi%2F10002585%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/e-kurashi/cabinet/main-img/018/main-s3y19.jpg?_ex=128x128',
     enabled: true,
     attributes: { heatingPower: 4, quickHeat: 3, quietness: 4, safety: 2, ecoFeatures: 1, convenience: 3, lightness: 4, room6: false, room8: false },
   },
@@ -128,9 +128,10 @@ const products: Product[] = [
     cons: ['公式の運転音の記載はありません', '首振り・リモコンはありません'],
     recommendFor: '部屋全体を暖めたい、安全機能もしっかりほしい人',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ux1uo.d8zued05.g00ux1uo.d8zufe48/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgramsky2nd%2F2nd0dfb9mwzc%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fgramsky2nd%2Fi%2F10042298%2F',
+    rakutenUrl: '',
     imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/gramsky2nd/cabinet/rakutenpic/systempic041/b0dfb9mwzc-00.jpg?_ex=300x300',
-    enabled: true,
+    // 2026-12-16 楽天の商品ページが無くなり、同じ型番の販売も見つからないため非表示（ほかの購入先なし）
+    enabled: false,
     attributes: { heatingPower: 5, quickHeat: 3, quietness: 3, safety: 5, ecoFeatures: 3, convenience: 1, lightness: 4, room6: true, room8: true },
   },
   {

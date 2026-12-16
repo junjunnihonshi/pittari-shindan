@@ -19,7 +19,7 @@ const products: Product[] = [
     recommendFor: 'スマホやノートPCの充電を中心に、軽さを重視したい人',
     caution: '確認時の価格は32,800円（税込・送料込、楽天市場のJackery Japan）です。価格は変動するため、購入前に販売ページでご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CZ7145K1/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tgroo.d8zue673.g00tgroo.d8zufeac/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjackery-japan%2Fn-p-240200-bkor-jk2%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjackery-japan%2Fi%2F10000004%2F',
+    rakutenUrl: '',
     officialUrl: '',
     imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jackery-japan/cabinet/10003734/10612285/10612630/imgrc0097909897.jpg?_ex=300x300',
     enabled: true,

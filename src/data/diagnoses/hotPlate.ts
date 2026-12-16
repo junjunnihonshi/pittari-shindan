@@ -81,8 +81,8 @@ const products: Product[] = [
     recommendFor: '家族で、焼きそばやお好み焼きなど普段の焼き料理に使いたい人',
     caution: 'リンク先はブラウン（CRC-B102T）の出品です。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ramco.d8zue5e3.g00ramco.d8zufed8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frcmdse%2Ft2-4904710421727%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frcmdse%2Fi%2F15728363%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rcmdse/cabinet/t203/t2-4904710421727.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q0qho.d8zue71b.g00q0qho.d8zuf888/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fwebby%2F50855597%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fwebby%2Fi%2F14649195%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/webby/cabinet/10969396/4904710434918.jpg?_ex=128x128',
     attributes: {
       small: 2,
       medium: 4,

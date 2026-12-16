@@ -19,8 +19,8 @@ const products: Product[] = [
     recommendFor: '一人暮らしで、手頃なコンパクト冷蔵庫を選びたい人',
     caution: 'リンク先はJoshinの出品（標準設置料込み）です。色はマットホワイト・右開きです。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H44VRGCK/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4573637016806-21-18844-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14650204%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0007/4573637016806.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rgcgo.d8zuea59.g00rgcgo.d8zuff34/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Furutoragion%2Fmr-p15m-b%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Furutoragion%2Fi%2F10190143%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/urutoragion/cabinet/shopping276/mr-p15m-b.jpg?_ex=128x128',
     attributes: {
       capacity: 1,
       freezer: 2,
@@ -69,8 +69,8 @@ const products: Product[] = [
     recommendFor: '一人暮らしで、冷凍食品なども少し多めに入れたい人',
     caution: 'リンク先はコジマの出品（標準設置無料）です。色はマットホワイト・右開きです。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4573637016783%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11697241%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001609/4573637016783_1.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pyd1o.d8zuede2.g00pyd1o.d8zuf064/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdtc%2F2000603666021%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdtc%2Fi%2F13180200%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dtc/cabinet/mc5517/2758933.jpg?_ex=128x128',
     attributes: {
       capacity: 1,
       freezer: 3,
@@ -719,8 +719,8 @@ const products: Product[] = [
     recommendFor: '5人以上の家族や、まとめ買いが多い人',
     caution: 'リンク先はJoshinの出品（標準設置料込み）です。色はライトゴールドです。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4549873218083-21-11519-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14722376%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0052/4549873218083.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3jpo.d8zuedce.g00t3jpo.d8zufb63/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamada-denki%2F3105899012%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamada-denki%2Fi%2F10690134%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000551/3105899012.jpg?_ex=128x128',
     attributes: {
       capacity: 5,
       freezer: 5,

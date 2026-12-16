@@ -141,3 +141,12 @@
 ### 在庫なし（API の availability=0）38 件（画像・リンクは API の値。在庫は表示していない）
 
 suitcase-107、humidifier-110、heater-110、electric-blanket-102、electric-blanket-109、rice-cooker-107、hot-plate-105、electric-toothbrush-102、electric-toothbrush-107、shampoo-102、hair-treatment-105、body-soap-102、dehumidifier-101、dehumidifier-109、dehumidifier-110、dishwasher-108、wireless-earbuds-104、tablet-107、robot-vacuum-107、robot-vacuum-110、monitor-102、monitor-110、tv-111、electric-pressure-cooker-101、electric-pressure-cooker-109、electric-pressure-cooker-110、bluetooth-speaker-106、circulator-fan-107、air-conditioner-109、air-conditioner-115、futon-dryer-112、drive-recorder-101、iron-steamer-114、iron-steamer-115、portable-power-station-114、usb-microphone-112、external-ssd-103、pressure-washer-115
+
+## リンク切れ58件の対応（2026-12-16）
+
+- 43件：同じ型番の新品を楽天市場商品検索APIで探し、別のショップのリンク・画像（API の値）に差し替えた。条件は在庫あり、型番一致（型番が無い商品は商品名の語をすべて含む）、診断の価格帯の±25%以内、中古・セット・部品・ふるさと納税などを除外、アフィリエイトIDの目印が一致すること。商品の評価値・価格帯は変えていない。
+- 15件：同じ型番が見つからなかった（終売の可能性）、または誤一致の候補しかなかったため（soundbar-115・usb-c-hub-114・external-ssd-111）、楽天リンクを外した。
+  - ほかの購入先リンクがない5件は非表示（`temporarily-disabled-products.md`）：heater-106、robot-vacuum-111、air-fryer-101、external-ssd-101、soundbar-115
+  - Amazon のリンクが残る8件：electric-blanket-108、coffee-maker-106、tablet-114、tv-106、circulator-fan-110、portable-power-station-101、usb-c-hub-114、external-ssd-111
+  - もともと非表示の2件：monitor-101、drive-recorder-105
+- 未対応：上の15件の後継・代わりの商品の選定（評価値の作成が必要）。

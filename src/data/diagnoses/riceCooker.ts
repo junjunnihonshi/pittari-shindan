@@ -127,8 +127,8 @@ const products: Product[] = [
     recommendFor: '手頃な価格で、冷凍ごはんや時短メニューも使いたい人',
     caution: 'リンク先はピュアホワイト（JPW-K100-WY）の出品です。1升炊きの JPW-K180 は別型番です。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4904710452004%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11736732%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001824/4904710452004_1.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pl1po.d8zuecb5.g00pl1po.d8zufb51/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkenkocom%2F407284%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkenkocom%2Fi%2F12221793%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kenkocom/cabinet/284/407284.jpg?_ex=128x128',
     attributes: {
       heatingControl: 2,
       keepWarm: 3,
@@ -199,8 +199,8 @@ const products: Product[] = [
     recommendFor: '蒸気を気にせず置きたい人や、食感を細かく選びたい人',
     caution: 'リンク先はフロストホワイト（RZ-V100KM-W）の出品です。延長保証などの選択で価格が変わります。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H6HMKLBV/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8gxo.d8zue496.g00r8gxo.d8zufe17/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpremoa%2F4549873219417%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpremoa%2Fi%2F11353186%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/premoa/cabinet/pics/1189/4549873219417.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00s0bro.d8zuee6a.g00s0bro.d8zufd9e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fwinkstore%2F274550%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fwinkstore%2Fi%2F10042864%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/winkstore/cabinet/275000/274550.jpg?_ex=128x128',
     attributes: {
       heatingControl: 4,
       keepWarm: 4,

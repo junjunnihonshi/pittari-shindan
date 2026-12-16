@@ -166,7 +166,7 @@ const products: Product[] = [
     cons: ['楽天の商品ページで「140×80cm・ブラウン」のSKUを選ぶ必要があります', 'タイマー・室温センサーはありません'],
     recommendFor: 'シングル布団に敷いて、ふわふわの肌触りを楽しみたい人',
     amazonUrl: 'https://www.amazon.co.jp/dp/B016120Q2M/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tlfdo.d8zuefb3.g00tlfdo.d8zufad3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamazenkaden%2Fxp702%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamazenkaden%2Fi%2F10002648%2F',
+    rakutenUrl: '',
     imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/020/main-xp702tg.jpg?_ex=300x300',
     enabled: true,
     attributes: { warmth: 4, softness: 5, washability: 4, ecoFeatures: 1, functions: 2, tempControl: 2, sizeRank: 2, useKake: false, useShiki: true, useBoth: false, useLap: false, sizeStd: true, sizeLarge: false, machineWash: true, timer: false, mite: true, sensor: false, lapWide: false },

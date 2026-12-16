@@ -220,8 +220,8 @@ const products: Product[] = [
     recommendFor: '長時間座る前提で、細かく調整できる1脚を選びたい人',
     caution: 'リンク先はブラックフレーム・ブラックメッシュ（EHP2-HAM-5D-DR-BF-BK）の出品です。ヘッドレストなし（EHP2-LAM）・4Dアームなどは別型番です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HB4SLSV6/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qn68o.d8zuee0f.g00qn68o.d8zuf9b5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-price%2F4550736079239%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fa-price%2Fi%2F11425486%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/pics/1272/4550736079239.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00trleo.d8zue6c2.g00trleo.d8zuf244/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fe-casa%2Fofc-sk-20sp002%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fe-casa%2Fi%2F10000007%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/e-casa/cabinet/chair/ofc-sk-20sp002_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       lowSeat: 2, seatRange: 3, compactness: 2, breathability: 5, armLevel: 5, recline: 5, adjust: 5,

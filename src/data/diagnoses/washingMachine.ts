@@ -24,8 +24,8 @@ const products: Product[] = [
     recommendFor: '一人暮らしや少人数で、コンパクトな洗濯機を選びたい人',
     caution: 'リンク先はホワイト（AQW-P7A(W)）の出品です。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4582678513465%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11673436%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001616/4582678513465_1.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r9svo.d8zue4d3.g00r9svo.d8zuf0f9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fedion%2F4582678513465%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fedion%2Fi%2F10886254%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_381/4582678513465_1.jpg?_ex=128x128',
     attributes: {
       smallHouseholdFit: 5,
       familyFit: 2,
@@ -199,8 +199,8 @@ const products: Product[] = [
     recommendFor: '洗濯から乾燥まで任せつつ、本体サイズも抑えたい人',
     caution: 'リンク先は左開き・マットホワイト（NA-SD10UBL-W）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FN766CTN/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pyd1o.d8zuede2.g00pyd1o.d8zuf064/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdtc%2F4550719001721%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdtc%2Fi%2F13140963%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dtc/cabinet/mc5134/2567482.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r9svo.d8zue4d3.g00r9svo.d8zuf0f9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fedion%2F4550719001721%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fedion%2Fi%2F10879913%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_363/4550719001721_1.jpg?_ex=128x128',
     attributes: {
       smallHouseholdFit: 2,
       familyFit: 5,
@@ -269,8 +269,8 @@ const products: Product[] = [
     recommendFor: '乾燥までほぼ毎回任せたい人で、お手入れと電気代も重視したい人',
     caution: 'リンク先は左開き・マットホワイト（ES-12X2-WL）の出品です。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00sjs2o.d8zue9b1.g00sjs2o.d8zufcca/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fb-surprise2%2F4550556206419%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fb-surprise2%2Fi%2F10163496%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/b-surprise2/cabinet/cm218/4550556206419.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00s581o.d8zue1be.g00s581o.d8zuff5d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpc-bomber-shop%2F253950009067200%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpc-bomber-shop%2Fi%2F10145900%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/pc-bomber-shop/cabinet/mastertool9/253950009067200.jpg?_ex=128x128',
     attributes: {
       smallHouseholdFit: 1,
       familyFit: 4,
@@ -339,8 +339,8 @@ const products: Product[] = [
     recommendFor: '洗濯から乾燥まで任せつつ、運転音も抑えたい人',
     caution: 'リンク先は左開き・グランホワイト（TW-127XP5L(W)）の出品です。',
     amazonUrl: '',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8gxo.d8zue496.g00r8gxo.d8zufe17/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpremoa%2F4904530136115%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpremoa%2Fi%2F11263036%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/premoa/cabinet/orj/43/0-4904530136115.jpg?_ex=300x300',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rzeyo.d8zuef03.g00rzeyo.d8zufbdc/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fvalue-shopping%2F4904530136115%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fvalue-shopping%2Fi%2F10025999%2F',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/value-shopping/cabinet/imgrc0111027020.jpg?_ex=128x128',
     attributes: {
       smallHouseholdFit: 1,
       familyFit: 4,
