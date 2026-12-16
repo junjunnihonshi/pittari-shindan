@@ -13,6 +13,7 @@
     "rakuten:search": "node scripts/rakuten/search.ts",
     "rakuten:refresh": "node scripts/rakuten/refresh.ts",
     "rakuten:status": "node scripts/rakuten/status.ts",
+    "rakuten:weekly": "node scripts/rakuten/weekly.ts",
     "publish:diagnosis": "node scripts/publishDiagnosis.ts",
     "diagnosis:generate": "node scripts/generateDiagnosis.ts",
     "diagnosis:validate": "node scripts/validateDiagnosis.ts",

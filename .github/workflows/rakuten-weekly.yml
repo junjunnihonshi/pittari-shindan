@@ -1,0 +1,58 @@
+# 楽天の商品リンク・商品画像・在庫・画像の表示期限の週次チェック（確認だけ。商品データの変更・公開はしない）
+# 必要なリポジトリのシークレット：RAKUTEN_APPLICATION_ID・RAKUTEN_ACCESS_KEY・RAKUTEN_AFFILIATE_ID
+# 結果：ジョブの概要（Summary）と成果物 rakuten-weekly-report。要対応があればジョブが失敗になる
+name: rakuten-weekly
+
+on:
+  schedule:
+    - cron: '0 18 * * 0' # 毎週月曜 3:00（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rakuten-weekly
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: 認証情報のファイルを作る（表示しない）
+        env:
+          RAKUTEN_APPLICATION_ID: ${{ secrets.RAKUTEN_APPLICATION_ID }}
+          RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
+          RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+        run: |
+          if [ -z "$RAKUTEN_APPLICATION_ID" ] || [ -z "$RAKUTEN_ACCESS_KEY" ] || [ -z "$RAKUTEN_AFFILIATE_ID" ]; then
+            echo "::error::リポジトリのシークレット RAKUTEN_APPLICATION_ID・RAKUTEN_ACCESS_KEY・RAKUTEN_AFFILIATE_ID が未登録です"
+            exit 1
+          fi
+          umask 077
+          {
+            printf 'RAKUTEN_APPLICATION_ID=%s\n' "$RAKUTEN_APPLICATION_ID"
+            printf 'RAKUTEN_ACCESS_KEY=%s\n' "$RAKUTEN_ACCESS_KEY"
+            printf 'RAKUTEN_AFFILIATE_ID=%s\n' "$RAKUTEN_AFFILIATE_ID"
+          } > "$RUNNER_TEMP/rakuten.env"
+      - name: 週次チェック
+        env:
+          RAKUTEN_ENV_FILE: ${{ runner.temp }}/rakuten.env
+        run: npm run rakuten:weekly
+      - name: 認証情報のファイルを消す
+        if: always()
+        run: rm -f "$RUNNER_TEMP/rakuten.env"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rakuten-weekly-report
+          path: data/rakuten-candidates/maintenance/weekly-*
+          if-no-files-found: ignore
+          retention-days: 90

@@ -19,6 +19,15 @@
 - 詳細な結果は `data/rakuten-candidates/maintenance/`（git の対象外）に保存される。認証情報は伏せ字。
 - `npm run check` は、表示期限まで30日を切ると警告を出す（失敗にはしない）。
 
+## 週次の自動チェック（確認だけ）
+
+- `npm run rakuten:weekly`（`scripts/rakuten/weekly.ts`）。GitHub Actions の `rakuten-weekly`（`.github/workflows/rakuten-weekly.yml`）が毎週月曜 3:00（日本時間）に実行する。手動実行も可（workflow_dispatch）。
+- 内容：`rakuten:refresh -- --check-links` の確認モード（同じ間隔1.2秒・同じ安全装置）で、楽天リンク（API で見つかるか・商品ページの HTTP）・在庫（availability）・API のリンク／画像と商品データの違いを確認。表示中の画像は画像サーバーで取得できるか（250ms 間隔）、画像の表示期限（30日以内は注意、14日以内・期限切れは要対応）も確認する。
+- 記録：商品ID・状態（表示中／非表示）・原因・対応候補を `data/rakuten-candidates/maintenance/weekly-<日付>.json`・`.md` に保存（git の対象外）。Actions では Summary と成果物 `rakuten-weekly-report`（90日保存）。要対応（リンク切れ・取得失敗・画像の取得不可・期限14日以内）か、チェック自体の中止があればジョブが失敗になる。
+- **商品の差し替え・非表示は自動で行わない。** 対応は人が判断し、上の月1回の手順・`disabled-5-replacement-2026-12-17.md` の選定条件で行う。
+- 必要なリポジトリのシークレット：`RAKUTEN_APPLICATION_ID`・`RAKUTEN_ACCESS_KEY`・`RAKUTEN_AFFILIATE_ID`。ジョブ内で一時ファイルに書き、終了時に削除。ログ・記録は伏せ字。未登録ならジョブはエラーで止まる。
+- heater-106 と Amazon のリンクだけの8商品は楽天リンクが無いため対象外（現状維持）。
+
 ## 安全装置
 
 | 対象 | 内容 |
