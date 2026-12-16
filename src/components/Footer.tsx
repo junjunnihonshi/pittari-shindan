@@ -32,6 +32,14 @@ export function Footer() {
           </p>
           <p className="site-footer__tagline">{site.tagline}</p>
         </div>
+        {/* 楽天ウェブサービスのクレジット表示（公式の HTML をそのまま使う：https://webservice.rakuten.co.jp/guide/credit） */}
+        <p
+          className="site-footer__credit"
+          dangerouslySetInnerHTML={{
+            __html:
+              '<!-- Rakuten Web Services Attribution Snippet FROM HERE --><a href="https://developers.rakuten.com/" target="_blank">Supported by Rakuten Developers</a><!-- Rakuten Web Services Attribution Snippet TO HERE -->',
+          }}
+        />
         <nav aria-label="フッター">
           <ul className="site-footer__links">
             {links

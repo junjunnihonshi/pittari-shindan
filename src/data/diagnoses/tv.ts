@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はXiaomi公式店の出品です。サイズは43インチを選んで購入してください。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u4hyo.d8zued8c.g00u4hyo.d8zuf50c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fxiaomiofficial%2Fm64488%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fxiaomiofficial%2Fi%2F10000504%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/xiaomiofficial/cabinet/12144278/12144281/01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/xiaomiofficial/cabinet/14030730/14053311/14289529/m64488-main.jpg?_ex=128x128',
     attributes: {
       terrestrial: 1,
       movie: 3,
@@ -69,7 +69,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天ビックの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F7W99F4D/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4549980896471%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15128102%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/12105/00000014069501_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/12105/00000014069501_a01.jpg?_ex=128x128',
     attributes: {
       terrestrial: 4,
       movie: 4,
@@ -118,7 +118,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品です。タイムシフトマシンの利用には別売のUSBハードディスクが必要です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GYM7VF1H/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4570177940677%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11720831%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001768/4570177940677_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001768/4570177940677_1.jpg?_ex=128x128',
     attributes: {
       terrestrial: 5,
       movie: 5,
@@ -167,7 +167,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天ビックの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4589449351783%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15122750%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/12030/00000014053043_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/12030/00000014053043_a01.jpg?_ex=128x128',
     attributes: {
       terrestrial: 3,
       movie: 3,
@@ -216,7 +216,7 @@ const products: Product[] = [
     caution: 'リンク先はXPRICEの出品です。「本体＋メーカー保証」を選んで購入してください。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qn68o.d8zuee0f.g00qn68o.d8zuf9b5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-price%2F4589449350977%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fa-price%2Fi%2F11400682%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/orj/51/0-4589449350977.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/orj/51/0-4589449350977.jpg?_ex=128x128',
     attributes: {
       terrestrial: 3,
       movie: 4,
@@ -314,7 +314,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天ビックの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H1HWGCN5/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4550719172117%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15487991%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/17298/00000015121967_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/17298/00000015121967_a01.jpg?_ex=128x128',
     attributes: {
       terrestrial: 5,
       movie: 5,
@@ -363,7 +363,7 @@ const products: Product[] = [
     caution: 'リンク先はソフマップの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F66JNVRD/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pyd1o.d8zuede2.g00pyd1o.d8zuf064/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdtc%2F4548736167179%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdtc%2Fi%2F13134947%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dtc/cabinet/mc5082/2541250.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dtc/cabinet/mc5082/2541250.jpg?_ex=128x128',
     attributes: {
       terrestrial: 4,
       movie: 5,
@@ -412,7 +412,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天ビックの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4550556192897%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15490297%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/17318/00000015066083_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/17318/00000015066083_a01.jpg?_ex=128x128',
     attributes: {
       terrestrial: 5,
       movie: 5,
@@ -461,7 +461,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GYLV1KC3/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4570177941001%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11725535%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001791/4570177941001_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001791/4570177941001_1.jpg?_ex=128x128',
     attributes: {
       terrestrial: 5,
       movie: 5,
@@ -657,7 +657,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天ビックの出品です（型番75C6K）。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4589449350939%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15122737%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/12030/00000014053032_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/12030/00000014053032_a01.jpg?_ex=128x128',
     attributes: {
       terrestrial: 3,
       movie: 5,
@@ -706,7 +706,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天ビックの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4589449351769%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15122748%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/12030/00000014053041_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/12030/00000014053041_a01.jpg?_ex=128x128',
     attributes: {
       terrestrial: 3,
       movie: 3,

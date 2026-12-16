@@ -25,7 +25,7 @@ const products: Product[] = [
     caution: 'リンク先はブラック（SL-004S）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u1ixo.d8zuede1.g00u1ixo.d8zuf8cc/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdaikisone%2Fsalonia0058%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdaikisone%2Fi%2F10004921%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/daikisone/cabinet/t/salonia0058_001.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/daikisone/cabinet/t/salonia0058_001.jpg?_ex=128x128',
     attributes: {
       straight: 5,
       curl: 2,
@@ -60,7 +60,7 @@ const products: Product[] = [
     caution: 'リンク先はシルバーブラック（SL-002A）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qn68o.d8zuee0f.g00qn68o.d8zuf9b5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-price%2F4580383620249%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fa-price%2Fi%2F10479895%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/image/138/4580383620249.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/image/138/4580383620249.jpg?_ex=128x128',
     attributes: {
       straight: 4,
       curl: 5,
@@ -130,7 +130,7 @@ const products: Product[] = [
     caution: 'リンク先はシャンパンゴールド（RE-BL-04A）の出品です。この診断では「海外対応（電圧）」の商品として扱っていません。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pufzo.d8zuecf8.g00pufzo.d8zuf292/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftea-life%2F98489%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftea-life%2Fi%2F10007663%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/tea-life/cabinet/goods/refa/15637_thumb_r.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/tea-life/cabinet/goods/refa/15637_thumb_r.jpg?_ex=128x128',
     attributes: {
       straight: 2,
       curl: 2,
@@ -165,7 +165,7 @@ const products: Product[] = [
     caution: 'リンク先はミストグレー（EH-HN50-H）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F2DTV6SN/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rd00o.d8zue612.g00rd00o.d8zuf99b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fe-cutestyle%2Fp003000028105%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fe-cutestyle%2Fi%2F19791144%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/e-cutestyle/cabinet/img051/p003000028105_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/e-cutestyle/cabinet/img051/p003000028105_1.jpg?_ex=128x128',
     attributes: {
       straight: 5,
       curl: 1,
@@ -200,7 +200,7 @@ const products: Product[] = [
     caution: 'リンク先はブラック（NIS700A-K）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DP1RTQHL/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3jpo.d8zuedce.g00t3jpo.d8zufb63/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamada-denki%2F6791017012%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamada-denki%2Fi%2F10640612%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000412/6791017012.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000412/6791017012.jpg?_ex=128x128',
     attributes: {
       straight: 5,
       curl: 2,
@@ -235,7 +235,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト（RE-AT-02A）・ブラック（RE-AT-03A）から選んで購入します。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00swmzo.d8zuee63.g00swmzo.d8zufbb5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbeautifulnet-nagoya%2Flef-007%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbeautifulnet-nagoya%2Fi%2F10001121%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/beautifulnet-nagoya/cabinet/07470669/imgrc0091865557.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/beautifulnet-nagoya/cabinet/07470669/imgrc0091865557.jpg?_ex=128x128',
     attributes: {
       straight: 5,
       curl: 2,
@@ -270,7 +270,7 @@ const products: Product[] = [
     caution: 'リンク先は2W02（32mm）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubdao.d8zueec1.g00ubdao.d8zufdf7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkurumadecoco%2F2w02%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkurumadecoco%2Fi%2F10007041%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kurumadecoco/cabinet/13316341/imgrc0156822080.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kurumadecoco/cabinet/13316341/imgrc0156822080.jpg?_ex=128x128',
     attributes: {
       straight: 5,
       curl: 5,
@@ -305,7 +305,7 @@ const products: Product[] = [
     caution: 'リンク先はReFa公式店のシャンパングレージュ（RE-CD-48A）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r20go.d8zue0c2.g00r20go.d8zufe62/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmtgec-beauty%2F2835820101%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmtgec-beauty%2Fi%2F10002454%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/mtgec-beauty/cabinet/refa/curl_iron_pro_p_32/imgrc0120072301.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/mtgec-beauty/cabinet/refa/curl_iron_pro_p_32/imgrc0120072301.jpg?_ex=128x128',
     attributes: {
       straight: 1,
       curl: 5,
@@ -340,7 +340,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト（KC32N）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tw97o.d8zue11c.g00tw97o.d8zuf806/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbearmarche%2F4589946770704%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbearmarche%2Fi%2F10001753%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bearmarche/cabinet/compass1746609017.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bearmarche/cabinet/compass1746609017.jpg?_ex=128x128',
     attributes: {
       straight: 1,
       curl: 5,

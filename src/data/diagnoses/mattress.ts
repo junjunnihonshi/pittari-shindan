@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はGOKUMINブランド直営店の出品で、サイズ・カラーを選んで購入します。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tlrno.d8zue15e.g00tlrno.d8zufa74/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgokumin%2Fgmws-01%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fgokumin%2Fi%2F10000067%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/gokumin/cabinet/07365479/07893169/imgrc0117167938.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/gokumin/cabinet/07365479/07893169/imgrc0117167938.jpg?_ex=128x128',
     attributes: {
       pressureRelief: 4,
       balancedSupport: 4,
@@ -50,7 +50,7 @@ const products: Product[] = [
     caution: 'リンク先はアイリスオーヤマ公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B07DP26ZTZ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3zto.d8zuee14.g00t3zto.d8zuf2f4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Firisplaza-r%2F520969%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Firisplaza-r%2Fi%2F10097795%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/11685175/imgrc0110317241.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/11685175/imgrc0110317241.jpg?_ex=128x128',
     attributes: {
       pressureRelief: 4,
       balancedSupport: 4,
@@ -80,7 +80,7 @@ const products: Product[] = [
     caution: 'リンク先はモットンジャパン公式店の出品で、硬さを選んで購入します。硬さの体重目安はメーカーによるもので、好みによっても変わります。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t8feo.d8zueaeb.g00t8feo.d8zuf63a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmotton-japan%2Fmotton_mat_s%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmotton-japan%2Fi%2F10000007%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/motton-japan/cabinet/motton/n_mat-s.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/motton-japan/cabinet/motton/n_mat-s.jpg?_ex=128x128',
     attributes: {
       pressureRelief: 4,
       balancedSupport: 4,
@@ -110,7 +110,7 @@ const products: Product[] = [
     caution: 'リンク先はマニフレックスの正規販売店の出品で、サイズ・カラーを選んで購入します。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B00HIU2DFA/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00s7ejo.d8zuedf5.g00s7ejo.d8zuf82f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Faokimarket%2Fmws%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Faokimarket%2Fi%2F10000040%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/aokimarket/cabinet/mw_spgt.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/aokimarket/cabinet/mw_spgt.jpg?_ex=128x128',
     attributes: {
       pressureRelief: 4,
       balancedSupport: 4,
@@ -140,7 +140,7 @@ const products: Product[] = [
     caution: 'リンク先は西川ストア公式の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qf60o.d8zue906.g00qf60o.d8zuf122/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsoleine%2F2220106381201%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsoleine%2Fi%2F10005154%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/soleine/cabinet/muatsu202503/main1/2220106381201.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/soleine/cabinet/muatsu202503/main1/2220106381201.jpg?_ex=128x128',
     attributes: {
       pressureRelief: 4,
       balancedSupport: 5,
@@ -170,7 +170,7 @@ const products: Product[] = [
     caution: 'リンク先はフランスベッド公式パートナー店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B093XVC9P6/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00s5seo.d8zue802.g00s5seo.d8zuf60a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fiskagu-r%2F10002912%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fiskagu-r%2Fi%2F10002363%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/iskagu-r/cabinet/06343417/06343419/08133509/imgrc0089290904.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/iskagu-r/cabinet/06343417/06343419/08133509/imgrc0089290904.jpg?_ex=128x128',
     attributes: {
       pressureRelief: 4,
       balancedSupport: 4,
@@ -200,7 +200,7 @@ const products: Product[] = [
     caution: 'リンク先はコアラスリープジャパン公式店の出品で、サイズを選んで購入します。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u6p1o.d8zueea2.g00u6p1o.d8zufe55/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkoalasleep%2F101-0035%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkoalasleep%2Fi%2F10000545%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/koalasleep/cabinet/10124255/10124257/10124271/imgrc0117299167.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/koalasleep/cabinet/10124255/10124257/10124271/imgrc0117299167.jpg?_ex=128x128',
     attributes: {
       pressureRelief: 5,
       balancedSupport: 5,
@@ -230,7 +230,7 @@ const products: Product[] = [
     caution: 'リンク先はairweave公式店の出品で、サイズを選んで購入します。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qfxwo.d8zuee27.g00qfxwo.d8zufc48/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fairweave%2F1-250011-1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fairweave%2Fi%2F10000459%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/airweave/cabinet/sku/skuthum/imgrc0096997127.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/airweave/cabinet/item/2611/renew_z10_02.jpg?_ex=128x128',
     attributes: {
       pressureRelief: 4,
       balancedSupport: 4,
@@ -260,7 +260,7 @@ const products: Product[] = [
     caution: 'リンク先はNELL公式店の出品で、サイズを選んで購入します。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0D7H9D854/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uph9o.d8zuef58.g00uph9o.d8zuf443/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnell%2Fne-om-x%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnell%2Fi%2F10000001%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nell/cabinet/11844372/11844374/01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nell/cabinet/11844372/11844374/imgrc0133299917.jpg?_ex=128x128',
     attributes: {
       pressureRelief: 5,
       balancedSupport: 5,
@@ -290,7 +290,7 @@ const products: Product[] = [
     caution: 'リンク先はサータの正規販売店の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pj9yo.d8zue349.g00pj9yo.d8zufd69/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbedroom%2Fty003-inl3700002-mt38-rw00%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbedroom%2Fi%2F10063789%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bedroom/cabinet/cart10_3/mt-0009-1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bedroom/cabinet/cart10/mt-0009-1.jpg?_ex=128x128',
     attributes: {
       pressureRelief: 4,
       balancedSupport: 5,

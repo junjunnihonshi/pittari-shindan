@@ -1,0 +1,128 @@
+# 楽天市場の商品画像・リンク（楽天ウェブサービス）2026-12-16
+
+## 確認できた範囲（公式ページ。webservice.rakuten.co.jp は自動取得で 503 のため Internet Archive の写し）
+- 規約（guide/rule、2026-10-24 の写し）：第4条(7) 取得した商品情報（URL・画像を含む）を定められた以外の方法で複製・改変しない／第13条 クレジット表示／第2条2項 アプリIDを他人に知られないよう管理
+- クレジット（guide/credit、2026-10-05 の写し）：API を使うサイトは指定の HTML をそのまま表示 → フッターにテキスト版を原文のまま掲載
+- 商品検索API仕様（documentation/ichiba-item-search、2026-06-15 の写し）：affiliateUrl（affiliateId 指定時）、mediumImageUrls（128×128）
+
+## 実装
+- 商品データの楽天リンクの itemCode（m= の数値ID）で API を引き直し、affiliateUrl と mediumImageUrls[0] をそのまま採用（566件／674件）。
+- 例外：affiliateUrl 末尾の rafcid（アプリID入り）だけ除去（規約 第2条2項。2026-12-16 運営者判断）。
+- 画像は `src/data/rakutenApiImages.ts` に登録（取得日つき）したものだけ、取得から3か月（90日）以内に表示。期限：**2027-03-16 までに再取得**。
+- 価格・在庫は API から取得して表示していない（価格帯の区分のみ）。
+
+## 保留
+- キャッシュ期間（価格・在庫24時間、その他3か月）は今回取得できた規約本文に記載がなく、運営者から示された基準で実装。
+- 公式FAQ（API取得情報の商品紹介・リンク目的の利用）は未取得。
+- rafcid 除去が第4条(7)の改変に当たるかは未確認。
+- 価格帯（priceRange）は過去の API 取得価格から作った区分。24時間の基準の対象かは未確認。
+- API で見つからなかった 108 件：画像は非表示、リンクは従来のまま（商品ページが残っているものと無いものが混在）。
+
+- air-conditioner-104
+- air-conditioner-107
+- air-conditioner-109
+- air-conditioner-110
+- air-conditioner-115
+- air-fryer-101
+- air-purifier-101
+- bluetooth-speaker-106
+- body-soap-101
+- body-soap-102
+- circulator-fan-107
+- circulator-fan-110
+- circulator-fan-111
+- circulator-fan-112
+- coffee-maker-104
+- coffee-maker-106
+- dehumidifier-101
+- dehumidifier-109
+- dehumidifier-110
+- desk-chair-109
+- dishwasher-108
+- drive-recorder-101
+- drive-recorder-104
+- drive-recorder-105
+- drive-recorder-110
+- electric-blanket-102
+- electric-blanket-108
+- electric-blanket-109
+- electric-blanket-110
+- electric-kettle-101
+- electric-kettle-104
+- electric-pressure-cooker-101
+- electric-pressure-cooker-102
+- electric-pressure-cooker-109
+- electric-pressure-cooker-110
+- electric-toothbrush-102
+- electric-toothbrush-103
+- electric-toothbrush-106
+- electric-toothbrush-107
+- external-ssd-101
+- external-ssd-103
+- external-ssd-108
+- external-ssd-110
+- external-ssd-111
+- frying-pan-105
+- futon-dryer-112
+- hair-dryer-102
+- hair-iron-103
+- hair-treatment-105
+- hair-treatment-107
+- heater-105
+- heater-106
+- heater-110
+- hot-plate-103
+- hot-plate-104
+- hot-plate-105
+- humidifier-110
+- iron-steamer-111
+- iron-steamer-114
+- iron-steamer-115
+- mens-shaver-102
+- microwave-105
+- monitor-101
+- monitor-102
+- monitor-110
+- monitor-113
+- monitor-115
+- portable-power-station-101
+- portable-power-station-114
+- pressure-washer-115
+- refrigerator-101
+- refrigerator-102
+- refrigerator-115
+- rice-cooker-101
+- rice-cooker-104
+- rice-cooker-106
+- rice-cooker-107
+- robot-vacuum-107
+- robot-vacuum-110
+- robot-vacuum-111
+- shampoo-102
+- shower-head-105
+- shower-head-109
+- smartwatch-102
+- soundbar-104
+- soundbar-115
+- suitcase-107
+- tablet-107
+- tablet-114
+- tv-106
+- tv-111
+- tv-112
+- tv-113
+- usb-c-hub-114
+- usb-microphone-112
+- vacuum-102
+- vacuum-107
+- washing-machine-101
+- washing-machine-106
+- washing-machine-108
+- washing-machine-110
+- webcam-113
+- webcam-114
+- wifi-router-102
+- wifi-router-114
+- wireless-earbuds-104
+- wireless-earbuds-106
+- wireless-keyboard-114

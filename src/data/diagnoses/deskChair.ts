@@ -53,7 +53,7 @@ const products: Product[] = [
     caution: 'メッシュ座面の HMC-992H を想定しています。リンク先の山善公式ショップでは座面（メッシュ／PVC）と色を選んで購入するため、メッシュ座面を選んでください（PVC座面は別型番 HMC-P992H）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DP1XFZ1K/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pui9o.d8zue242.g00pui9o.d8zufcf1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fe-kurashi%2Fq3324%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fe-kurashi%2Fi%2F10006917%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/e-kurashi/cabinet/main-img/020/main-main-s5q56_b.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/e-kurashi/cabinet/main-img/020/main-main-s5q56_b.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       lowSeat: 4, seatRange: 2, compactness: 3, breathability: 5, armLevel: 2, recline: 2, adjust: 1,
@@ -74,7 +74,7 @@ const products: Product[] = [
     caution: 'リンク先はネイビーの出品です（ブラック・ボルドーもあります）。価格は販売店によって変わりやすいため、購入前にご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DVSL5NC3/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4967576739276-25-67096-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14499690%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0481/4967576739276.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0481/4967576739276.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       lowSeat: 3, seatRange: 5, compactness: 5, breathability: 4, armLevel: 1, recline: 3, adjust: 1,
@@ -95,7 +95,7 @@ const products: Product[] = [
     caution: 'リンク先はブラックの出品です（ネイビー・ボルドーもあります）。アイリスオーヤマ公式店では15,380円（2026-09-29 確認）など、販売店によって価格が異なります。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DVSN72PH/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4967576739290-25-67096-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14499754%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0481/4967576739290.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0481/4967576739290.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       lowSeat: 3, seatRange: 2, compactness: 3, breathability: 4, armLevel: 2, recline: 2, adjust: 1,
@@ -116,7 +116,7 @@ const products: Product[] = [
     caution: 'メッシュ座面のブラックを想定しています（フォーム座面は寸法・座面高が異なります）。肘掛けの調整方向は公式販売ページで表記が異なるため、高さ調整のみで評価しています。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0C7VHMBWB/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t68zo.d8zuee32.g00t68zo.d8zuffd3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Floctek%2Foc3d-op%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Floctek%2Fi%2F10000529%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/loctek/cabinet/06747252/oc3/oc3b-newmain.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/loctek/cabinet/06747252/oc3/oc3b-newmain.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       lowSeat: 1, seatRange: 4, compactness: 2, breathability: 5, armLevel: 3, recline: 4, adjust: 5,
@@ -137,7 +137,7 @@ const products: Product[] = [
     caution: '2026-09-29 時点はセール価格（通常 29,800円）です。価格は変わりやすいため、購入前にご確認ください。耐荷重は約100kgです。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H5NFCTGB/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pmmbo.d8zueb66.g00pmmbo.d8zuf986/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2F150-sncm76bk%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsanwadirect%2Fi%2F10108187%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sanwadirect/cabinet/1/1/150-sncm76bk_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sanwadirect/cabinet/1/150-sncm76bk.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       lowSeat: 4, seatRange: 2, compactness: 2, breathability: 4, armLevel: 5, recline: 4, adjust: 5,
@@ -158,7 +158,7 @@ const products: Product[] = [
     caution: 'メッシュタイプ・樹脂脚・ブラックフレーム・肘なしの CCR-ET2P301 を想定しています（肘付き・アルミ脚などは別型番です）。張地の色を選んで購入してください。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tmb5o.d8zue342.g00tmb5o.d8zuf93d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkokuyofn%2Frfn103170%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkokuyofn%2Fi%2F10004476%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kokuyofn/cabinet/entry2/rfn103164_rfn103170.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kokuyofn/cabinet/entry2/rfn103164_rfn103170.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       lowSeat: 4, seatRange: 5, compactness: 2, breathability: 4, armLevel: 1, recline: 4, adjust: 4,
@@ -179,7 +179,7 @@ const products: Product[] = [
     caution: 'リンク先はサリダ YL9 シリーズ（YL9・YL9A・YL9G）の共通ページです。購入時は必ず「YL9A」のSKUを選んでください。YL9A の価格は40,000円の境界に近いため、変わりやすい点にご注意ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FR51DGVP/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pprao.d8zuec8e.g00pprao.d8zufb21/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsoho-st%2F24083400s%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsoho-st%2Fi%2F10032555%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/soho-st/cabinet/item/24089928s/24089928-color.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/soho-st/cabinet/common/tmp/2026xmas/24083400s.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       lowSeat: 3, seatRange: 3, compactness: 2, breathability: 4, armLevel: 3, recline: 2, adjust: 3,
@@ -200,7 +200,7 @@ const products: Product[] = [
     caution: 'リンク先はブラック（CC-200B）の出品です。COFO公式サイトの販売価格は69,980円（2026-09-29 確認）など、販売店によって価格が異なります。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4582527092059-25-67096-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14800212%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0082/4582527092059.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0082/4582527092059.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       lowSeat: 2, seatRange: 2, compactness: 2, breathability: 5, armLevel: 4, recline: 4, adjust: 5,

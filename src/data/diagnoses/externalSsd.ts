@@ -93,7 +93,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tit6o.d8zuebed.g00tit6o.d8zuf23f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fksdenki%2F4981254074220%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fksdenki%2Fi%2F10551381%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ksdenki/cabinet/images/n0000000042/4981254074220_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ksdenki/cabinet/images/n0000000042/4981254074220_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       capacity: 3,
@@ -601,7 +601,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4523052024313%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F10879206%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000029/4523052024313_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000029/4523052024313_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       capacity: 3,
@@ -818,7 +818,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4560441098555%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11667086%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001616/4560441098555_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001616/4560441098555_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       capacity: 4,

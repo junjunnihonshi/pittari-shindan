@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'グレー（FV2C65J0）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00swq7o.d8zue437.g00swq7o.d8zuff5e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnafco%2Fn20813413%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnafco%2Fi%2F10376581%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nafco/cabinet/item322/n20813413_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nafco/cabinet/item322/n20813413_1.jpg?_ex=128x128',
     attributes: {
       P: 3,
       H: 1,
@@ -69,7 +69,7 @@ const products: Product[] = [
     caution: 'メーカー公式店の出品で、カラー（ピンク／ブルー）は購入時に選択します。Amazonのリンク先はブルー（SIR-04CL-A）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B07S7B5V4X/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3zto.d8zuee14.g00t3zto.d8zuf2f4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Firisplaza-r%2F7129505%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Firisplaza-r%2Fi%2F10102780%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/jishahin49/7129505.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/jishahin49/7129505.jpg?_ex=128x128',
     attributes: {
       P: 3,
       H: 1,
@@ -114,7 +114,7 @@ const products: Product[] = [
     caution: 'ホワイト（DV9051J0）の出品です。スチームは高温設定のときだけ使えます。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B09FNV1V5B/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00po0ao.d8zuef8e.g00po0ao.d8zuf985/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdejikura%2F3121040083185%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdejikura%2Fi%2F10096938%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dejikura/cabinet/ir012/3121040083185_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dejikura/cabinet/ir012/3121040083185_1.jpg?_ex=128x128',
     attributes: {
       P: 2,
       H: 3,
@@ -162,7 +162,7 @@ const products: Product[] = [
     caution: 'ベージュ（NI-WL510-C）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GHMQ8LR4/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4550719160756%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11690538%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001680/4550719160756_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001680/4550719160756_1.jpg?_ex=128x128',
     attributes: {
       P: 4,
       H: 1,
@@ -211,7 +211,7 @@ const products: Product[] = [
     caution: 'サテングレージュ（TA-FDX770(N)）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0G5Z6NTFM/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u2bxo.d8zue506.g00u2bxo.d8zuff5f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdenkichiweb%2F4904530129070%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdenkichiweb%2Fi%2F10030147%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/denkichiweb/cabinet/11203913/4904530129070_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/denkichiweb/cabinet/11203913/4904530129070_1.jpg?_ex=128x128',
     attributes: {
       P: 4,
       H: 1,
@@ -260,7 +260,7 @@ const products: Product[] = [
     caution: 'ブラック×ゴールド（FV6828J0）の出品です。ハンガーにかけた衣類へのスチームは瞬間噴射で、連続スチームではありません。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BJ1F4LHB/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pymio.d8zue284.g00pymio.d8zuf0a2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhc7%2F3121040086780%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhc7%2Fi%2F12815667%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/hc7/cabinet/2022-07/3121040086780.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/hc7/cabinet/2022-07/3121040086780.jpg?_ex=128x128',
     attributes: {
       P: 5,
       H: 1,
@@ -308,7 +308,7 @@ const products: Product[] = [
     caution: 'ミントグリーン（DT1034J0）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DH8DG265/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pygqo.d8zue292.g00pygqo.d8zufe5f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftoolandmeal%2F105086297%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftoolandmeal%2Fi%2F10027041%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/toolandmeal/cabinet/item/10962736/05086297_th.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/toolandmeal/cabinet/item/10962736/05086297_th.jpg?_ex=128x128',
     attributes: {
       P: 1,
       H: 4,
@@ -357,7 +357,7 @@ const products: Product[] = [
     caution: 'ミッドナイトブラック（NI-GS420-K）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FNMKWSL1/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3jpo.d8zuedce.g00t3jpo.d8zufb63/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamada-denki%2F4475174013%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamada-denki%2Fi%2F10665445%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000470/4475174013.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000470/4475174013.jpg?_ex=128x128',
     attributes: {
       P: 1,
       H: 5,
@@ -406,7 +406,7 @@ const products: Product[] = [
     caution: 'ホワイト×ブルー（DT8732J0）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H4XZNL1S/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uqfxo.d8zuef71.g00uqfxo.d8zuf4d5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsolairo%2Ftfa9998-60%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsolairo%2Fi%2F10005879%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/solairo/cabinet/tfa/tfa9998-60.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/solairo/cabinet/tfa/tfa9998-60.jpg?_ex=128x128',
     attributes: {
       P: 1,
       H: 5,
@@ -455,7 +455,7 @@ const products: Product[] = [
     caution: 'ホワイト（NI-FS40C-W）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GHMH1BC5/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r9svo.d8zue4d3.g00r9svo.d8zuf0f9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fedion%2F4550719157350%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fedion%2Fi%2F10893423%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_536/4550719157350_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_536/4550719157350_1.jpg?_ex=128x128',
     attributes: {
       P: 2,
       H: 4,
@@ -553,7 +553,7 @@ const products: Product[] = [
     caution: 'クレイベージュ（NI-FS70C-C）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GHMTJHK1/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3jpo.d8zuedce.g00t3jpo.d8zufb63/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamada-denki%2F4475315027%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamada-denki%2Fi%2F10676978%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000503/4475315027.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000503/4475315027.jpg?_ex=128x128',
     attributes: {
       P: 3,
       H: 5,
@@ -602,7 +602,7 @@ const products: Product[] = [
     caution: 'シルキーホワイト（TAS-MV8(W)）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3zto.d8zuee14.g00t3zto.d8zuf2f4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Firisplaza-r%2F7359458%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Firisplaza-r%2Fi%2F10186337%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/tasya175/7359458-y.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/tasya175/7359458-y.jpg?_ex=128x128',
     attributes: {
       P: 2,
       H: 4,

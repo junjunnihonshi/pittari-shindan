@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はブラック（ES-L322W-K）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H5BX9VLP/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4550719178300%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11744550%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001849/4550719178300_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001849/4550719178300_1.jpg?_ex=128x128',
     attributes: {
       deepShave: 3,
       denseBeard: 3,
@@ -110,7 +110,7 @@ const products: Product[] = [
     caution: 'リンク先はフィリップス公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CP7LYG64/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00te1ko.d8zuefc5.g00te1ko.d8zufc75/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fphilips-japan%2Fs5588-30%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fphilips-japan%2Fi%2F10000292%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/philips-japan/cabinet/item3/s5588-30.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/philips-japan/cabinet/item3/s5588-30.jpg?_ex=128x128',
     attributes: {
       deepShave: 3,
       denseBeard: 3,
@@ -155,7 +155,7 @@ const products: Product[] = [
     caution: 'リンク先はマットブラック（ES-L552D-K）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4550719178072-23-18208-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14889594%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0109/4550719178072.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0109/4550719178072.jpg?_ex=128x128',
     attributes: {
       deepShave: 5,
       denseBeard: 5,
@@ -200,7 +200,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4987176269850%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11723766%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001782/4987176269850_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001782/4987176269850_1.jpg?_ex=128x128',
     attributes: {
       deepShave: 4,
       denseBeard: 4,
@@ -245,7 +245,7 @@ const products: Product[] = [
     caution: 'リンク先はフィリップス公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CP7MZVHZ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00te1ko.d8zuefc5.g00te1ko.d8zufc75/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fphilips-japan%2Fs7786-50%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fphilips-japan%2Fi%2F10000294%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/philips-japan/cabinet/item3/s7786-50.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/philips-japan/cabinet/item3/s7786-50.jpg?_ex=128x128',
     attributes: {
       deepShave: 4,
       denseBeard: 4,
@@ -290,7 +290,7 @@ const products: Product[] = [
     caution: 'リンク先はパナソニック公式店の出品です。本体のみ（ES-L670U-K）を選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DBKL9BC5/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubhyo.d8zue3ff.g00ubhyo.d8zuf4bd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpanasonic-store%2Fes-l670u-k%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpanasonic-store%2Fi%2F10001259%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/thumb/es-l670u_main_003.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/thumb/es-l670u_main_003.jpg?_ex=128x128',
     attributes: {
       deepShave: 5,
       denseBeard: 5,
@@ -335,7 +335,7 @@ const products: Product[] = [
     caution: 'リンク先はブラウン公式店の出品です。本体（9617s）を選んで購入してください。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t4o9o.d8zue63d.g00t4o9o.d8zufe6f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbraun%2F1001000005%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbraun%2Fi%2F10001132%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/braun/cabinet/eventthumb/261003/1001000005.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/braun/cabinet/thumb/shavers/1001000005.jpg?_ex=128x128',
     attributes: {
       deepShave: 5,
       denseBeard: 5,
@@ -380,7 +380,7 @@ const products: Product[] = [
     caution: 'リンク先はフィリップス公式店の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00te1ko.d8zuefc5.g00te1ko.d8zufc75/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fphilips-japan%2Fxp9204-30%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fphilips-japan%2Fi%2F10000622%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/philips-japan/cabinet/item3/xp9204-30.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/philips-japan/cabinet/item3/xp9204-30.jpg?_ex=128x128',
     attributes: {
       deepShave: 5,
       denseBeard: 5,
@@ -425,7 +425,7 @@ const products: Product[] = [
     caution: 'リンク先はパナソニック公式店の出品です。カラーを選び、本体のみ（セットではないもの）を選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H5BWWBV9/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubhyo.d8zue3ff.g00ubhyo.d8zuf4bd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpanasonic-store%2Fes-p650u-w%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpanasonic-store%2Fi%2F10002063%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/12923490/es-p650u_main_00.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/12923490/261118_es-p650_main.jpg?_ex=128x128',
     attributes: {
       deepShave: 5,
       denseBeard: 5,

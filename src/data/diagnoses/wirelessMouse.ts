@@ -21,7 +21,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DKTPLRZ6/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fm196gr%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000702%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m196gr/m196gr.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m196gr/m196gr.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 5,
@@ -72,7 +72,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0C2YK1CS6/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fm240gr%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000536%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m240gr/m240gr_r1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m240gr/m240gr_r1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 5,
@@ -123,7 +123,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0D145ZTTC/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fm331nbk%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000597%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m331n/m331n_0111.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m331n/m331n_0111.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 3,
@@ -228,7 +228,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B09Q5SHDR3/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fm650mgr%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000444%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m650mgr/m650mgr_01_02_r.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m650mgr/m650mgr_01_02_r.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 3,
@@ -279,7 +279,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BKPL1VKW/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fm750mgr%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000503%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m750mgr/m750mgr_r_.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m750mgr/m750mgr_r_.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 3,
@@ -330,7 +330,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0C65MQZ65/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fmx1800gr%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000541%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/mx1800gr/mx1800gr.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/mx1800gr/mx1800gr.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 5,
@@ -381,7 +381,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FR7Q59GQ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fmx2400grda%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000777%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/mx2400grda/mx2400grda_1_re.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/mx2400grda/mx2400grda_.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 1,
@@ -432,7 +432,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B09WV6D7SM/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fm800gr%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000454%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m800gr/m800gr_r.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m800gr/m800gr_r.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 2,
@@ -483,7 +483,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DC5WQQ2J/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fm575spd%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000682%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m575spd/m575spd_3.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/mice/m575spd/m575spd_s_r.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 2,
@@ -534,7 +534,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B07DVC25R2/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fg304%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000191%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/g_mice/g304/g304_01_r_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/g_mice/g304/g304_01_r_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 3,
@@ -585,7 +585,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0D7YT6HZ9/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fg309wl-bk%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000675%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/g_mice/g309wl-bk/g309wl-bk_03.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/g_mice/g309wl-bk/g309wl_s.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 4,
@@ -636,7 +636,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qfp9o.d8zueeba.g00qfp9o.d8zuf0dc/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fe-zoa%2Fitm0015793835%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fe-zoa%2Fi%2F10087247%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/e-zoa/cabinet/sysimgs/006/itm0015793835_l.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/e-zoa/cabinet/sysimgs/006/itm0015793835_l.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 3,
@@ -687,7 +687,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F8886419334323%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15572257%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/18254/00000015373397_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/18254/00000015373397_a01.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 2,
@@ -738,7 +738,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CFKL2GHQ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qn68o.d8zuee0f.g00qn68o.d8zuf9b5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-price%2F4549550254908%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fa-price%2Fi%2F11087607%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/pics/559/4549550254908.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/pics/559/4549550254908.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 2,

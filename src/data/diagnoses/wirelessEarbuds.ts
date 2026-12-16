@@ -64,7 +64,7 @@ const products: Product[] = [
     caution: 'リンク先はEarFun公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FWCQ7PPS/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ugqho.d8zueb36.g00ugqho.d8zuf110/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fearfun%2Fra-tw700%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fearfun%2Fi%2F10000021%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/earfun/cabinet/12709281/imgrc0107169872.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/earfun/cabinet/12709281/imgrc0107169872.jpg?_ex=128x128',
     attributes: {
       soundQuality: 4,
       noiseCancel: 4,
@@ -108,7 +108,7 @@ const products: Product[] = [
     caution: 'リンク先はAnker公式店の出品です。カラーを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DRVB48LJ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fa3957%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10002334%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a3/a3957_normal.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a3/a3957_normal.jpg?_ex=128x128',
     attributes: {
       soundQuality: 4,
       noiseCancel: 4,
@@ -196,7 +196,7 @@ const products: Product[] = [
     caution: 'リンク先はNothing公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DBJ2CRV4/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u2zlo.d8zue6f8.g00u2zlo.d8zuf1a0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnothingagent%2Fnothing_ear_open%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnothingagent%2Fi%2F10000068%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nothingagent/cabinet/11272781/earopen_main_202607.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nothingagent/cabinet/11272781/earopen_main_202607.jpg?_ex=128x128',
     attributes: {
       soundQuality: 3,
       noiseCancel: 1,
@@ -285,7 +285,7 @@ const products: Product[] = [
     caution: 'リンク先はShokz公式店の出品です。在庫のあるカラーを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F1Y3CJJ2/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tqouo.d8zue012.g00tqouo.d8zuf633/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Faftershokz-official%2Fskz-sp-000169%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Faftershokz-official%2Fi%2F10000067%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/aftershokz-official/cabinet/12049295/12049298/imgrc0126943543.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/aftershokz-official/cabinet/12049295/12049298/imgrc0126943543.jpg?_ex=128x128',
     attributes: {
       soundQuality: 4,
       noiseCancel: 1,
@@ -329,7 +329,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天ブックスのIris（GA10127-JP）の出品です。ほかのカラーは別の商品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FN3SJXMZ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q072o.d8zueb8d.g00q072o.d8zuf9e4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18344679%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F21711196%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3088/0840353933088.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3088/0840353933088.jpg?_ex=128x128',
     attributes: {
       soundQuality: 4,
       noiseCancel: 4,
@@ -374,7 +374,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天モバイル公式 楽天市場店の出品です。カラーを選んで購入してください。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tof9o.d8zuef88.g00tof9o.d8zuf40d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frakutenmobile-store%2Fapple-rm2512023%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frakutenmobile-store%2Fi%2F10001864%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakutenmobile-store/cabinet/item/apple-rm2512023/pc/main_01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakutenmobile-store/cabinet/item/apple-rm2512023/pc/main_01.jpg?_ex=128x128',
     attributes: {
       soundQuality: 4,
       noiseCancel: 4,
@@ -419,7 +419,7 @@ const products: Product[] = [
     caution: 'リンク先はJBL公式店の出品です。在庫のあるカラーを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DFXYNSWY/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tzaoo.d8zue94f.g00tzaoo.d8zufb94/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjblstore%2Ftour-pro3%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjblstore%2Fi%2F10000195%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jblstore/cabinet/tws/tour-pro3/tour-pro3_v2.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jblstore/cabinet/tws/tour-pro3/tour-pro3_v2.jpg?_ex=128x128',
     attributes: {
       soundQuality: 5,
       noiseCancel: 5,
@@ -462,7 +462,7 @@ const products: Product[] = [
     caution: 'リンク先はSamsung公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GK78GBS7/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00urh9o.d8zue3b0.g00urh9o.d8zuf938/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsamsungonline%2Ftws_buds4pro%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsamsungonline%2Fi%2F10000028%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/samsungonline/cabinet/cp/2610/buds4pro.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/samsungonline/cabinet/prd/12990546/buds4pro.jpg?_ex=128x128',
     attributes: {
       soundQuality: 5,
       noiseCancel: 5,
@@ -507,7 +507,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天モバイル公式 楽天市場店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FQFQDN6K/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tof9o.d8zuef88.g00tof9o.d8zuf40d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frakutenmobile-store%2Fapple-rm2509012%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frakutenmobile-store%2Fi%2F10001780%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakutenmobile-store/cabinet/item/apple-rm2509012/main_2606.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakutenmobile-store/cabinet/item/apple-rm2509012/main_2606.jpg?_ex=128x128',
     attributes: {
       soundQuality: 5,
       noiseCancel: 5,
@@ -552,7 +552,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FCSGGHLL/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4969929261113%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11623392%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001494/4969929261113_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001494/4969929261113_1.jpg?_ex=128x128',
     attributes: {
       soundQuality: 5,
       noiseCancel: 5,
@@ -596,7 +596,7 @@ const products: Product[] = [
     caution: 'リンク先はパナソニック公式店の出品です。在庫のあるカラーを選んで購入してください。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubhyo.d8zue3ff.g00ubhyo.d8zuf4bd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpanasonic-store%2Feah-az100-s%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpanasonic-store%2Fi%2F10001482%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/12923490/eah-az100-v_th_02.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/12923490/eah-az100-v_th_02.jpg?_ex=128x128',
     attributes: {
       soundQuality: 5,
       noiseCancel: 5,
@@ -640,7 +640,7 @@ const products: Product[] = [
     caution: 'リンク先はゼンハイザー公式店の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u7gzo.d8zue2ed.g00u7gzo.d8zufb14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsennheiser-hearing%2Fmtw5%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsennheiser-hearing%2Fi%2F10000127%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sennheiser-hearing/cabinet/mtw5/s.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sennheiser-hearing/cabinet/mtw5-bag.jpg?_ex=128x128',
     attributes: {
       soundQuality: 5,
       noiseCancel: 5,

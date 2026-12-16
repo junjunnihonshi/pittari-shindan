@@ -21,7 +21,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DLWDJJQ8/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fa8357%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10002225%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/images/anker_2/a8357_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a8/a8357_normal.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       hdmiQuality: 2,
@@ -97,7 +97,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CTQGM5ZN/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fa8340%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10001963%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/images/09779934/a8340_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a8/a8340_normal.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       hdmiQuality: 3,
@@ -173,7 +173,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B087TB7YM7/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fa8383%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10001022%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_gold/anker/for_create_new_product/hub/A8383/A8383_2.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a8/a8383_normal.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       hdmiQuality: 5,
@@ -249,7 +249,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fa8388%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10001181%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_gold/anker/for_create_new_product/hub/A8388/A8388_5.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a8/a8388_normal.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       hdmiQuality: 5,
@@ -324,7 +324,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GQ41RXKL/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fa210b%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10002635%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/listing/product/a210b/a210b_sub_2.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a2/a210b_normal.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       hdmiQuality: 5,
@@ -400,7 +400,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4549550432283%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11724021%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001782/4549550432283_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001782/4549550432283_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       hdmiQuality: 5,
@@ -475,7 +475,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H1QMQD23/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4549550432306%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11723380%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001824/4549550432306_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001824/4549550432306_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       hdmiQuality: 5,
@@ -551,7 +551,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4549550411004%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11674157%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001637/4549550411004_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001637/4549550411004_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       hdmiQuality: 5,
@@ -626,7 +626,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4549550435444%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15552574%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/18093/00000015313832_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/18093/00000015313832_a01.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       hdmiQuality: 5,
@@ -701,7 +701,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4549550411011%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11670471%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001632/4549550411011_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001632/4549550411011_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       hdmiQuality: 2,
@@ -854,7 +854,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pmmbo.d8zueb66.g00pmmbo.d8zuf986/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2Fusb-5tchp18gm%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsanwadirect%2Fi%2F10105637%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sanwadirect/cabinet/u/usb-5tchp18gm.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sanwadirect/cabinet/u/usb-5tchp18gm.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       hdmiQuality: 5,
@@ -927,9 +927,9 @@ const products: Product[] = [
     recommendFor: '高速なUSBポートを手頃に増やしたい人',
     caution: '確認時の価格は楽天市場のUGREEN公式で2,999円（税込・送料込）、AmazonのUgreen Japanで1,999円（送料は注文条件により異なる場合があります）です。価格は変動するため、購入前に販売ページでご確認ください。ポート構成：HDMI×1（最大4K/60Hz）・USB-A×2（10Gbps×2）・データ用USB-C×2（10Gbps）。映像出力には、PC側のUSB-C端子がDisplayPort Alternate Modeなどの映像出力に対応している必要があります。PDパススルー充電（入力最大100W）に対応しますが、PCへの最大給電は公式に記載がありません。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0D1XLNWP2/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u0fbo.d8zue39d.g00u0fbo.d8zuf4de/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fugreen-gear%2F45363%2F%3FvariantId%3D45363&m=http%3A%2F%2Fm.rakuten.co.jp%2Fugreen-gear%2Fi%2F10000939%2F',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u0fbo.d8zue39d.g00u0fbo.d8zuf4de/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fugreen-gear%2F45363%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fugreen-gear%2Fi%2F10000939%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ugreen-gear/cabinet/10122288/45363.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ugreen-gear/cabinet/11871349/45363-all.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       hdmiQuality: 5,
@@ -1081,7 +1081,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u0fbo.d8zue39d.g00u0fbo.d8zuf4de/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fugreen-gear%2F15534%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fugreen-gear%2Fi%2F10000583%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ugreen-gear/cabinet/10470932/10482044/15534-new.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ugreen-gear/cabinet/10470932/10482044/15534-new.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       hdmiQuality: 5,

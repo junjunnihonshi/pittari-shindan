@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はアンカー公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0D9YMNXZL/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fa31x1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10002132%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/listing/product/a31x1/imgrc0103251777.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a3/a31x1_normal.jpg?_ex=128x128',
     attributes: {
       soundQuality: 2,
       bass: 2,
@@ -58,7 +58,7 @@ const products: Product[] = [
     caution: 'リンク先はケーズデンキの出品（ブラック）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CZD87HWR/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tit6o.d8zuebed.g00tit6o.d8zuf23f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fksdenki%2F4968929220755%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fksdenki%2Fi%2F10548405%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ksdenki/cabinet/images/n0000000055/4968929220755_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ksdenki/cabinet/images/n0000000055/4968929220755_1.jpg?_ex=128x128',
     attributes: {
       soundQuality: 2,
       bass: 2,
@@ -96,7 +96,7 @@ const products: Product[] = [
     caution: 'リンク先はアンカー公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GDYZDNMY/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fd5103%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10002581%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/listing/product/d5103/d5103_sub_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/d/d5103_normal.jpg?_ex=128x128',
     attributes: {
       soundQuality: 3,
       bass: 4,
@@ -134,7 +134,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天ビックの出品（ブラック）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CZDLZ7PM/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4968929221318%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F14709279%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/10169/00000012809248_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/10169/00000012809248_a01.jpg?_ex=128x128',
     attributes: {
       soundQuality: 3,
       bass: 3,
@@ -172,7 +172,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品（ブラック）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0D13TBD9B/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4548736157040%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11479323%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001098/4548736157040_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001098/4548736157040_1.jpg?_ex=128x128',
     attributes: {
       soundQuality: 4,
       bass: 4,
@@ -248,7 +248,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品（ブラック）です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4969929259905%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11536526%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001226/4969929259905_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001226/4969929259905_1.jpg?_ex=128x128',
     attributes: {
       soundQuality: 5,
       bass: 4,
@@ -286,7 +286,7 @@ const products: Product[] = [
     caution: 'リンク先はMarshall公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DD7T8H2Q/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u54to.d8zue3e4.g00u54to.d8zuf875/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmarshall-official%2F7340055399494%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmarshall-official%2Fi%2F10000036%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/marshall-official/cabinet/portable_speakers/willen2/imgrc0106709241.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/marshall-official/cabinet/portable_speakers/willen2/imgrc0106709241.jpg?_ex=128x128',
     attributes: {
       soundQuality: 4,
       bass: 4,
@@ -324,7 +324,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天ビックの出品（ブルー）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F1MZJTB7/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4968929223534%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15102565%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/11803/00000013976316_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/11803/00000013976316_a01.jpg?_ex=128x128',
     attributes: {
       soundQuality: 4,
       bass: 4,
@@ -362,7 +362,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（ブラック）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F32D3NPX/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4548736164543-35-20168-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14515679%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0490/4548736164543.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0490/4548736164543.jpg?_ex=128x128',
     attributes: {
       soundQuality: 4,
       bass: 5,
@@ -400,7 +400,7 @@ const products: Product[] = [
     caution: 'リンク先はMarshall公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DFHGYGM7/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u54to.d8zue3e4.g00u54to.d8zuf875/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmarshall-official%2F7340055399449%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmarshall-official%2Fi%2F10000035%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/marshall-official/cabinet/portable_speakers/emberton3/imgrc0122980681.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/marshall-official/cabinet/portable_speakers/emberton3/imgrc0122980681.jpg?_ex=128x128',
     attributes: {
       soundQuality: 5,
       bass: 4,
@@ -438,7 +438,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品（ブラック）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F1MZ88ML/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4968929223695%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11593716%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001396/4968929223695_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001396/4968929223695_1.jpg?_ex=128x128',
     attributes: {
       soundQuality: 5,
       bass: 5,
@@ -476,7 +476,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（ブラック）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F32G68PV/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4548736165014-35-20168-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14515377%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0490/4548736165014.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0490/4548736165014.jpg?_ex=128x128',
     attributes: {
       soundQuality: 5,
       bass: 5,
@@ -514,7 +514,7 @@ const products: Product[] = [
     caution: 'リンク先はMarshall公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FBHTGL16/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u54to.d8zue3e4.g00u54to.d8zuf875/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmarshall-official%2F7340055404594%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmarshall-official%2Fi%2F10000040%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/marshall-official/cabinet/portable_speakers/middleton2/imgrc0112137110.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/marshall-official/cabinet/portable_speakers/middleton2/imgrc0112137110.jpg?_ex=128x128',
     attributes: {
       soundQuality: 5,
       bass: 5,
@@ -552,7 +552,7 @@ const products: Product[] = [
     caution: 'リンク先はJBL・AKG公式ストアの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GLZH7ZCR/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tzaoo.d8zue94f.g00tzaoo.d8zufb94/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjblstore%2Fboombox-4%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjblstore%2Fi%2F10000252%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jblstore/cabinet/07940778/boombox-4/boombox-4_1_rv.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jblstore/cabinet/07940778/boombox-4/boombox-4_1_rv.jpg?_ex=128x128',
     attributes: {
       soundQuality: 5,
       bass: 5,

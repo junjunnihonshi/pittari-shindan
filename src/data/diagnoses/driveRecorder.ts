@@ -72,7 +72,7 @@ const products: Product[] = [
     caution: '本体単品の出品です。駐車録画を使う場合は別売のCA-DR100と配線作業が必要です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DSH351TL/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u9oco.d8zuea30.g00u9oco.d8zufc16/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fautobacs-ec%2F4975514066223%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fautobacs-ec%2Fi%2F10060469%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/autobacs-ec/cabinet/item_images/item_images05/101-200/01779241_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/autobacs-ec/cabinet/item_images/item_images05/101-200/01779241_1.jpg?_ex=128x128',
     attributes: {
       N: 3,
       F: 3,
@@ -124,7 +124,7 @@ const products: Product[] = [
     caution: '本体単品の出品です。電源は付属の直接配線コードで車両に配線します（DC12V専用）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GTZLFG1M/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qjlqo.d8zue1ff.g00qjlqo.d8zuf768/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsyatihoko%2Fzdr-550d%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsyatihoko%2Fi%2F10004481%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/syatihoko/cabinet/02548057/1-550d.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/syatihoko/cabinet/02548057/1-550d.jpg?_ex=128x128',
     attributes: {
       N: 4,
       F: 3,
@@ -279,7 +279,7 @@ const products: Product[] = [
     caution: '本体単品の出品です（DC12V専用）。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qjlqo.d8zue1ff.g00qjlqo.d8zuf768/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsyatihoko%2Fzdr065%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsyatihoko%2Fi%2F10004444%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/syatihoko/cabinet/02548057/065_no1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/syatihoko/cabinet/02548057/065_no1.jpg?_ex=128x128',
     attributes: {
       N: 5,
       F: 4,
@@ -330,7 +330,7 @@ const products: Product[] = [
     caution: '本体単品の出品です。電源は付属の直接配線コードで車両に配線します（DC12V専用）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GTZJSSFP/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qjlqo.d8zue1ff.g00qjlqo.d8zuf768/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsyatihoko%2Fzdr-250d%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsyatihoko%2Fi%2F10004480%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/syatihoko/cabinet/02548057/1-250d.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/syatihoko/cabinet/02548057/1-250d.jpg?_ex=128x128',
     attributes: {
       N: 3,
       F: 3,
@@ -382,7 +382,7 @@ const products: Product[] = [
     caution: '本体単品の出品です。初期設定は前方WQHDで、4Kで記録するには設定の変更が必要です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GTZTMK21/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qjlqo.d8zue1ff.g00qjlqo.d8zuf768/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsyatihoko%2Fzdr-750d%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsyatihoko%2Fi%2F10004482%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/syatihoko/cabinet/02548057/1-750d.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/syatihoko/cabinet/02548057/r1-750-no1.jpg?_ex=128x128',
     attributes: {
       N: 4,
       F: 5,
@@ -434,7 +434,7 @@ const products: Product[] = [
     caution: 'メーカー公式店のリアカメラ付きセットの出品です。4G通信を使う機能は、日本での利用可否を確認できていません。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CQX4WDLQ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ugs9o.d8zuec2d.g00ugs9o.d8zuf867/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2F70mai%2Fa810s%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2F70mai%2Fi%2F10000093%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/70mai/cabinet/a810s/a810s01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/70mai/cabinet/a810s/a810s01.jpg?_ex=128x128',
     attributes: {
       N: 5,
       F: 5,
@@ -538,7 +538,7 @@ const products: Product[] = [
     caution: '本体単品の出品です（DC12V専用）。死角になる部分は記録できません。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FGXZX52S/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qjlqo.d8zue1ff.g00qjlqo.d8zuf768/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsyatihoko%2Fzdr-850r%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsyatihoko%2Fi%2F10004447%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/syatihoko/cabinet/02548057/zdr850r-1r.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/syatihoko/cabinet/02548057/zdr850r-1r.jpg?_ex=128x128',
     attributes: {
       N: 4,
       F: 3,
@@ -590,7 +590,7 @@ const products: Product[] = [
     caution: '本体単品の出品です。後方は車内カメラ越しの記録になります。付属の電源コードの種類は販売ページでご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DT6SBR7L/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4962886010435-37-53519-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14642930%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0465/4962886010435.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0465/4962886010435.jpg?_ex=128x128',
     attributes: {
       N: 4,
       F: 3,
@@ -642,7 +642,7 @@ const products: Product[] = [
     caution: '本体セットの出品です。電源の直結配線は取り付け作業が必要です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u9oco.d8zuea30.g00u9oco.d8zufc16/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fautobacs-ec%2F4968543715538%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fautobacs-ec%2Fi%2F10086496%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/autobacs-ec/cabinet/image/image29/01828902_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/autobacs-ec/cabinet/image/image29/01828902_1.jpg?_ex=128x128',
     attributes: {
       N: 5,
       F: 3,
@@ -694,7 +694,7 @@ const products: Product[] = [
     caution: 'メーカー公式店の3カメラセットの出品です。4Gを使う機能は日本では利用できません。対応電圧・保証期間は公式ページで確認できていません。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FH4VGYWN/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ugs9o.d8zuec2d.g00ugs9o.d8zuf867/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2F70mai%2Fdashcamt800%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2F70mai%2Fi%2F10000075%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/70mai/cabinet/t800/t8001.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/70mai/cabinet/t800/t8001.jpg?_ex=128x128',
     attributes: {
       N: 5,
       F: 5,
@@ -746,7 +746,7 @@ const products: Product[] = [
     caution: '本体セットの出品です。駐車録画を使う場合は別売のCA-DR100と配線作業が必要です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DFGDN82P/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u9oco.d8zuea30.g00u9oco.d8zufc16/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fautobacs-ec%2F4975514066025%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fautobacs-ec%2Fi%2F10056836%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/autobacs-ec/cabinet/item_images/item_images05/101-200/01770652_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/autobacs-ec/cabinet/item_images/item_images05/101-200/01770652_1.jpg?_ex=128x128',
     attributes: {
       N: 4,
       F: 3,

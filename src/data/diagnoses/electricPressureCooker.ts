@@ -96,7 +96,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（EPC01A-20WT・ホワイト）です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4573110727427-24-48900-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14730504%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0055/4573110727427.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0055/4573110727427.jpg?_ex=128x128',
     attributes: {
       pressure: 5,
       stirring: 1,
@@ -134,7 +134,7 @@ const products: Product[] = [
     caution: 'リンク先はシロカ公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H392RZ6J/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u50qo.d8zue695.g00u50qo.d8zuf217/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsiroca%2Fouchichefcooker%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsiroca%2Fi%2F10000236%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/siroca/cabinet/sp-mc2d151/thumb_sp-mc2d151_new.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/siroca/cabinet/sp-mc2d151/thumb_sp-mc2d151_new.jpg?_ex=128x128',
     attributes: {
       pressure: 5,
       stirring: 1,
@@ -172,7 +172,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CCCFLR7X/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4549980736265-24-48900-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14011529%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0089/4549980736265.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0089/4549980736265.jpg?_ex=128x128',
     attributes: {
       pressure: 4,
       stirring: 1,
@@ -210,7 +210,7 @@ const products: Product[] = [
     caution: 'リンク先はタイガー公式店（キッチン館）の出品です。容量は2.2Lを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CVL6MP68/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00s77ro.d8zue78f.g00s77ro.d8zuf376/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftiger-grandx%2Fcok-n220km%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftiger-grandx%2Fi%2F10000753%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/tiger-grandx/cabinet/sku/imgrc0165141281.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/tiger-grandx/cabinet/imgrc0165141306.jpg?_ex=128x128',
     attributes: {
       pressure: 3,
       stirring: 1,
@@ -248,7 +248,7 @@ const products: Product[] = [
     caution: 'リンク先はT-fal公認ショップの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q1q9o.d8zueef4.g00q1q9o.d8zufcee/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbellevie-harima%2Ft-fal-393%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbellevie-harima%2Fi%2F10171856%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bellevie-harima/cabinet/0000/default/s1/t-fal-393_s1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bellevie-harima/cabinet/0000/default/s1/t-fal-393_s1.jpg?_ex=128x128',
     attributes: {
       pressure: 4,
       stirring: 5,
@@ -286,7 +286,7 @@ const products: Product[] = [
     caution: 'リンク先はシロカ公式店の出品（グレー）です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u50qo.d8zue695.g00u50qo.d8zuf217/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsiroca%2Fouchichefcooker_5l_2%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsiroca%2Fi%2F10000240%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/siroca/cabinet/sp-mc5d151/thumb_sp-mc5d151_new.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/siroca/cabinet/sp-mc5d151/thumb_sp-mc5d151_new.jpg?_ex=128x128',
     attributes: {
       pressure: 5,
       stirring: 1,
@@ -400,7 +400,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F3045387248338-24-48900-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14270198%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0186/3045387248338.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0186/3045387248338.jpg?_ex=128x128',
     attributes: {
       pressure: 5,
       stirring: 1,
@@ -438,7 +438,7 @@ const products: Product[] = [
     caution: 'リンク先はLIFE LUCKの出品です。色はプレミアムホワイト・プレミアムブラックから選べます。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DP2KBVK6/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ptaho.d8zuefb7.g00ptaho.d8zuf6d4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftno%2Fkn-hw16g%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftno%2Fi%2F10002319%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/tno/cabinet/p5/kn-hw16h_01_p5.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/tno/cabinet/sharp/kn-hw16h_01.jpg?_ex=128x128',
     attributes: {
       pressure: 1,
       stirring: 5,
@@ -476,7 +476,7 @@ const products: Product[] = [
     caution: 'リンク先はぎおん楽天市場店の出品（プレミアムホワイト）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DP2JLZLM/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qbcco.d8zuebec.g00qbcco.d8zufa4e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fauc-gion%2Fkn-hw24h-w%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fauc-gion%2Fi%2F10236653%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/auc-gion/cabinet/shopping260/kn-hw24h-w.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/auc-gion/cabinet/shopping260/kn-hw24h-w.jpg?_ex=128x128',
     attributes: {
       pressure: 1,
       stirring: 5,
@@ -514,7 +514,7 @@ const products: Product[] = [
     caution: 'リンク先はパナソニック公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DJ8RX2PZ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubhyo.d8zue3ff.g00ubhyo.d8zuf4bd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpanasonic-store%2Fnf-ac700-h%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpanasonic-store%2Fi%2F10001270%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/thumb/nf-ac700_sku_01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/thumb/nf-ac700_sku_01.jpg?_ex=128x128',
     attributes: {
       pressure: 1,
       stirring: 5,
@@ -552,7 +552,7 @@ const products: Product[] = [
     caution: 'リンク先はパナソニック公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BPBJ9Z4K/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubhyo.d8zue3ff.g00ubhyo.d8zuf4bd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpanasonic-store%2Fnf-ac1000-k%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpanasonic-store%2Fi%2F10000380%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/12923490/nf-ac1000_sku_02.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/12923490/nf-ac1000_main_002.jpg?_ex=128x128',
     attributes: {
       pressure: 5,
       stirring: 5,

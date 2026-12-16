@@ -56,7 +56,7 @@ const products: Product[] = [
     caution: 'リンク先はスレートブラック（NP-RU05-BZ）の出品です。価格は3万円の境界に近いため、変わりやすい点にご注意ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DQPX2F6K/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tit6o.d8zuebed.g00tit6o.d8zuf23f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fksdenki%2F4974305227980%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fksdenki%2Fi%2F10550421%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ksdenki/cabinet/images/n0000000039/4974305227980_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ksdenki/cabinet/images/n0000000039/4974305227980_1.jpg?_ex=128x128',
     attributes: {
       heatingControl: 4,
       keepWarm: 4,
@@ -92,7 +92,7 @@ const products: Product[] = [
     caution: 'リンク先はストーンブラック（JRX-S060-KS）の単品出品です。タイガー公式ストアでは104,500円（5.5合のJRX-S100と共通ページ）など、販売店によって価格が大きく異なります。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FZYMM9WT/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qj7mo.d8zuec9b.g00qj7mo.d8zufd21/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fd-rise%2Fp000000909869%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fd-rise%2Fi%2F23275322%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/d-rise/cabinet/img051/p000000909869_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/d-rise/cabinet/img051/p000000909869_1.jpg?_ex=128x128',
     attributes: {
       heatingControl: 5,
       keepWarm: 4,
@@ -164,7 +164,7 @@ const products: Product[] = [
     caution: 'リンク先はブラック（SR-N510E-K）の出品です。1升炊きの SR-N518E は別型番です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GX3FRHR3/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4550719160626%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11717600%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001759/4550719160626_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001759/4550719160626_1.jpg?_ex=128x128',
     attributes: {
       heatingControl: 4,
       keepWarm: 3,
@@ -272,7 +272,7 @@ const products: Product[] = [
     caution: 'リンク先はブラック（NL-DT18-BA）の出品です。5.5合炊きの NL-DT10 は別型番です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0C9T5BYQR/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4974305222657-24-11081-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14773407%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0093/4974305222657.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0093/4974305222657.jpg?_ex=128x128',
     attributes: {
       heatingControl: 1,
       keepWarm: 3,
@@ -308,7 +308,7 @@ const products: Product[] = [
     caution: 'リンク先はブラック（JRI-T180K）の出品です。5.5合炊きの JRI-T100 は別型番です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qet1o.d8zue940.g00qet1o.d8zufa1e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fecjoy%2F22178073%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fecjoy%2Fi%2F92512722%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ecjoy/cabinet/image1428/22178073.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ecjoy/cabinet/image1428/22178073.jpg?_ex=128x128',
     attributes: {
       heatingControl: 4,
       keepWarm: 3,
@@ -344,7 +344,7 @@ const products: Product[] = [
     caution: 'リンク先はブラック（SR-N518E-K）の出品です。価格が5万円の境界に近いため、変わりやすい点にご注意ください。5.5合炊きの SR-N510E は別型番です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GX34WGHH/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q632o.d8zue525.g00q632o.d8zuf5b7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fec-current%2F4550719160640%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fec-current%2Fi%2F12874685%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ec-current/cabinet/9236/4550719160640.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ec-current/cabinet/9236/4550719160640.jpg?_ex=128x128',
     attributes: {
       heatingControl: 4,
       keepWarm: 3,

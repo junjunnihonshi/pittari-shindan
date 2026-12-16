@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 230g の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qvyfo.d8zue927.g00qvyfo.d8zufab8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsundrug%2F4550516493583%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsundrug%2Fi%2F10172761%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sundrug/cabinet/202603_6/4550516493583.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sundrug/cabinet/202603_6/4550516493583.jpg?_ex=128x128',
     attributes: {
       damageRepair: 5,
       moisture: 4,
@@ -49,7 +49,7 @@ const products: Product[] = [
     caution: 'リンク先は花王公式店の本体 200g（1本）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CXHFZQND/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ur6yo.d8zue8a3.g00ur6yo.d8zufdf6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkao-haircare%2Fessential-08%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkao-haircare%2Fi%2F10000054%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kao-haircare/cabinet/11858942/essential/products/imgrc0120976715.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kao-haircare/cabinet/11858942/essential/products/imgrc0120976715.jpg?_ex=128x128',
     attributes: {
       damageRepair: 4,
       moisture: 4,
@@ -78,7 +78,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 460g の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CGHV5F2P/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r0nuo.d8zuefb7.g00r0nuo.d8zufd76/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffujiyaku%2F4582521686063%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ffujiyaku%2Fi%2F10029597%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/fujiyaku/cabinet/item26/4582521686063.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/fujiyaku/cabinet/item26/4582521686063.jpg?_ex=128x128',
     attributes: {
       damageRepair: 3,
       moisture: 5,
@@ -107,7 +107,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 440g の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00swq7o.d8zue437.g00swq7o.d8zuff5e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnafco%2Fn23854116%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnafco%2Fi%2F10350545%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nafco/cabinet/item305/n23854116_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nafco/cabinet/item305/n23854116_1.jpg?_ex=128x128',
     attributes: {
       damageRepair: 4,
       moisture: 5,
@@ -165,7 +165,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 450g の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qawwo.d8zue883.g00qawwo.d8zuf9db/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcosmecomonline%2F1000235903%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcosmecomonline%2Fi%2F10181439%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/cosmecomonline/cabinet/item-img247/item_1000235903_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/cosmecomonline/cabinet/item-img247/item_1000235903_1.jpg?_ex=128x128',
     attributes: {
       damageRepair: 5,
       moisture: 4,
@@ -223,7 +223,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 220g の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DTGT6FYX/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r452o.d8zue3a0.g00r452o.d8zuf106/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fehac%2F4901301462015%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fehac%2Fi%2F10216313%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ehac/cabinet/gazo92/4901301462015.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ehac/cabinet/gazo92/4901301462015.jpg?_ex=128x128',
     attributes: {
       damageRepair: 5,
       moisture: 3,
@@ -252,7 +252,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 220g の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0G4QY9QB1/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ty7vo.d8zue66d.g00ty7vo.d8zuf9d8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkusuriaoki-r%2F4901301462022%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkusuriaoki-r%2Fi%2F10051817%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kusuriaoki-r/cabinet/pic2765/4901301462022_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kusuriaoki-r/cabinet/pic2765/4901301462022_1.jpg?_ex=128x128',
     attributes: {
       damageRepair: 5,
       moisture: 5,
@@ -281,7 +281,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 150g の出品です（300gも販売されています）。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qvyfo.d8zue927.g00qvyfo.d8zufab8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsundrug%2F4902111781006%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsundrug%2Fi%2F10164167%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sundrug/cabinet/202509_5/4902111781006.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sundrug/cabinet/202509_5/4902111781006.jpg?_ex=128x128',
     attributes: {
       damageRepair: 4,
       moisture: 4,

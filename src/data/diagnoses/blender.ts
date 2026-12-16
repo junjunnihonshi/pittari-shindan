@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天スーパーDEALSHOPの出品です。色はホワイト・ピンク・ブルーから選べます。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t81xo.d8zue9fa.g00t81xo.d8zuf044/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsuperdeal%2F13290rsb4231204%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsuperdeal%2Fi%2F10003902%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/superdeal/cabinet/09061004/10528769/10823792/imgrc0327813904.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/superdeal/cabinet/09061004/10528769/10823792/imgrc0327813904.jpg?_ex=128x128',
     attributes: {
       smoothness: 2,
       ice: 2,
@@ -59,7 +59,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（ホワイト）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B07RWBT345/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4549980350690-24-14912-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F12392270%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0893/4549980350690.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0893/4549980350690.jpg?_ex=128x128',
     attributes: {
       smoothness: 3,
       ice: 3,
@@ -98,7 +98,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品（グレージュ）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B09FJVBY5H/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4974305220714%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11201808%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000401/4974305220714_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000401/4974305220714_1.jpg?_ex=128x128',
     attributes: {
       smoothness: 3,
       ice: 4,
@@ -137,7 +137,7 @@ const products: Product[] = [
     caution: 'リンク先はブラウン公式ショップの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BJ84G73C/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u1ooo.d8zuee92.g00u1ooo.d8zufa06/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbraunhousehold%2F0x22311099%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbraunhousehold%2Fi%2F10000105%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/braunhousehold/cabinet/ss06618479/item/blender/0x22311099_2.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/braunhousehold/cabinet/ss06618479/item/blender/0x22311099_2.jpg?_ex=128x128',
     attributes: {
       smoothness: 4,
       ice: 4,
@@ -176,7 +176,7 @@ const products: Product[] = [
     caution: 'リンク先はT-fal公認ショップの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CV3T9Q6F/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q1q9o.d8zueef4.g00q1q9o.d8zufcee/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbellevie-harima%2Ft-fal-315%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbellevie-harima%2Fi%2F10166059%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bellevie-harima/cabinet/0121/default/s1/t-fal-315_s1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bellevie-harima/cabinet/0121/default/s1/t-fal-315_s1.jpg?_ex=128x128',
     attributes: {
       smoothness: 3,
       ice: 4,
@@ -215,7 +215,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0854KN13X/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F3016661157868%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F10909647%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000018/3016661157868_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000018/3016661157868_1.jpg?_ex=128x128',
     attributes: {
       smoothness: 3,
       ice: 4,
@@ -254,7 +254,7 @@ const products: Product[] = [
     caution: 'リンク先はSharkNinja公式店の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00toapo.d8zue9b0.g00toapo.d8zufff5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fshark%2Fqh201j%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fshark%2Fi%2F10000580%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/shark/cabinet/products/qh201j/qh201j_01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/shark/cabinet/renamethum/p00/qh201j.jpg?_ex=128x128',
     attributes: {
       smoothness: 4,
       ice: 1,
@@ -293,7 +293,7 @@ const products: Product[] = [
     caution: 'リンク先はブラウン公式ショップの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BJ8754T9/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u1ooo.d8zuee92.g00u1ooo.d8zufa06/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbraunhousehold%2F0x22311097%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbraunhousehold%2Fi%2F10000103%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/braunhousehold/cabinet/ss06618479/item/blender/0x22311097_2.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/braunhousehold/cabinet/ss06618479/item/blender/0x22311097_2.jpg?_ex=128x128',
     attributes: {
       smoothness: 4,
       ice: 4,
@@ -332,7 +332,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BWHDCZFP/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F3016667250280-24-14912-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14773435%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/1956/3016667250280.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/1956/3016667250280.jpg?_ex=128x128',
     attributes: {
       smoothness: 4,
       ice: 5,
@@ -371,7 +371,7 @@ const products: Product[] = [
     caution: 'リンク先はSharkNinja公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F4Q9V951/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00toapo.d8zue9b0.g00toapo.d8zufff5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fshark%2Fbc251j%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fshark%2Fi%2F10000429%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/shark/cabinet/renamethum/p10/bc251j_m26off.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/shark/cabinet/renamethum/p00/bc251j.jpg?_ex=128x128',
     attributes: {
       smoothness: 4,
       ice: 5,
@@ -410,7 +410,7 @@ const products: Product[] = [
     caution: 'リンク先はイワタニ公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B078H85FD4/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r5deo.d8zue0f3.g00r5deo.d8zuf2e2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fi-collect%2F0003572%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fi-collect%2Fi%2F10011145%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/i-collect/cabinet/item02/2000002749.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/i-collect/cabinet/item02/2000002749.jpg?_ex=128x128',
     attributes: {
       smoothness: 3,
       ice: 5,
@@ -449,7 +449,7 @@ const products: Product[] = [
     caution: 'リンク先はSharkNinja公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F74M2VPM/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00toapo.d8zue9b0.g00toapo.d8zufff5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fshark%2Fqx201j%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fshark%2Fi%2F10000430%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/shark/cabinet/products/qx201j/qx201j_02.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/shark/cabinet/renamethum/p00/qx201j.jpg?_ex=128x128',
     attributes: {
       smoothness: 5,
       ice: 5,
@@ -488,7 +488,7 @@ const products: Product[] = [
     caution: 'リンク先はplywoodの出品（日本正規品・5年保証）です。色は在庫のあるものを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B07K1S648W/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pzd8o.d8zue1ad.g00pzd8o.d8zuf7e9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fplywood%2F00349091%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fplywood%2Fi%2F10015506%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/plywood/cabinet/kaden6/00349091i.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/plywood/cabinet/501/00349091.jpg?_ex=128x128',
     attributes: {
       smoothness: 5,
       ice: 5,
@@ -527,7 +527,7 @@ const products: Product[] = [
     caution: 'リンク先はバイタミックス公式店の出品（2.0L）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B08KJ4MXVF/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00us2ko.d8zue547.g00us2ko.d8zuf437/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fvitamix%2F703113658136%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fvitamix%2Fi%2F10000000%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/vitamix/cabinet/vitamix/item/imgrc0106075579.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/vitamix/cabinet/vitamix/item/imgrc0109330244.jpg?_ex=128x128',
     attributes: {
       smoothness: 5,
       ice: 5,
@@ -566,7 +566,7 @@ const products: Product[] = [
     caution: 'リンク先はバイタミックス公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B07TSJ3ZPQ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00us2ko.d8zue547.g00us2ko.d8zuf437/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fvitamix%2F703113664557%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fvitamix%2Fi%2F10000001%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/vitamix/cabinet/vitamix/item/imgrc0106075569.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/vitamix/cabinet/vitamix/item/imgrc0109330243.jpg?_ex=128x128',
     attributes: {
       smoothness: 5,
       ice: 5,

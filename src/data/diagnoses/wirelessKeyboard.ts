@@ -21,7 +21,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B08K2CHMWK/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fk295gp%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000345%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/kb/k295gp/k295gp_03.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/kb/k295gp/k295gp_01_r-1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 2,
@@ -139,7 +139,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0B86TRNNF/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fk650gr%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000470%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/kb/k650gr/k650gr_2_02.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet//prd/kb/k650gr/k650gr_01.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 2,
@@ -197,7 +197,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CZ8X3DH8/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fk950gr%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000595%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/kb/k950/k950gr_2.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/kb/k950/k950gr_n.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 3,
@@ -255,7 +255,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fkx700gr%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000432%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/kb/kx700gr/kx700gr_02.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/kb/kx700gr/kx700gr_01_r.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 4,
@@ -312,7 +312,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0C65F55K5/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fkx800sgr%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000542%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/kb/kx800sgr/kx800sgr_02.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/kb/kx800sgr/kx800sgr_r.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 2,
@@ -430,7 +430,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B08TLX9ZWC/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4549550202497%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11099005%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000333/4549550202497_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000333/4549550202497_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 3,
@@ -490,7 +490,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B08TMK8GSC/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pkoxo.d8zuedf3.g00pkoxo.d8zuf16d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Felecom%2F4549550202527%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Felecom%2Fi%2F10059505%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/elecom/cabinet/s500_18/tk-fbm120kbkec_03.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/elecom/cabinet/s500_18/tk-fbm120kbkec_03.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 2,
@@ -548,7 +548,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B08TGDD1R4/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4549550204996%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11091679%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000333/4549550204996_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000333/4549550204996_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 2,
@@ -608,7 +608,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4969887700600%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F14353426%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/8597/00000011856549_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/8597/00000011856549_a01.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 2,
@@ -665,7 +665,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0C9D8VTH7/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4969887700563%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11375979%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000749/4969887700563_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000749/4969887700563_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 2,

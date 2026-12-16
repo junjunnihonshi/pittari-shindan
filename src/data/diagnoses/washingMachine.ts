@@ -60,7 +60,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト（AW-7DH6(W)）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q632o.d8zue525.g00q632o.d8zuf5b7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fec-current%2F4904530144936%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fec-current%2Fi%2F12871628%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ec-current/cabinet/9208/4904530144936.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ec-current/cabinet/9208/4904530144936.jpg?_ex=128x128',
     attributes: {
       smallHouseholdFit: 5,
       familyFit: 2,
@@ -95,7 +95,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト系（ES-GV8L-W）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00po0ao.d8zuef8e.g00po0ao.d8zuf985/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdejikura%2F4550556194440%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdejikura%2Fi%2F10103399%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dejikura/cabinet/ir036/4550556194440.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dejikura/cabinet/ir036/4550556194440.jpg?_ex=128x128',
     attributes: {
       smallHouseholdFit: 4,
       familyFit: 3,
@@ -130,7 +130,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト（NA-FA10K6-W）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GWCDR9DR/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4550719154489%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11717833%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001760/4550719154489_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001760/4550719154489_1.jpg?_ex=128x128',
     attributes: {
       smallHouseholdFit: 2,
       familyFit: 5,
@@ -165,7 +165,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト（BW-X120P-W）の標準設置料金込みの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q632o.d8zue525.g00q632o.d8zuf5b7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fec-current%2Fiset000005777%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fec-current%2Fi%2F12872352%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ec-current/cabinet/9215/4549873218601.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ec-current/cabinet/9215/4549873218601.jpg?_ex=128x128',
     attributes: {
       smallHouseholdFit: 1,
       familyFit: 4,
@@ -235,7 +235,7 @@ const products: Product[] = [
     caution: 'リンク先は右開き・ホワイト（AQW-DXS12A-R(W)）の出品です。左開きは別の型番です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r9svo.d8zue4d3.g00r9svo.d8zuf0f9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fedion%2F4582678514110%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fedion%2Fi%2F10888348%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_548/4582678514110_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_548/4582678514110_1.jpg?_ex=128x128',
     attributes: {
       smallHouseholdFit: 1,
       familyFit: 4,
@@ -305,7 +305,7 @@ const products: Product[] = [
     caution: 'リンク先は右開き・ホワイト（BD-SX130PR-W）の出品です。左開きは別の型番です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HFRGN71K/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4549873219721%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11744543%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001849/4549873219721_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001849/4549873219721_1.jpg?_ex=128x128',
     attributes: {
       smallHouseholdFit: 1,
       familyFit: 4,

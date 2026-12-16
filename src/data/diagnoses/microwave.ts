@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'カラーはホワイト・ブラックから選べます。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BD51T1YB/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3zto.d8zuee14.g00t3zto.d8zuf2f4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Firisplaza-r%2F509205%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Firisplaza-r%2Fi%2F10102937%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/11073544/13177444/101848_01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/11073544/13177444/imgrc0118734982.jpg?_ex=128x128',
     attributes: {
       reheatQuality: 2,
       defrostQuality: 2,
@@ -59,7 +59,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト（NE-FL1C-W）の出品です。楽天では取り扱い店舗が少なく、価格・在庫が変わりやすい商品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DJ8Z81KC/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pii8o.d8zuea56.g00pii8o.d8zuf71a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakindo%2Fne-fl1c-w%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fakindo%2Fi%2F10201171%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/akindo/cabinet/l42/ne-fl1c-w.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/akindo/cabinet/l42/ne-fl1c-w.jpg?_ex=128x128',
     attributes: {
       reheatQuality: 3,
       defrostQuality: 3,
@@ -98,7 +98,7 @@ const products: Product[] = [
     caution: 'リンク先はアイリスオーヤマ公式店の出品です。カラーにより在庫が異なる場合があります。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B09PRGVSNX/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3zto.d8zuee14.g00t3zto.d8zuf2f4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Firisplaza-r%2F509348%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Firisplaza-r%2Fi%2F10105681%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/12113165/574609_2.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/10172579/12541977/imgrc0114074212.jpg?_ex=128x128',
     attributes: {
       reheatQuality: 3,
       defrostQuality: 3,
@@ -137,7 +137,7 @@ const products: Product[] = [
     caution: 'リンク先はオフホワイト（NE-MS4E-W）の出品です。Amazonのリンク先はブラック（NE-MS4E-K）です（性能は同じ）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H7RYJKG8/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4550719178324-24-381-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14889579%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0108/4550719178324.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0108/4550719178324.jpg?_ex=128x128',
     attributes: {
       reheatQuality: 4,
       defrostQuality: 3,
@@ -215,7 +215,7 @@ const products: Product[] = [
     caution: 'リンク先はマットブラック（AX-U1D-B）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00s0bro.d8zuee6a.g00s0bro.d8zufd9e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fwinkstore%2F274529%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fwinkstore%2Fi%2F10042103%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/winkstore/cabinet/275000/274529.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/winkstore/cabinet/275000/274529.jpg?_ex=128x128',
     attributes: {
       reheatQuality: 4,
       defrostQuality: 4,
@@ -254,7 +254,7 @@ const products: Product[] = [
     caution: 'リンク先はルナホワイト（ER-D3000C-W）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HJZ47QH1/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00s0bro.d8zuee6a.g00s0bro.d8zufd9e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fwinkstore%2F274531%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fwinkstore%2Fi%2F10042344%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/winkstore/cabinet/275000/274531.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/winkstore/cabinet/275000/274531.jpg?_ex=128x128',
     attributes: {
       reheatQuality: 4,
       defrostQuality: 5,
@@ -293,7 +293,7 @@ const products: Product[] = [
     caution: 'リンク先はブラック（NE-BS9E-K）の出品です。延長保証の有無で価格が変わります。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GX5C144D/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qn68o.d8zuee0f.g00qn68o.d8zuf9b5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-price%2F4550719165577%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fa-price%2Fi%2F11414495%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/pics/1247/4550719165577.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/pics/1247/4550719165577.jpg?_ex=128x128',
     attributes: {
       reheatQuality: 5,
       defrostQuality: 5,
@@ -332,7 +332,7 @@ const products: Product[] = [
     caution: 'リンク先はブラックの出品です。Amazonのリンク先はフロストホワイト（MRO-W1E W）です（性能は同じ）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HGKK38XC/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qet1o.d8zue940.g00qet1o.d8zufa1e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fecjoy%2F22214797%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fecjoy%2Fi%2F92650361%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ecjoy/cabinet/image1435/22214797.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ecjoy/cabinet/image1435/22214797.jpg?_ex=128x128',
     attributes: {
       reheatQuality: 5,
       defrostQuality: 5,
@@ -371,7 +371,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト（AX-RS1D-W）の出品です。延長保証の有無で価格が変わります。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qt9uo.d8zue585.g00qt9uo.d8zuf56c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-denki%2F78412%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fa-denki%2Fi%2F10060862%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-denki/cabinet/shouhingazou/16/78412.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-denki/cabinet/shouhingazou/16/78412.jpg?_ex=128x128',
     attributes: {
       reheatQuality: 5,
       defrostQuality: 5,

@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はPCあきんどの出品です（本体のみ）。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pii8o.d8zuea56.g00pii8o.d8zuf71a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fakindo%2Fmsz-gv2226-w-set%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fakindo%2Fi%2F10207238%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/akindo/cabinet/l50/msz-gv2226-w-set.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/akindo/cabinet/l50/msz-gv2226-w-set.jpg?_ex=128x128',
     attributes: {
       cooling: 3,
       heating: 2,
@@ -72,7 +72,7 @@ const products: Product[] = [
     caution: 'リンク先はディーライズ2号店の出品です（本体のみ）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GQFB376R/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rd00o.d8zue612.g00rd00o.d8zuf99b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fe-cutestyle%2Fp000000930596%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fe-cutestyle%2Fi%2F19798275%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/e-cutestyle/cabinet/img055/p000000930596_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/e-cutestyle/cabinet/img055/p000000930596_1.jpg?_ex=128x128',
     attributes: {
       cooling: 3,
       heating: 2,
@@ -124,7 +124,7 @@ const products: Product[] = [
     caution: 'リンク先はBサプライズの出品です（本体のみ）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H1MKDHPM/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00sjs2o.d8zue9b1.g00sjs2o.d8zufcca/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fb-surprise2%2F2571200008533%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fb-surprise2%2Fi%2F10150818%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/b-surprise2/cabinet/cm214/ras-gr2226.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/b-surprise2/cabinet/cm214/ras-gr2226.jpg?_ex=128x128',
     attributes: {
       cooling: 3,
       heating: 3,
@@ -228,7 +228,7 @@ const products: Product[] = [
     caution: 'リンク先は家電のSAKURAの出品です（本体のみ）。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q4jmo.d8zue02d.g00q4jmo.d8zuf7a0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkaden-sakura%2F4550719036396%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkaden-sakura%2Fi%2F10185650%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kaden-sakura/cabinet/gazou77/cs-gx286d-w.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kaden-sakura/cabinet/gazou77/cs-gx286d-w.jpg?_ex=128x128',
     attributes: {
       cooling: 4,
       heating: 3,
@@ -280,7 +280,7 @@ const products: Product[] = [
     caution: 'リンク先は家電のSAKURAの出品です（本体のみ）。電源は単相100V・20Aです。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0G7191JHF/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q4jmo.d8zue02d.g00q4jmo.d8zuf7a0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkaden-sakura%2F4573535489467%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkaden-sakura%2Fi%2F10184814%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kaden-sakura/cabinet/gazou75/s286atrs-w.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kaden-sakura/cabinet/gazou75/s286atrs-w.jpg?_ex=128x128',
     attributes: {
       cooling: 5,
       heating: 5,
@@ -384,7 +384,7 @@ const products: Product[] = [
     caution: 'リンク先は家電と雑貨のemonの出品です（本体のみ）。200V機種です。設置場所のコンセント・専用回路をご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H28DCQH1/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00scfjo.d8zue611.g00scfjo.d8zufbe1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Femon-shop%2Fras-wr4026d-w-set%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Femon-shop%2Fi%2F10056483%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/emon-shop/cabinet/l33/ras-wr4026d-w-set.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/emon-shop/cabinet/l33/ras-wr4026d-w-set.jpg?_ex=128x128',
     attributes: {
       cooling: 4,
       heating: 4,
@@ -540,7 +540,7 @@ const products: Product[] = [
     caution: 'リンク先は家電のSAKURAの出品です（本体のみ）。200V機種です。設置場所のコンセント・専用回路をご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GQF5RG2L/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q4jmo.d8zue02d.g00q4jmo.d8zuf7a0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkaden-sakura%2F4550719037799%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkaden-sakura%2Fi%2F10185645%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kaden-sakura/cabinet/gazou77/cs-ex566d2-w.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kaden-sakura/cabinet/gazou77/cs-ex566d2-w.jpg?_ex=128x128',
     attributes: {
       cooling: 4,
       heating: 4,
@@ -592,7 +592,7 @@ const products: Product[] = [
     caution: 'リンク先は家電のネイビーの出品です（本体のみ）。200V機種です。設置場所のコンセント・専用回路をご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H361FVZK/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rg6ho.d8zuef0d.g00rg6ho.d8zuf20c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fk-navy%2Fmsz-jxv5626s-w%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fk-navy%2Fi%2F10086727%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/k-navy/cabinet/aircon2026/msz-jxv5626s-w.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/k-navy/cabinet/aircon2026/msz-jxv5626s-w.jpg?_ex=128x128',
     attributes: {
       cooling: 5,
       heating: 5,
@@ -644,7 +644,7 @@ const products: Product[] = [
     caution: 'リンク先はソフマップの出品です（本体のみ）。200V機種です。設置場所のコンセント・専用回路をご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H1MMDJPS/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pyd1o.d8zuede2.g00pyd1o.d8zuf064/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdtc%2F80049840%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdtc%2Fi%2F13161937%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dtc/cabinet/aircon2026/80049840.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dtc/cabinet/aircon2026/80049840.jpg?_ex=128x128',
     attributes: {
       cooling: 4,
       heating: 4,
@@ -696,7 +696,7 @@ const products: Product[] = [
     caution: 'リンク先は家電のSAKURAの出品です（本体のみ）。200V機種です。設置場所のコンセント・専用回路をご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GQFK13G3/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q4jmo.d8zue02d.g00q4jmo.d8zuf7a0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkaden-sakura%2F4550719037812%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkaden-sakura%2Fi%2F10185647%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kaden-sakura/cabinet/gazou77/cs-ex716d2-w.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kaden-sakura/cabinet/gazou77/cs-ex716d2-w.jpg?_ex=128x128',
     attributes: {
       cooling: 5,
       heating: 4,

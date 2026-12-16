@@ -141,7 +141,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0D5XGP6CW/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fa17225z1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10002036%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a1/a17225z1_normal.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a1/a17225z1_normal.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       capacity: 1,
@@ -200,7 +200,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HDPPQCWG/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u57jo.d8zuea06.g00u57jo.d8zufd46/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbluettijapan%2Fbluettijapan_aora30v2_eg%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbluettijapan%2Fi%2F10000195%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bluettijapan/cabinet/12218357/12514405/imgrc0123506288.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bluettijapan/cabinet/12874450/13881149/13881151/30v2.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       capacity: 1,
@@ -258,7 +258,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FBRK8GSP/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tgroo.d8zue673.g00tgroo.d8zufeac/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjackery-japan%2Fn-p-400200-bkor-jk2%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjackery-japan%2Fi%2F10000000%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jackery-japan/cabinet/11909467/imgrc0109195757.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jackery-japan/cabinet/13805583/imgrc0119192922.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       capacity: 2,
@@ -317,7 +317,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fa1754%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10001890%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a1/a1754_normal.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a1/a1754_normal.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       capacity: 3,
@@ -376,7 +376,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H6FNJFJJ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tgroo.d8zue673.g00tgroo.d8zufeac/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjackery-japan%2F21-0001-000448%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjackery-japan%2Fi%2F10000269%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jackery-japan/cabinet/13595446/imgrc0117155211.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jackery-japan/cabinet/14230742/14232005/imgrc0121751324.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       capacity: 3,
@@ -495,7 +495,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FK9YH385/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fa1763%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10002336%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/listing/product/a1763/a1763_sub_2_v3.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/a1/a17635z1_normal.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       capacity: 3,
@@ -615,7 +615,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F5N4YQYG/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tzoto.d8zue08d.g00tzoto.d8zuf4af/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdji-shop%2F6937224115132%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdji-shop%2Fi%2F10002365%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dji-shop/cabinet/thum/power1000v2_thum2.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dji-shop/cabinet/thum/power1000v2_thum2.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       capacity: 3,
@@ -855,7 +855,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HLDX2J94/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u57jo.d8zuea06.g00u57jo.d8zufd46/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbluettijapan%2Fel200v2-jp-gy-bl-rktjp-00%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbluettijapan%2Fi%2F10000157%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bluettijapan/cabinet/12791981/14009119/200v2_2080.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bluettijapan/cabinet/12791981/14171281/aora200.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       capacity: 5,

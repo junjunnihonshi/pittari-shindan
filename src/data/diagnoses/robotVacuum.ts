@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はAnker公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DLG93BX5/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Ft2292%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10002285%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/listing/tmb/t2292/t2292_normal_new.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/listing/tmb/t2292/t2292_normal_new.jpg?_ex=128x128',
     attributes: {
       vacuum: 3,
       mopping: 1,
@@ -56,7 +56,7 @@ const products: Product[] = [
     caution: 'リンク先はXiaomi公式店の出品（OV51）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GFDCVLVW/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u4hyo.d8zued8c.g00u4hyo.d8zuf50c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fxiaomiofficial%2Fm75283%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fxiaomiofficial%2Fi%2F10000553%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/xiaomiofficial/cabinet/12625380/12642007/imgrc0107834092.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/xiaomiofficial/cabinet/12625380/12642007/imgrc0107834092.jpg?_ex=128x128',
     attributes: {
       vacuum: 4,
       mopping: 3,
@@ -92,7 +92,7 @@ const products: Product[] = [
     caution: 'リンク先はエコバックス公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F32STMZR/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00sun6o.d8zuea14.g00sun6o.d8zuf000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fstore-ecovacs-japan%2Fdjx11-11ee%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fstore-ecovacs-japan%2Fi%2F10000480%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/store-ecovacs-japan/cabinet/deebot/mini/color_black.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/store-ecovacs-japan/cabinet/deebot/mini/thumb.jpg?_ex=128x128',
     attributes: {
       vacuum: 3,
       mopping: 4,
@@ -128,7 +128,7 @@ const products: Product[] = [
     caution: 'リンク先はアイロボット公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F1FCYBLT/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00recuo.d8zue598.g00recuo.d8zuf158/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Firobotstore%2Fy35%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Firobotstore%2Fi%2F10000565%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irobotstore/cabinet/03016688/20260219_review_2nen/105c_ae_tm_2nen_v2.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irobotstore/cabinet/03016688/20260219_review_2nen/105c_ae_tm_2nen_v2.jpg?_ex=128x128',
     attributes: {
       vacuum: 3,
       mopping: 3,
@@ -164,7 +164,7 @@ const products: Product[] = [
     caution: 'リンク先はSwitchBot公式店の出品です。アイボリーホワイトを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GYSGM9NC/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uc4wo.d8zue922.g00uc4wo.d8zuf2ce/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fswitchbot%2Fk11-pro%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fswitchbot%2Fi%2F10000327%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/switchbot/cabinet/13479056/imgrc0108171857.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/switchbot/cabinet/13479056/imgrc0108171857.jpg?_ex=128x128',
     attributes: {
       vacuum: 4,
       mopping: 1,
@@ -200,7 +200,7 @@ const products: Product[] = [
     caution: 'リンク先はRoborock公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F6NRWF9V/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ugvbo.d8zue41a.g00ugvbo.d8zuf5e2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Froborockjapandirect%2F6936905903563%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Froborockjapandirect%2Fi%2F10000142%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/roborockjapandirect/cabinet/products/12574614/imgrc0134680043.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/roborockjapandirect/cabinet/products/12574614/imgrc0133862310.jpg?_ex=128x128',
     attributes: {
       vacuum: 3,
       mopping: 2,
@@ -272,7 +272,7 @@ const products: Product[] = [
     caution: 'リンク先はSwitchBot公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DTYJMPQL/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uc4wo.d8zue922.g00uc4wo.d8zuf2ce/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fswitchbot%2Fs20%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fswitchbot%2Fi%2F10000272%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/switchbot/cabinet/09377790/s20/amazon/head.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/switchbot/cabinet/09377790/s20/amazon/head.jpg?_ex=128x128',
     attributes: {
       vacuum: 4,
       mopping: 5,
@@ -308,7 +308,7 @@ const products: Product[] = [
     caution: 'リンク先はAnker公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FX7M29RP/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Ft211a%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10002525%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/t/t211a_normal.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/t/t211a_normal.jpg?_ex=128x128',
     attributes: {
       vacuum: 4,
       mopping: 5,
@@ -416,7 +416,7 @@ const products: Product[] = [
     caution: 'リンク先はAnker公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F9JGVSDX/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Ft2353%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10002408%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/t/t2353_normal.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/t/t2353_normal.jpg?_ex=128x128',
     attributes: {
       vacuum: 5,
       mopping: 5,
@@ -452,7 +452,7 @@ const products: Product[] = [
     caution: 'リンク先はエコバックス公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FMRLWXJJ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00sun6o.d8zuea14.g00sun6o.d8zuf000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fstore-ecovacs-japan%2Fdex99-10ee%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fstore-ecovacs-japan%2Fi%2F10000499%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/store-ecovacs-japan/cabinet/deebot/x11omnicyclone/x11_thumb.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/store-ecovacs-japan/cabinet/deebot/x11omnicyclone/x11_thumb.jpg?_ex=128x128',
     attributes: {
       vacuum: 5,
       mopping: 5,
@@ -488,7 +488,7 @@ const products: Product[] = [
     caution: 'リンク先はDreame公式店の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00und8o.d8zue646.g00und8o.d8zuf8c1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdreame-shop%2Fx50-ultra%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdreame-shop%2Fi%2F10000154%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dreame-shop/cabinet/biiino/item/main-image/x50ultra_cp2.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dreame-shop/cabinet/thumcheck/x50ultra_cp2.jpg?_ex=128x128',
     attributes: {
       vacuum: 4,
       mopping: 5,
@@ -524,7 +524,7 @@ const products: Product[] = [
     caution: 'リンク先はRoborock公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GY85CQ2N/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ugvbo.d8zue41a.g00ugvbo.d8zuf5e2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Froborockjapandirect%2F6936905906625%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Froborockjapandirect%2Fi%2F10000196%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/roborockjapandirect/cabinet/products/12574614/imgrc0134813006.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/roborockjapandirect/cabinet/products/12574614/imgrc0139776002.jpg?_ex=128x128',
     attributes: {
       vacuum: 5,
       mopping: 5,

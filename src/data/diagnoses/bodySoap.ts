@@ -99,7 +99,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 450mL の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B08DRM8V9J/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qvyfo.d8zue927.g00qvyfo.d8zufab8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsundrug%2F4987241167197%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsundrug%2Fi%2F10068213%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sundrug/cabinet/77/4987241167197.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sundrug/cabinet/77/4987241167197.jpg?_ex=128x128',
     attributes: {
       dryCare: 5,
       sensitiveCare: 4,
@@ -136,7 +136,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 540mL の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GS51F72C/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qvyfo.d8zue927.g00qvyfo.d8zufab8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsundrug%2F4903301378532%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsundrug%2Fi%2F10186867%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sundrug/cabinet/202605_5/4903301378532.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sundrug/cabinet/202605_5/4903301378532.jpg?_ex=128x128',
     attributes: {
       dryCare: 4,
       sensitiveCare: 5,
@@ -173,7 +173,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 540mL の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qxpno.d8zued70.g00qxpno.d8zuf253/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fall-kimuraya-jimbocho%2F2877075013%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fall-kimuraya-jimbocho%2Fi%2F10368806%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/all-kimuraya-jimbocho/cabinet/a07000343/2877075013.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/all-kimuraya-jimbocho/cabinet/a07000343/2877075013.jpg?_ex=128x128',
     attributes: {
       dryCare: 3,
       sensitiveCare: 3,
@@ -210,7 +210,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 510mL の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FGQC9SRS/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ugyno.d8zueb2c.g00ugyno.d8zuf30b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frakutensokuhaimart%2F4901301452979%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frakutensokuhaimart%2Fi%2F10036453%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakutensokuhaimart/cabinet/rakuten24/979/4901301452979.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakutensokuhaimart/cabinet/rakuten24/979/4901301452979.jpg?_ex=128x128',
     attributes: {
       dryCare: 3,
       sensitiveCare: 3,
@@ -247,7 +247,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 350mL の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B079LFC4PZ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qvyfo.d8zue927.g00qvyfo.d8zufab8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsundrug%2F4987241157679%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsundrug%2Fi%2F10124588%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sundrug/cabinet/202406/4987241157679.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/sundrug/cabinet/202406/4987241157679.jpg?_ex=128x128',
     attributes: {
       dryCare: 2,
       sensitiveCare: 2,
@@ -284,7 +284,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 510mL の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FGQ4165F/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ugyno.d8zueb2c.g00ugyno.d8zuf30b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frakutensokuhaimart%2F4901301452986%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frakutensokuhaimart%2Fi%2F10036455%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakutensokuhaimart/cabinet/rakuten24/986/4901301452986.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakutensokuhaimart/cabinet/rakuten24/986/4901301452986.jpg?_ex=128x128',
     attributes: {
       dryCare: 4,
       sensitiveCare: 3,
@@ -321,7 +321,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 440g の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HCMQ847F/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4902111785554%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11757114%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001881/4902111785554_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001881/4902111785554_1.jpg?_ex=128x128',
     attributes: {
       dryCare: 5,
       sensitiveCare: 3,
@@ -358,7 +358,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 530mL の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r452o.d8zue3a0.g00r452o.d8zuf106/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fehac%2F4901417169532%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fehac%2Fi%2F10094172%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ehac/cabinet/gazo54/4901417169532.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ehac/cabinet/gazo54/4901417169532.jpg?_ex=128x128',
     attributes: {
       dryCare: 2,
       sensitiveCare: 3,

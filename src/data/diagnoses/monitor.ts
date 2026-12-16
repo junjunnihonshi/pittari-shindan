@@ -131,7 +131,7 @@ const products: Product[] = [
     caution: 'リンク先はPixio公式店の出品です。ブラックを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0D3KRMVMR/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u8lto.d8zue310.g00u8lto.d8zufbef/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpixiogaming%2Fpx278wave%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpixiogaming%2Fi%2F10000125%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/pixiogaming/cabinet/px278wave/px278wave.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/pixiogaming/cabinet/px278wave/px278wave.jpg?_ex=128x128',
     attributes: {
       office: 3,
       coding: 4,
@@ -186,7 +186,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GYDYX7XM/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4957180186184-44-25529-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14743146%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0060/4957180186184.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0060/4957180186184.jpg?_ex=128x128',
     attributes: {
       office: 3,
       coding: 4,
@@ -242,7 +242,7 @@ const products: Product[] = [
     caution: 'リンク先はBenQ公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DPK9RTC2/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tkdfo.d8zue9ed.g00tkdfo.d8zufde6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbenq-directshop%2Fmonitor-ex271q%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbenq-directshop%2Fi%2F10000465%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/benq-directshop/cabinet/monitor/11524747/imgrc0099440188.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/benq-directshop/cabinet/monitor/11524747/imgrc0099440188.jpg?_ex=128x128',
     attributes: {
       office: 4,
       coding: 4,
@@ -298,7 +298,7 @@ const products: Product[] = [
     caution: 'リンク先はケーズストアの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GR4NR53Y/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tynxo.d8zuee8a.g00tynxo.d8zuf2c1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkzstore%2F2734-000637%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkzstore%2Fi%2F10000294%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kzstore/cabinet/amayahoo/10812595/imgrc0101059835.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kzstore/cabinet/amayahoo/10812595/imgrc0101059835.jpg?_ex=128x128',
     attributes: {
       office: 5,
       coding: 5,
@@ -354,7 +354,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HBP253XZ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4989027032392-44-25529-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14835002%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0093/4989027032392.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0093/4989027032392.jpg?_ex=128x128',
     attributes: {
       office: 5,
       coding: 5,
@@ -410,7 +410,7 @@ const products: Product[] = [
     caution: 'リンク先はBenQ公式店の出品（MA270U-JP）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DJLHMSCB/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tkdfo.d8zue9ed.g00tkdfo.d8zufde6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbenq-directshop%2Fmonitor-ma270u%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbenq-directshop%2Fi%2F10000455%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/benq-directshop/cabinet/monitor/ma270u/imgrc0100438898.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/benq-directshop/cabinet/monitor/ma270u/imgrc0100438898.jpg?_ex=128x128',
     attributes: {
       office: 5,
       coding: 5,
@@ -466,7 +466,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品（シルバー）です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4711081951513%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11428359%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000895/4711081951513_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000895/4711081951513_1.jpg?_ex=128x128',
     attributes: {
       office: 5,
       coding: 5,
@@ -577,7 +577,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FGHXHNLQ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4957180181264-44-25526-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14579495%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0530/4957180181264.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0530/4957180181264.jpg?_ex=128x128',
     attributes: {
       office: 5,
       coding: 5,
@@ -633,7 +633,7 @@ const products: Product[] = [
     caution: 'リンク先はASUS Store 楽天市場店の出品（XG27AQDMES-J）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B09BLF98K2/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubkqo.d8zue58d.g00ubkqo.d8zuf504/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fasus-store%2Fa940xuy%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fasus-store%2Fi%2F10001235%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/asus-store/cabinet/13342873/a940xuy_01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/asus-store/cabinet/13342873/a940xuy_01.jpg?_ex=128x128',
     attributes: {
       office: 2,
       coding: 3,
@@ -744,7 +744,7 @@ const products: Product[] = [
     caution: 'リンク先はASUS公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DVBFRTJG/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubkqo.d8zue58d.g00ubkqo.d8zuf504/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fasus-store%2Fa940w94%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fasus-store%2Fi%2F10001050%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/asus-store/cabinet/12824584/12824681/imgrc0115091370.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/asus-store/cabinet/12824584/12824681/imgrc0115091370.jpg?_ex=128x128',
     attributes: {
       office: 4,
       coding: 5,

@@ -1,19 +1,23 @@
 import { useState } from 'react'
 import { normalizeUrl } from '../config/shops.ts'
+import { rakutenApiImageFetchedAt } from '../data/rakutenApiImages.ts'
 
 /**
- * 楽天市場の商品画像（楽天市場商品検索APIが返す thumbnail.image.rakuten.co.jp の画像）を出すかどうか。
- * 楽天アフィリエイトのガイドライン（https://affiliate.rakuten.co.jp/guideline/rule/）が利用を認めるのはリンク作成ページの画像で、
- * API が返す画像の表示条件は楽天ウェブサービスの規約で確認できなかった（2026-12-16 時点で規約ページが 503）。確認できたら false にする
+ * 楽天の商品画像（thumbnail.image.rakuten.co.jp）は、楽天市場商品検索APIが返したURLそのもの（取得日の記録あり）で、
+ * 取得から3か月以内のものだけを出す（商品の紹介・その商品へのリンクのため）。それ以外の楽天の画像は「画像準備中」にする
  */
-const RAKUTEN_PRODUCT_IMAGES_HIDDEN = true
+const RAKUTEN_IMAGE_MAX_AGE_DAYS = 90
 const isRakutenProductImage = (url: string) => /^https:\/\/thumbnail\.image\.rakuten\.co\.jp\//.test(url)
+function rakutenImageUsable(url: string): boolean {
+  const fetchedAt = rakutenApiImageFetchedAt[url]
+  return !!fetchedAt && Date.now() - Date.parse(`${fetchedAt}T00:00:00+09:00`) <= RAKUTEN_IMAGE_MAX_AGE_DAYS * 86400000
+}
 
 export function ProductImage({ src, alt, icon }: { src?: string; alt: string; icon: string }) {
   const [failed, setFailed] = useState(false)
   const url = src?.startsWith('/') ? src : normalizeUrl(src)
-  // 楽天の商品画像は、利用許可を公式の規約で確認できるまで出さない（画像準備中の表示にする）
-  const allowed = url !== undefined && !(RAKUTEN_PRODUCT_IMAGES_HIDDEN && isRakutenProductImage(url))
+  // API の返却値そのままか（src は正規化前の値で照合）、取得から3か月以内か
+  const allowed = url !== undefined && (!isRakutenProductImage(url) || (src !== undefined && rakutenImageUsable(src)))
   if (url && allowed && !failed) {
     return (
       <img

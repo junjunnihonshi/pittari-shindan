@@ -119,7 +119,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 460mL の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CGJ5KQG8/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r0nuo.d8zuefb7.g00r0nuo.d8zufd76/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffujiyaku%2F4582521686056%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ffujiyaku%2Fi%2F10029603%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/fujiyaku/cabinet/item26/4582521686056.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/fujiyaku/cabinet/item26/4582521686056.jpg?_ex=128x128',
     attributes: {
       scalpDry: 3,
       scalpOily: 2,
@@ -152,7 +152,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 440mL の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rqt1o.d8zued1b.g00rqt1o.d8zuf507/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnishimura-ejoy%2Fp000026595%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnishimura-ejoy%2Fi%2F10155454%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nishimura-ejoy/cabinet/item_p38/4582521687732.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nishimura-ejoy/cabinet/item_p38/4582521687732.jpg?_ex=128x128',
     attributes: {
       scalpDry: 3,
       scalpOily: 2,
@@ -185,7 +185,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 440mL の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r452o.d8zue3a0.g00r452o.d8zuf106/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fehac%2F4589546892226%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fehac%2Fi%2F10206993%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ehac/cabinet/gazo87/4589546892226.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/ehac/cabinet/gazo87/4589546892226.jpg?_ex=128x128',
     attributes: {
       scalpDry: 3,
       scalpOily: 2,
@@ -218,7 +218,7 @@ const products: Product[] = [
     caution: 'リンク先はポンプ本体 450mL の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ufauo.d8zue506.g00ufauo.d8zuf661/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24-cosmetics%2F4901417724311%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frakuten24-cosmetics%2Fi%2F10056055%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24-cosmetics/cabinet/311/4901417724311.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24-cosmetics/cabinet/311/4901417724311.jpg?_ex=128x128',
     attributes: {
       scalpDry: 3,
       scalpOily: 2,
@@ -251,7 +251,7 @@ const products: Product[] = [
     caution: 'リンク先はポンプ本体 400mL の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DSFQNXR9/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ufauo.d8zue506.g00ufauo.d8zuf661/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24-cosmetics%2F4901301446183%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frakuten24-cosmetics%2Fi%2F10046299%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24-cosmetics/cabinet/183/4901301446183.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24-cosmetics/cabinet/183/4901301446183.jpg?_ex=128x128',
     attributes: {
       scalpDry: 3,
       scalpOily: 3,
@@ -284,7 +284,7 @@ const products: Product[] = [
     caution: 'リンク先は本体 350mL の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B06W57VV2R/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r136o.d8zueaca.g00r136o.d8zuf544/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2Fe494651h%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frakuten24%2Fi%2F10595547%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24/cabinet/013/4582469493013.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24/cabinet/013/4582469493013.jpg?_ex=128x128',
     attributes: {
       scalpDry: 2,
       scalpOily: 5,
@@ -317,7 +317,7 @@ const products: Product[] = [
     caution: 'リンク先は柑橘系の香り（オリジナル）400mL の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B07ZB81Q8J/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00up2to.d8zue1be.g00up2to.d8zuff04/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcosme21%2Fharu2280%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcosme21%2Fi%2F10005228%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/cosme21/cabinet/g/haru2280_001.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/cosme21/cabinet/g/haru2280_001.jpg?_ex=128x128',
     attributes: {
       scalpDry: 4,
       scalpOily: 3,

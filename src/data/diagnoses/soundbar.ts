@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CYGWF7TK/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F0747192143404-35-51313-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14273512%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0354/0747192143404.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0354/0747192143404.jpg?_ex=128x128',
     attributes: {
       dialogue: 4,
       immersion: 4,
@@ -61,7 +61,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CB7YN6YS/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4957812694223-35-51313-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14771967%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0067/4957812694223.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0067/4957812694223.jpg?_ex=128x128',
     attributes: {
       dialogue: 5,
       immersion: 4,
@@ -102,7 +102,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FW4MB2XX/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4968929227365-35-51313-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14668151%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0020/4968929227365.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0020/4968929227365.jpg?_ex=128x128',
     attributes: {
       dialogue: 5,
       immersion: 4,
@@ -181,7 +181,7 @@ const products: Product[] = [
     caution: 'リンク先はウインクデジタルの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CB7TSN6V/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00s0bro.d8zuee6a.g00s0bro.d8zufd9e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fwinkstore%2F256246%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fwinkstore%2Fi%2F10035920%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/winkstore/cabinet/256000/imgrc0118848370.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/winkstore/cabinet/256000/imgrc0118848370.jpg?_ex=128x128',
     attributes: {
       dialogue: 5,
       immersion: 4,
@@ -222,7 +222,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HF52WXLG/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4969929262080%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11755804%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001880/4969929262080_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001880/4969929262080_1.jpg?_ex=128x128',
     attributes: {
       dialogue: 5,
       immersion: 2,
@@ -262,7 +262,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4548736174542%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11714684%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001741/4548736174542_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001741/4548736174542_1.jpg?_ex=128x128',
     attributes: {
       dialogue: 5,
       immersion: 4,
@@ -303,7 +303,7 @@ const products: Product[] = [
     caution: 'リンク先はJBL・AKG公式ストアの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FBRDCH3B/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tzaoo.d8zue94f.g00tzaoo.d8zufb94/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjblstore%2Fbar-300-mk2%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjblstore%2Fi%2F10000214%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jblstore/cabinet/08084253/bar-300-mk2/bar-300mk2.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jblstore/cabinet/08084253/bar-300-mk2/bar-300mk2.jpg?_ex=128x128',
     attributes: {
       dialogue: 5,
       immersion: 5,
@@ -342,7 +342,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天ビックの出品（ホワイト）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B09GWC9NDK/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F8717755778147%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F13721716%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/6952/00000009978171_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/6952/00000009978171_a01.jpg?_ex=128x128',
     attributes: {
       dialogue: 5,
       immersion: 5,
@@ -382,7 +382,7 @@ const products: Product[] = [
     caution: 'リンク先はウインクデジタルの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F6BW37BB/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00s0bro.d8zuee6a.g00s0bro.d8zufd9e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fwinkstore%2F267971%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fwinkstore%2Fi%2F10039923%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/winkstore/cabinet/268000/267971.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/winkstore/cabinet/268000/267971.jpg?_ex=128x128',
     attributes: {
       dialogue: 5,
       immersion: 5,
@@ -422,7 +422,7 @@ const products: Product[] = [
     caution: 'リンク先はヤマダ電機の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DHS5VY3M/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3jpo.d8zuedce.g00t3jpo.d8zufb63/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamada-denki%2F1593646019%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamada-denki%2Fi%2F10633847%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000400/1593646019.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000400/1593646019.jpg?_ex=128x128',
     attributes: {
       dialogue: 5,
       immersion: 5,
@@ -462,7 +462,7 @@ const products: Product[] = [
     caution: 'リンク先はJBL・AKG公式ストアの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FBRDQCWC/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tzaoo.d8zue94f.g00tzaoo.d8zufb94/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjblstore%2Fbar-500-mk2%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjblstore%2Fi%2F10000215%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jblstore/cabinet/08084253/bar-500-mk2/bar-500-mk2_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jblstore/cabinet/08084253/bar-500-mk2/bar-500-mk2_1.jpg?_ex=128x128',
     attributes: {
       dialogue: 5,
       immersion: 5,
@@ -501,7 +501,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GVRS12C3/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4548736174054-35-51313-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14788143%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0075/4548736174054.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0075/4548736174054.jpg?_ex=128x128',
     attributes: {
       dialogue: 5,
       immersion: 5,
@@ -542,7 +542,7 @@ const products: Product[] = [
     caution: 'リンク先はJBL・AKG公式ストアの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FRRMQ6HY/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tzaoo.d8zue94f.g00tzaoo.d8zufb94/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjblstore%2Fbar-800-mk2%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjblstore%2Fi%2F10000233%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jblstore/cabinet/event/2610m_thumb/th_bar800mk2_2610m.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jblstore/cabinet/event/2612dk_thumb/th_bar800mk2_2612dk.jpg?_ex=128x128',
     attributes: {
       dialogue: 5,
       immersion: 5,

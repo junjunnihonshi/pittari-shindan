@@ -25,7 +25,7 @@ const products: Product[] = [
     caution: 'グレー（ZFD-Y500(H)）の出品です。エアマットの対応サイズは約80×180cmで、ダブルサイズへの対応は公式情報で確認できていません。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B01N8QB3B8/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tlfdo.d8zuefb3.g00tlfdo.d8zufad3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamazenkaden%2F17627%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamazenkaden%2Fi%2F10001855%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/001/main-17627.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/001/main-17627.jpg?_ex=128x128',
     attributes: {
       W: 2,
       D: 3,
@@ -70,7 +70,7 @@ const products: Product[] = [
     caution: 'ホワイト（FK-EC2-W）の単品出品です。取り扱い店舗が少ないため、購入前に価格と在庫をご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F5HF24SX/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uq9uo.d8zue6c0.g00uq9uo.d8zuf0e0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Factonlineshop%2Facton266a36706729%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Factonlineshop%2Fi%2F10026223%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/actonlineshop/cabinet/onesell028/acton266a36706729_0.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/actonlineshop/cabinet/onesell028/acton266a36706729_0.jpg?_ex=128x128',
     attributes: {
       W: 3,
       D: 3,
@@ -115,7 +115,7 @@ const products: Product[] = [
     caution: 'カラーは購入時に選択します（ホワイトはJSK-S10-W）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DR8FPHCW/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00su2mo.d8zue2de.g00su2mo.d8zuf37b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fu-denki%2F288494%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fu-denki%2Fi%2F10035837%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/u-denki/cabinet/tenposupport07/207021_ins.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/u-denki/cabinet/tenposupport07/207021_ins.jpg?_ex=128x128',
     attributes: {
       W: 4,
       D: 4,
@@ -160,7 +160,7 @@ const products: Product[] = [
     caution: 'メーカー公式店の出品で、カラーは購入時に選択します（ホワイトはJSK-W10-W）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0G34MKLL8/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3zto.d8zuee14.g00t3zto.d8zuf2f4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Firisplaza-r%2F211203%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Firisplaza-r%2Fi%2F10172519%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/11073544/12632916/211203_01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/11073544/12632916/imgrc0113150844.jpg?_ex=128x128',
     attributes: {
       W: 4,
       D: 4,
@@ -205,7 +205,7 @@ const products: Product[] = [
     caution: 'ホワイト（BSK-210-W）の出品です。最速約2分はターボ設定のあたためモードでシングルふとんにノズル2本を入れた場合のメーカー条件です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3jpo.d8zuedce.g00t3jpo.d8zufb63/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamada-denki%2F4475226019%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamada-denki%2Fi%2F10675806%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000498/4475226019.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000498/4475226019.jpg?_ex=128x128',
     attributes: {
       W: 5,
       D: 5,
@@ -250,7 +250,7 @@ const products: Product[] = [
     caution: 'ブルーグレー（HFK-CV1B-AH）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BRR85YQ2/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4526044017379%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F13887047%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/7350/00000010695919_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/7350/00000010695919_a01.jpg?_ex=128x128',
     attributes: {
       W: 3,
       D: 3,
@@ -295,7 +295,7 @@ const products: Product[] = [
     caution: 'アイボリー（HFK-VS6000-C）の出品です。デオドラント剤や衣類乾燥カバーを使う機能は、別売品が必要な場合があります。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CLXVXXPB/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00s0bro.d8zuee6a.g00s0bro.d8zufd9e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fwinkstore%2F258423%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fwinkstore%2Fi%2F10036626%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/winkstore/cabinet/258500/258423.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/winkstore/cabinet/258500/258423.jpg?_ex=128x128',
     attributes: {
       W: 4,
       D: 5,
@@ -340,7 +340,7 @@ const products: Product[] = [
     caution: 'グレー（RF-UA10-HA）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CD3LG6NN/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4974305224415-21-51982-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14017933%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0094/4974305224415.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0094/4974305224415.jpg?_ex=128x128',
     attributes: {
       W: 3,
       D: 3,
@@ -385,7 +385,7 @@ const products: Product[] = [
     caution: 'ホワイト（RF-FB20-WA）の出品です。約35分は標準(冬)コース・シングルの場合のメーカー条件です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CD3KPHLQ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3jpo.d8zuedce.g00t3jpo.d8zufb63/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamada-denki%2F4474411010%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamada-denki%2Fi%2F10598386%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000330/4474411010.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000330/4474411010.jpg?_ex=128x128',
     attributes: {
       W: 5,
       D: 5,
@@ -430,7 +430,7 @@ const products: Product[] = [
     caution: 'ホワイト系（UD-DF1-W）の出品です。消臭効果は使用環境やニオイの種類によって異なります。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B08L5RHRCW/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qn68o.d8zuee0f.g00qn68o.d8zuf9b5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-price%2F2980000208645%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fa-price%2Fi%2F10849818%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/pics/194/2-4974019167565.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/mailmaga/08814302/2980000208645_2.jpg?_ex=128x128',
     attributes: {
       W: 3,
       D: 3,
@@ -475,7 +475,7 @@ const products: Product[] = [
     caution: 'メーカー公式店の出品で、カラーは購入時に選択します（アイボリーはBOE047-IV）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B07HQFGZGK/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tf8to.d8zue0a0.g00tf8to.d8zufb8f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbruno-official%2F7760509%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbruno-official%2Fi%2F10000108%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bruno-official/cabinet/item/2026_1/7760509_page1_02.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bruno-official/cabinet/item/2026_1/7760509_main1.jpg?_ex=128x128',
     attributes: {
       W: 3,
       D: 3,
@@ -563,7 +563,7 @@ const products: Product[] = [
     caution: 'ウォームグレー（FEN-L01-WG）の出品です。海外で使う場合は、渡航先のプラグ形状や周波数などもご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F3CFZWPP/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4562337507714%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15151696%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/12887/00000014139571_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/12887/00000014139571_a01.jpg?_ex=128x128',
     attributes: {
       W: 3,
       D: 3,
@@ -607,7 +607,7 @@ const products: Product[] = [
     caution: 'ダークグレー（FEN-003-DG）の出品です。海外で使う場合は、渡航先のプラグ形状や周波数などもご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FXLJQ121/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4562337507820%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15295736%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/14686/00000014553033_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/14686/00000014553033_a01.jpg?_ex=128x128',
     attributes: {
       W: 3,
       D: 4,
@@ -650,7 +650,7 @@ const products: Product[] = [
     caution: 'ストーンブラック（FEN-P01-SB）の出品です。国内AC100V専用です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DLJMHF1G/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4562337507615%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15044330%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/11399/00000013787732_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/11399/00000013787732_a01.jpg?_ex=128x128',
     attributes: {
       W: 5,
       D: 5,

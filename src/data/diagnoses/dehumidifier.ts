@@ -62,7 +62,7 @@ const products: Product[] = [
     caution: 'リンク先はIJD-I50-WHの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ucs7o.d8zue8b0.g00ucs7o.d8zuf8f0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fvivahome%2F60021136%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fvivahome%2Fi%2F10039118%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/vivahome/cabinet/02431_080711/4967576473323_x001.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/vivahome/cabinet/02431_080711/4967576473323_x001.jpg?_ex=128x128',
     attributes: {
       dehumidPower: 2,
       dryingSpeed: 4,
@@ -99,7 +99,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト系（CV-U60-W）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r9svo.d8zue4d3.g00r9svo.d8zuf0f9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fedion%2F4550556196802%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fedion%2Fi%2F10895566%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_345/4550556196802_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_345/4550556196802_1.jpg?_ex=128x128',
     attributes: {
       dehumidPower: 2,
       dryingSpeed: 4,
@@ -136,7 +136,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト系（CV-U71-W）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q4jmo.d8zue02d.g00q4jmo.d8zuf7a0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkaden-sakura%2F4550556189699%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkaden-sakura%2Fi%2F10193969%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kaden-sakura/cabinet/gazou82/cv-u71-w.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kaden-sakura/cabinet/gazou82/cv-u71-w.jpg?_ex=128x128',
     attributes: {
       dehumidPower: 3,
       dryingSpeed: 2,
@@ -173,7 +173,7 @@ const products: Product[] = [
     caution: 'リンク先はエレガントブルー（CD-H1026(AE)）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00po0ao.d8zuef8e.g00po0ao.d8zuf985/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdejikura%2F4906128578239%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdejikura%2Fi%2F10102909%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dejikura/cabinet/ir034/4906128578239_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/dejikura/cabinet/ir034/4906128578239_1.jpg?_ex=128x128',
     attributes: {
       dehumidPower: 4,
       dryingSpeed: 4,
@@ -210,7 +210,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト（MJ-M120ZX-W）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pjgho.d8zuef1c.g00pjgho.d8zuf387/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmasanios%2Fmitsubishi-mj-m120zx-w%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmasanios%2Fi%2F10182935%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/masanios/cabinet/13360968/imgrc0137910017.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/masanios/cabinet/13360968/imgrc0137910017.jpg?_ex=128x128',
     attributes: {
       dehumidPower: 4,
       dryingSpeed: 5,
@@ -247,7 +247,7 @@ const products: Product[] = [
     caution: 'リンク先はパナソニック公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GSFV4W94/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubhyo.d8zue3ff.g00ubhyo.d8zuf4bd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpanasonic-store%2Ff-yex90d-w%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpanasonic-store%2Fi%2F10001944%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/12923490/f-yex90d_main02.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/12923490/f-yex90d_main02.jpg?_ex=128x128',
     attributes: {
       dehumidPower: 3,
       dryingSpeed: 3,
@@ -284,7 +284,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト（MJ-P180ZX-W）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pjgho.d8zuef1c.g00pjgho.d8zuf387/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmasanios%2Fmitsubishi-mj-p180zx-w%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmasanios%2Fi%2F10182936%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/masanios/cabinet/13360968/imgrc0137910096.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/masanios/cabinet/13360968/imgrc0137910096.jpg?_ex=128x128',
     attributes: {
       dehumidPower: 5,
       dryingSpeed: 4,

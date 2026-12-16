@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はパナソニック公式店の出品です。ブラック（NP-TMLK1-K）を選んで購入してください。 購入前に実際の設置寸法を確認してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GGMKKGPV/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubhyo.d8zue3ff.g00ubhyo.d8zuf4bd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpanasonic-store%2Fnp-tml1-w%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpanasonic-store%2Fi%2F10000735%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/thumb/np-tml1_main03_02.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/itemimg02/pc3/np-tml1_rank_y.jpg?_ex=128x128',
     attributes: {
       capacity: 1,
       washingPower: 4,
@@ -69,7 +69,7 @@ const products: Product[] = [
     caution: 'リンク先はサンコー公式店の出品です。カラーを選び、「なし（本体のみ）」を選んで購入してください。 購入前に実際の設置寸法を確認してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FMWRLH8L/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q2n4o.d8zue543.g00q2n4o.d8zufea9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fthanko%2F000000004715%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fthanko%2Fi%2F10005443%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/thanko/cabinet/other22/tdws25s-rakuten.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/thanko/cabinet/other22/tdws25s-rakuten.jpg?_ex=128x128',
     attributes: {
       capacity: 2,
       washingPower: 4,
@@ -118,7 +118,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト（DWS-33B-W）の出品です。 購入前に実際の設置寸法を確認してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FL6XDK6F/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4904530138362%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11684586%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001474/4904530138362_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001474/4904530138362_1.jpg?_ex=128x128',
     attributes: {
       capacity: 3,
       washingPower: 4,
@@ -167,7 +167,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト（SS-MU251）の出品です。 購入前に実際の設置寸法を確認してください。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4589919820207%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11109543%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000350/4589919820207_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000350/4589919820207_1.jpg?_ex=128x128',
     attributes: {
       capacity: 3,
       washingPower: 5,
@@ -216,7 +216,7 @@ const products: Product[] = [
     caution: 'リンク先はパナソニック公式店の出品です。 購入前に実際の設置寸法を確認してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HD6M4R2D/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubhyo.d8zue3ff.g00ubhyo.d8zuf4bd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpanasonic-store%2Fnp-tsp2-w%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpanasonic-store%2Fi%2F10002100%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/12923490/np-tsp2_th005.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/12923490/np-tsp2_th005.jpg?_ex=128x128',
     attributes: {
       capacity: 4,
       washingPower: 5,
@@ -265,7 +265,7 @@ const products: Product[] = [
     caution: 'リンク先はパナソニック公式店の出品で、カラーを選んで購入します。分岐水栓は付属しません。 購入前に実際の設置寸法を確認してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FN7DKDLH/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubhyo.d8zue3ff.g00ubhyo.d8zuf4bd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpanasonic-store%2Fnp-tsk2-c%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpanasonic-store%2Fi%2F10001736%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/thumb/np-tsk2_main01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/thumb/np-tsk2_main01.jpg?_ex=128x128',
     attributes: {
       capacity: 4,
       washingPower: 5,
@@ -314,7 +314,7 @@ const products: Product[] = [
     caution: 'リンク先はサンコー公式店の出品です。 購入前に実際の設置寸法を確認してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DJLRFRSC/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q2n4o.d8zue543.g00q2n4o.d8zufea9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fthanko%2F000000004557%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fthanko%2Fi%2F10005331%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/thanko/cabinet/other21/tkdwwdhwh-rakuten.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/thanko/cabinet/other21/tkdwwdhwh-rakuten.jpg?_ex=128x128',
     attributes: {
       capacity: 4,
       washingPower: 4,
@@ -412,7 +412,7 @@ const products: Product[] = [
     caution: 'リンク先はパナソニック公式店の出品で、カラーを選んで購入します。分岐水栓は付属しません。 購入前に実際の設置寸法を確認してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0D6MW69KR/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubhyo.d8zue3ff.g00ubhyo.d8zuf4bd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpanasonic-store%2Fnp-th5-s%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpanasonic-store%2Fi%2F10001239%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/12923490/np-th5_main01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/12923490/np-th5_main01.jpg?_ex=128x128',
     attributes: {
       capacity: 5,
       washingPower: 5,
@@ -461,7 +461,7 @@ const products: Product[] = [
     caution: 'リンク先はパナソニック公式店の出品で、カラーを選んで購入します。分岐水栓は付属しません。 購入前に実際の設置寸法を確認してください。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ubhyo.d8zue3ff.g00ubhyo.d8zuf4bd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpanasonic-store%2Fnp-tz500-w%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpanasonic-store%2Fi%2F10001238%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/thumb/np-tz500_000.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/panasonic-store/cabinet/banner/thumb/np-tz500_000.jpg?_ex=128x128',
     attributes: {
       capacity: 5,
       washingPower: 5,

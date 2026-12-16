@@ -222,7 +222,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4711387372982%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15078022%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/11490/00000013896629_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/11490/00000013896629_a01.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 2,
@@ -286,7 +286,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DVBN5K2S/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pztmo.d8zue03b.g00pztmo.d8zuf3af/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fetre%2F1284463%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fetre%2Fi%2F10052271%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/etre/cabinet/itemimage33/1284463.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/etre/cabinet/itemimage33/1284463.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 5,
@@ -350,7 +350,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qpdqo.d8zue3bf.g00qpdqo.d8zuf617/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fp-tano%2F087-6089%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fp-tano%2Fi%2F10676307%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/p-tano/cabinet/shohin000_10/087-6089.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/p-tano/cabinet/shohin000_10/087-6089.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 4,
@@ -615,7 +615,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FGXRLZJV/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4589511169797%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15183948%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/13475/00000014239945_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/13475/00000014239945_a01.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 4,
@@ -746,7 +746,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FGXP5RGH/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u7aoo.d8zue8e9.g00u7aoo.d8zuffa2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjapannext%2F4589511170458%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjapannext%2Fi%2F10000571%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/japannext/cabinet/08935491/4589511170458/4589511170458_2.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/japannext/cabinet/08935491/4589511170458/new_4589511170458.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 4,
@@ -880,7 +880,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0G5XGJH5R/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u4q3o.d8zue449.g00u4q3o.d8zuf0b7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fvaio-store%2F10002036%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fvaio-store%2Fi%2F10000126%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/vaio-store/cabinet/item/moses/10001732_thumba.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/vaio-store/cabinet/item/moses/10001732_thumba.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 5,
@@ -944,7 +944,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H6X1MQZ5/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00s0zzo.d8zueb1a.g00s0zzo.d8zuf5e2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Facer-direct%2Fpe140wsmiuux%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Facer-direct%2Fi%2F10001712%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/acer-direct/cabinet/hb/thum/4515777643771_01sa.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/acer-direct/cabinet/hb/thum/4515777643771_01sa.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       portability: 4,

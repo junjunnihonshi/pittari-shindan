@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HJCDKWM2/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4981254077016-44-74734-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14840866%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0096/4981254077016.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0096/4981254077016.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 2,
       coverage: 3,
@@ -102,7 +102,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（WSR3600BE4P-BK・ブラック）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FYNGQP53/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4981254072752-44-35101-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14527816%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0496/4981254072752.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0496/4981254072752.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 3,
       coverage: 4,
@@ -143,7 +143,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4957180163468%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11513527%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001192/4957180163468_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001192/4957180163468_1.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 3,
       coverage: 4,
@@ -184,7 +184,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F3CBPVX2/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4549550346238-44-35101-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14529757%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0496/4549550346238.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0496/4549550346238.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 4,
       coverage: 4,
@@ -225,7 +225,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F8885020624823-44-35101-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14599207%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0002/8885020624823.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0002/8885020624823.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 4,
       coverage: 4,
@@ -266,7 +266,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（WSR6500BE6P-BK・ブラック）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FYNFNBD4/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4981254072868-44-35101-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14645142%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0003/4981254072868.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0003/4981254072868.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 4,
       coverage: 5,
@@ -307,7 +307,7 @@ const products: Product[] = [
     caution: 'リンク先はNEC公式店（Shop@Aterm）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FCFF6SFP/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u77ao.d8zueb20.g00u77ao.d8zuf833/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnec-aterm%2F4550559358030_1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnec-aterm%2Fi%2F10000081%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nec-aterm/cabinet/11546649/7200d8be_700_700.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nec-aterm/cabinet/11546649/7200d8be_700_700.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 4,
       coverage: 5,
@@ -348,7 +348,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DXZ4Y79T/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4981254070659%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11551087%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001275/4981254070659_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001275/4981254070659_1.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 4,
       coverage: 5,
@@ -389,7 +389,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F0197105650411%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11552479%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001276/0197105650411_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001276/0197105650411_1.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 4,
       coverage: 5,
@@ -430,7 +430,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4957180186764-44-74732-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14886521%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0096/4957180186764.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0096/4957180186764.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 4,
       coverage: 5,
@@ -471,7 +471,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CSKCFZF3/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4981254070505-44-35101-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14112855%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0167/4981254070505.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0167/4981254070505.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 5,
       coverage: 5,
@@ -512,7 +512,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F1MLZZ5F/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F0199291439955-44-35101-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14811124%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0090/0199291439955.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0090/0199291439955.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 5,
       coverage: 5,
@@ -594,7 +594,7 @@ const products: Product[] = [
     caution: 'リンク先はNEC公式店（Shop@Aterm）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u77ao.d8zueb20.g00u77ao.d8zuf833/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnec-aterm%2F4991515300340_1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnec-aterm%2Fi%2F10000085%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nec-aterm/cabinet/12654304/19000t12be_700_700.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/nec-aterm/cabinet/12654304/19000t12be_700_700.jpg?_ex=128x128',
     attributes: {
       wirelessSpeed: 5,
       coverage: 5,

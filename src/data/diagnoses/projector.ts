@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はXGIMI公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DBQHT5M8/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tqo9o.d8zueb39.g00tqo9o.d8zufd03/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fxgimi-store%2Felfinflippro%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fxgimi-store%2Fi%2F10000066%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/xgimi-store/cabinet/10953583/13954692/imgrc0109030103.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/xgimi-store/cabinet/13536606/imgrc0102279776.jpg?_ex=128x128',
     attributes: {
       pictureQuality: 3,
       brightRoom: 2,
@@ -61,7 +61,7 @@ const products: Product[] = [
     caution: 'リンク先はAnker公式店の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fd2425%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10001757%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/d/d2425_normal.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/d/d2425n11_normal.jpg?_ex=128x128',
     attributes: {
       pictureQuality: 3,
       brightRoom: 1,
@@ -103,7 +103,7 @@ const products: Product[] = [
     caution: 'リンク先はAladdin X公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FYDLJBC4/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t6q8o.d8zue3c6.g00t6q8o.d8zuf0a1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpopinaladdin%2Fpoca%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpopinaladdin%2Fi%2F10001794%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/popinaladdin/cabinet/campaign/261001/thumb1_poca.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/popinaladdin/cabinet/thumb_normal/poca.jpg?_ex=128x128',
     attributes: {
       pictureQuality: 3,
       brightRoom: 2,
@@ -145,7 +145,7 @@ const products: Product[] = [
     caution: 'リンク先はAladdin X公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FYDXN2WC/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t6q8o.d8zue3c6.g00t6q8o.d8zuf0a1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpopinaladdin%2Fpocalaser%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpopinaladdin%2Fi%2F10001795%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/popinaladdin/cabinet/campaign/261001/thumb1_pocalaser.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/popinaladdin/cabinet/thumb_normal/pocalaser.jpg?_ex=128x128',
     attributes: {
       pictureQuality: 4,
       brightRoom: 2,
@@ -187,7 +187,7 @@ const products: Product[] = [
     caution: 'リンク先はBenQ公式店の出品です。在庫のあるカラーを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DJLVKKBC/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tkdfo.d8zue9ed.g00tkdfo.d8zufde6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbenq-directshop%2Fprojector-gv50%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbenq-directshop%2Fi%2F10000460%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/benq-directshop/cabinet/projector/gv50/gv50-main-new.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/benq-directshop/cabinet/projector/gv50/gv50-main-new.jpg?_ex=128x128',
     attributes: {
       pictureQuality: 4,
       brightRoom: 3,
@@ -230,7 +230,7 @@ const products: Product[] = [
     caution: 'リンク先はAladdin X公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GX5J97YV/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t6q8o.d8zue3c6.g00t6q8o.d8zuf0a1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpopinaladdin%2Fx3%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpopinaladdin%2Fi%2F10001801%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/popinaladdin/cabinet/campaign/261001/thumb1_ax3.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/popinaladdin/cabinet/thumb_normal/ax3.jpg?_ex=128x128',
     attributes: {
       pictureQuality: 3,
       brightRoom: 3,
@@ -270,7 +270,7 @@ const products: Product[] = [
     caution: 'リンク先はBenQ公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DT7X3FKD/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tkdfo.d8zue9ed.g00tkdfo.d8zufde6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbenq-directshop%2Fprojector-gp520%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbenq-directshop%2Fi%2F10000472%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/benq-directshop/cabinet/projector/11722723/imgrc0099063284.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/benq-directshop/cabinet/projector/11722723/imgrc0099063284.jpg?_ex=128x128',
     attributes: {
       pictureQuality: 5,
       brightRoom: 5,
@@ -310,7 +310,7 @@ const products: Product[] = [
     caution: 'リンク先はBenQ公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FS1HHJBN/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tkdfo.d8zue9ed.g00tkdfo.d8zufde6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbenq-directshop%2Fprojector-tk705sti%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbenq-directshop%2Fi%2F10000507%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/benq-directshop/cabinet/projector/12542175/12545003/imgrc0104842086.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/benq-directshop/cabinet/projector/12542175/12545003/imgrc0104842086.jpg?_ex=128x128',
     attributes: {
       pictureQuality: 5,
       brightRoom: 5,
@@ -350,7 +350,7 @@ const products: Product[] = [
     caution: 'リンク先はAladdin X公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GZP6Z1M9/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t6q8o.d8zue3c6.g00t6q8o.d8zuf0a1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpopinaladdin%2Fx3laser4k%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpopinaladdin%2Fi%2F10001820%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/popinaladdin/cabinet/campaign/261001/thumb1_ax3l4k.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/popinaladdin/cabinet/thumb_normal/ax3l4k_3.jpg?_ex=128x128',
     attributes: {
       pictureQuality: 5,
       brightRoom: 4,
@@ -391,7 +391,7 @@ const products: Product[] = [
     caution: 'リンク先はAnker公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CJDV9F4K/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rr09o.d8zue50e.g00rr09o.d8zuf491/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fd2325%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fanker%2Fi%2F10001756%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/d/d2325_normal.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/anker/cabinet/tmb/d/d2325_normal.jpg?_ex=128x128',
     attributes: {
       pictureQuality: 3,
       brightRoom: 2,
@@ -437,7 +437,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F6935670509307%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11669012%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001607/6935670509307_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001607/6935670509307_1.jpg?_ex=128x128',
     attributes: {
       pictureQuality: 5,
       brightRoom: 5,

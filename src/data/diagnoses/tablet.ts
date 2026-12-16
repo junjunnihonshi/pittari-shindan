@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はXiaomi公式店の出品です。6GB+128GBを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FNN1B3DK/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u4hyo.d8zued8c.g00u4hyo.d8zuf50c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fxiaomiofficial%2Fm00061%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fxiaomiofficial%2Fi%2F10000128%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/xiaomiofficial/cabinet/12176988/12176992/14.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/xiaomiofficial/cabinet/14030730/14053311/14289529/m00061-main.jpg?_ex=128x128',
     attributes: {
       performance: 3,
       displayQuality: 4,
@@ -65,7 +65,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（5Gモデル）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FXWXZ323/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4986773256164-41-46638-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14708513%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0046/4986773256164.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0046/4986773256164.jpg?_ex=128x128',
     attributes: {
       performance: 3,
       displayQuality: 3,
@@ -110,7 +110,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4573640713594-41-46637-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14933274%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0117/4573640713594.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0117/4573640713594.jpg?_ex=128x128',
     attributes: {
       performance: 3,
       displayQuality: 4,
@@ -154,7 +154,7 @@ const products: Product[] = [
     caution: 'リンク先はLenovo公式店の出品です。128GBを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0G12RQ76X/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qzxso.d8zue415.g00qzxso.d8zufb8c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flenovopc%2Fzag70411jp%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flenovopc%2Fi%2F10006900%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_gold/lenovopc/images/thumbnail-1/default/zag70411jp.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_gold/lenovopc/images/thumbnail-1/default/zag70411jp.jpg?_ex=128x128',
     attributes: {
       performance: 3,
       displayQuality: 4,
@@ -334,7 +334,7 @@ const products: Product[] = [
     caution: 'リンク先はXiaomi公式店の出品です。8GB+128GBを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FY52TWPQ/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u4hyo.d8zued8c.g00u4hyo.d8zuf50c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fxiaomiofficial%2Fm72100%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fxiaomiofficial%2Fi%2F10000648%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/xiaomiofficial/cabinet/12845735/12849613/12849623/123.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/xiaomiofficial/cabinet/14382936/toutuyouhua12.jpg?_ex=128x128',
     attributes: {
       performance: 5,
       displayQuality: 5,
@@ -381,7 +381,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HK2YWSSH/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4573640686089%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11702411%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001679/4573640686089_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001679/4573640686089_1.jpg?_ex=128x128',
     attributes: {
       performance: 5,
       displayQuality: 5,
@@ -426,7 +426,7 @@ const products: Product[] = [
     caution: 'リンク先はLenovo公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DTK3Y6WG/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qzxso.d8zue415.g00qzxso.d8zufb8c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flenovopc%2Fzaeg0149jp%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flenovopc%2Fi%2F10006674%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_gold/lenovopc/images/thumbnail-1/default/zaeg0149jp.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_gold/lenovopc/images/thumbnail-1/default/zaeg0149jp.jpg?_ex=128x128',
     attributes: {
       performance: 5,
       displayQuality: 5,
@@ -563,7 +563,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品（128GB）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FND6XYSL/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4986773255433%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11658666%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001521/4986773255433_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001521/4986773255433_1.jpg?_ex=128x128',
     attributes: {
       performance: 5,
       displayQuality: 5,

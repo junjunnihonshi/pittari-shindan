@@ -120,7 +120,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（標準設置料込み）です。色はマットホワイト・右開きです。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4573637019395-21-373-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14927886%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0116/4573637019395.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0116/4573637019395.jpg?_ex=128x128',
     attributes: {
       capacity: 2,
       freezer: 3,
@@ -170,7 +170,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（標準設置料込み）です。色はマットホワイト・右開きです。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4550719035603-21-373-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14782336%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0073/4550719035603.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0073/4550719035603.jpg?_ex=128x128',
     attributes: {
       capacity: 2,
       freezer: 3,
@@ -220,7 +220,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（標準設置料込み）です。色はグラファイトシルバー・右開きです。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HGCN5GHK/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4549873229195-21-45217-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14928068%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0116/4549873229195.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0116/4549873229195.jpg?_ex=128x128',
     attributes: {
       capacity: 3,
       freezer: 3,
@@ -270,7 +270,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（標準設置料込み）です。色はマットホワイト・右開きです。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4573637019296-21-45217-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14927717%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0116/4573637019296.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0116/4573637019296.jpg?_ex=128x128',
     attributes: {
       capacity: 3,
       freezer: 3,
@@ -320,7 +320,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（標準設置料込み）です。色はシルキーマットホワイトです。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GRY5WQ2G/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4550556174992-21-45213-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14719811%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0050/4550556174992.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0050/4550556174992.jpg?_ex=128x128',
     attributes: {
       capacity: 3,
       freezer: 4,
@@ -370,7 +370,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（標準設置料込み）です。色はホワイト・右開きです。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4573637019449-21-22061-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14927936%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0116/4573637019449.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0116/4573637019449.jpg?_ex=128x128',
     attributes: {
       capacity: 4,
       freezer: 4,
@@ -420,7 +420,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（標準設置料込み）です。色はフロストホワイト・右開きです。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4904530139055-21-22058-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14719306%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0051/4904530139055.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0051/4904530139055.jpg?_ex=128x128',
     attributes: {
       capacity: 4,
       freezer: 4,
@@ -470,7 +470,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（標準設置料込み）です。色はライトゴールド・右開きです。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HGD2M6FC/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4549873229348-21-22058-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14927777%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0116/4549873229348.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0116/4549873229348.jpg?_ex=128x128',
     attributes: {
       capacity: 4,
       freezer: 5,
@@ -520,7 +520,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品（標準設置無料）です。色はフロストホワイト・右開きです。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4904530139079%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11685874%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001663/4904530139079_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001663/4904530139079_1.jpg?_ex=128x128',
     attributes: {
       capacity: 5,
       freezer: 5,
@@ -570,7 +570,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品（標準設置無料）です。色はパールホワイトです。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GSYNXGBY/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4550719153611%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11714978%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001750/4550719153611_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001750/4550719153611_1.jpg?_ex=128x128',
     attributes: {
       capacity: 5,
       freezer: 5,
@@ -620,7 +620,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（標準設置料込み）です。色はグランドリネンホワイトです。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GVND73MG/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4573637027451-21-22522-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14714786%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0049/4573637027451.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0049/4573637027451.jpg?_ex=128x128',
     attributes: {
       capacity: 5,
       freezer: 5,
@@ -670,7 +670,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品（標準設置料込み）です。色はグランドリネンホワイトです。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GVNC6ZSN/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4573637027291-21-22522-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14715302%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0049/4573637027291.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0049/4573637027291.jpg?_ex=128x128',
     attributes: {
       capacity: 5,
       freezer: 4,

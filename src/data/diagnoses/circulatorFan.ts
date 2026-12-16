@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先は山善 家電店の出品です。色はグレージュです。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tlfdo.d8zuefb3.g00tlfdo.d8zufad3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamazenkaden%2F57805%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamazenkaden%2Fi%2F10002160%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/021/main-t4m48s.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/021/main-t4m48s.jpg?_ex=128x128',
     attributes: {
       power: 3,
       circulation: 3,
@@ -72,7 +72,7 @@ const products: Product[] = [
     caution: 'リンク先は山善 家電店の出品です（14畳タイプと共通のページのため、「～18畳」を選んでください）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GGZ1S2ZK/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tlfdo.d8zuefb3.g00tlfdo.d8zufad3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamazenkaden%2Fr0p51%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamazenkaden%2Fi%2F10005262%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/020/main-s5n02.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/020/main-s5n02.jpg?_ex=128x128',
     attributes: {
       power: 3,
       circulation: 3,
@@ -124,7 +124,7 @@ const products: Product[] = [
     caution: 'リンク先は山善 家電店の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tlfdo.d8zuefb3.g00tlfdo.d8zufad3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamazenkaden%2Fs5s60%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamazenkaden%2Fi%2F10006342%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/021/main-t3s02s.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/021/main-t3s02s.jpg?_ex=128x128',
     attributes: {
       power: 4,
       circulation: 4,
@@ -176,7 +176,7 @@ const products: Product[] = [
     caution: 'リンク先は山善 家電店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GGYTB2QF/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tlfdo.d8zuefb3.g00tlfdo.d8zufad3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamazenkaden%2F91184%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamazenkaden%2Fi%2F10003314%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/012/main-91184.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/012/main-91184.jpg?_ex=128x128',
     attributes: {
       power: 5,
       circulation: 5,
@@ -228,7 +228,7 @@ const products: Product[] = [
     caution: 'リンク先はアイリスオーヤマ公式 楽天市場店の出品です。色はホワイトとグレーから選べます。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GZT18WG5/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3zto.d8zuee14.g00t3zto.d8zuf2f4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Firisplaza-r%2F212963%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Firisplaza-r%2Fi%2F10180579%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/11073544/13495764/imgrc0125031582.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/11073544/13495764/imgrc0125031582.jpg?_ex=128x128',
     attributes: {
       power: 4,
       circulation: 4,
@@ -280,7 +280,7 @@ const products: Product[] = [
     caution: 'リンク先はアイリスオーヤマ公式 楽天市場店の出品です。色はグレーとホワイトから選べます。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0G6K4DBT6/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3zto.d8zuee14.g00t3zto.d8zuf2f4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Firisplaza-r%2F212177%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Firisplaza-r%2Fi%2F10177590%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/11073544/12782397/12918968/212177_20260226_00.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/11073544/12782397/12918968/212177_20260226_00.jpg?_ex=128x128',
     attributes: {
       power: 5,
       circulation: 5,
@@ -384,7 +384,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。色はホワイトです。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GS8PGGFD/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4550719162446-22-59408-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14772682%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0068/4550719162446.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0068/4550719162446.jpg?_ex=128x128',
     attributes: {
       power: 5,
       circulation: 5,
@@ -436,7 +436,7 @@ const products: Product[] = [
     caution: 'リンク先はcado公式ストア楽天市場店の出品です。色はホワイトとクールグレーから選べます（通常の2年保証）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FDQWSGG5/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ukrqo.d8zuedaf.g00ukrqo.d8zuf662/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcado-shop%2Fstr-1800f%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcado-shop%2Fi%2F10000007%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/cado-shop/cabinet/page/str1800/str1800f_sa00b.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/cado-shop/cabinet/page/str1800/str1800f_sa00b.jpg?_ex=128x128',
     attributes: {
       power: 5,
       circulation: 5,
@@ -644,7 +644,7 @@ const products: Product[] = [
     caution: 'リンク先はあんどんやの出品です。色はホワイトです。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GS8RSPVF/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pl1ro.d8zue1fb.g00pl1ro.d8zufca4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fandonya%2Ff-c339d-w%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fandonya%2Fi%2F10016971%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/andonya/cabinet/01017474/noimage.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/andonya/cabinet/01017474/noimage.jpg?_ex=128x128',
     attributes: {
       power: 4,
       circulation: 2,
@@ -696,7 +696,7 @@ const products: Product[] = [
     caution: 'リンク先はduux公式ストアの出品です。色はグレー・ホワイト・グレージュ・セージグリーンから選べます（バッテリーなしを選んでください）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F4QKFXZ7/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u099o.d8zue65d.g00u099o.d8zufee4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fduux-japan%2Fdxcfjp4%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fduux-japan%2Fi%2F10000024%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/duux-japan/cabinet/lp/whisperft2/imgrc0102156452.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/duux-japan/cabinet/lp/whisperft2/imgrc0102156452.jpg?_ex=128x128',
     attributes: {
       power: 4,
       circulation: 3,
@@ -748,7 +748,7 @@ const products: Product[] = [
     caution: 'リンク先はインテリアショップ roomyの出品です。色はホワイト×ブラック・ダークグレー×ブラック・ホワイト×グレーから選べます（「通常注文」を選んでください）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BTS2WHQ1/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qb0lo.d8zue1cf.g00qb0lo.d8zufaa1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Froomy%2F0001gft%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Froomy%2Fi%2F10001252%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/roomy/cabinet/500cart_all/500cart_11g/p10n-5/mtb2000-jr009-1_gt01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/roomy/cabinet/500cart_all/500cart_11g/p10n-5/mtb2000-jr009-1_gt01.jpg?_ex=128x128',
     attributes: {
       power: 4,
       circulation: 3,

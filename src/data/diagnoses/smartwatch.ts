@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はAmazfit公式ストアの出品です。在庫のあるカラーを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F1XH8NKG/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uk5do.d8zue07a.g00uk5do.d8zuffe9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftrendlabo-777%2Fsu170074%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftrendlabo-777%2Fi%2F10000065%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/trendlabo-777/cabinet/thumnail/su170074d.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/trendlabo-777/cabinet/thumnail/su170074d.jpg?_ex=128x128',
     attributes: {
       daily: 4,
       health: 4,
@@ -100,7 +100,7 @@ const products: Product[] = [
     caution: 'リンク先はHUAWEI公式店の出品です。カラーを選び、追加特典「必要なし」を選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0GX8DRYCX/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u6nto.d8zued2b.g00u6nto.d8zuf259/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhuawei-official%2F55029208%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhuawei-official%2Fi%2F10000135%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/huawei-official/cabinet/13331568/13331577/fit5-rewardid-1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/huawei-official/cabinet/13331568/13331577/fit5-rewardid-1.jpg?_ex=128x128',
     attributes: {
       daily: 4,
       health: 5,
@@ -140,7 +140,7 @@ const products: Product[] = [
     caution: 'リンク先はHUAWEI公式店の出品です。サイズとカラーを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FKH268LS/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u6nto.d8zued2b.g00u6nto.d8zuf259/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhuawei-official%2F55028476%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhuawei-official%2Fi%2F10000329%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/huawei-official/cabinet/12523133/12523137/imgrc0094952210.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/huawei-official/cabinet/gt7/gt7-cover-cycling.jpg?_ex=128x128',
     attributes: {
       daily: 4,
       health: 5,
@@ -180,7 +180,7 @@ const products: Product[] = [
     caution: 'リンク先はGarmin公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F2HW8828/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00suufo.d8zue115.g00suufo.d8zuf396/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgarmin%2F010-02985-30%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fgarmin%2Fi%2F10001952%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/garmin/cabinet/newlp/2025/vivoactive6/imgrc0129119570.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/garmin/cabinet/newlp/12911483/14384341/010-02985-30.jpg?_ex=128x128',
     attributes: {
       daily: 4,
       health: 5,
@@ -220,7 +220,7 @@ const products: Product[] = [
     caution: 'リンク先はGarmin公式店の出品です。サイズとカラーを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FS1B298P/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00suufo.d8zue115.g00suufo.d8zuf396/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgarmin%2F010-0301%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fgarmin%2Fi%2F10002038%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/garmin/cabinet/newlp/2025/venu4/venu4-top.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/garmin/cabinet/newlp/2025/venu4/imgrc0140005459.jpg?_ex=128x128',
     attributes: {
       daily: 5,
       health: 5,
@@ -260,7 +260,7 @@ const products: Product[] = [
     caution: 'リンク先はGarmin公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0F9LB5PQF/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00suufo.d8zue115.g00suufo.d8zuf396/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgarmin%2F010-02971-30%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fgarmin%2Fi%2F10001967%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/garmin/cabinet/newlp/2025/forerunner970270/57047mmbk.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/garmin/cabinet/newlp/2025/forerunner970270/57047mmbk.jpg?_ex=128x128',
     attributes: {
       daily: 4,
       health: 4,
@@ -300,7 +300,7 @@ const products: Product[] = [
     caution: 'リンク先はAmazfit公式ストアの出品です。48mmを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FMYJQ2XH/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uk5do.d8zue07a.g00uk5do.d8zuffe9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftrendlabo-777%2Fsu170078%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftrendlabo-777%2Fi%2F10000075%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/trendlabo-777/cabinet/thumnail/su170078c.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/trendlabo-777/cabinet/thumnail/su170078c.jpg?_ex=128x128',
     attributes: {
       daily: 3,
       health: 4,
@@ -340,7 +340,7 @@ const products: Product[] = [
     caution: 'リンク先はGarmin正規販売店の出品（47mm・DLC Ti / Black・010-04762-14）です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HF4PYX94/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00thsdo.d8zuedcb.g00thsdo.d8zuf2c3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjw-oomiya%2F010-04762-14%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjw-oomiya%2Fi%2F10006424%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jw-oomiya/cabinet/garmin1/010-04762-14.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jw-oomiya/cabinet/garmin1/010-04762-14.jpg?_ex=128x128',
     attributes: {
       daily: 4,
       health: 5,
@@ -503,7 +503,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天ブックスの出品（41mm）です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00q072o.d8zueb8d.g00q072o.d8zuf9e4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18748535%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbook%2Fi%2F22066067%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2095/0840353962095.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2095/0840353962095.jpg?_ex=128x128',
     attributes: {
       daily: 5,
       health: 5,
@@ -543,7 +543,7 @@ const products: Product[] = [
     caution: 'リンク先はSamsung公式店の出品です。40mmを選んで購入してください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H6B2CQSH/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00urh9o.d8zue3b0.g00urh9o.d8zuf938/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsamsungonline%2Fwtc_watch9%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsamsungonline%2Fi%2F10000034%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/samsungonline/cabinet/prd/wtc_watch9/wtc_watch9_.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/samsungonline/cabinet/prd/wtc_watch9/wtc_watch9_.jpg?_ex=128x128',
     attributes: {
       daily: 5,
       health: 5,
@@ -583,7 +583,7 @@ const products: Product[] = [
     caution: 'リンク先はSamsung公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H6BG66X1/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00urh9o.d8zue3b0.g00urh9o.d8zuf938/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsamsungonline%2Fwtc_watchultra2%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsamsungonline%2Fi%2F10000036%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/samsungonline/cabinet/prd/wtc_watchultra2/wtc_watchultra2_.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/samsungonline/cabinet/prd/wtc_watchultra2/wtc_watchultra2_.jpg?_ex=128x128',
     attributes: {
       daily: 4,
       health: 5,

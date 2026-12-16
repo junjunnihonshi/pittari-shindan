@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はマットブラック（ADC-G060KM）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4904710450154%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11645856%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001579/4904710450154_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001579/4904710450154_1.jpg?_ex=128x128',
     attributes: {
       extractionControl: 4,
       grinderQuality: 1,
@@ -60,7 +60,7 @@ const products: Product[] = [
     caution: 'リンク先はホワイト（DP3(W)）の本体の出品です。カプセルは別に購入が必要です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B082F51P4D/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4901201136917%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F10957443%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000128/4901201136917_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000128/4901201136917_1.jpg?_ex=128x128',
     attributes: {
       extractionControl: 4,
       grinderQuality: 1,
@@ -100,7 +100,7 @@ const products: Product[] = [
     caution: 'リンク先はリコリスブラック（GDV2-BK-W）の出品です。楽天では取り扱い店舗が少なく、価格が変わりやすい商品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BS5VS114/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ue6jo.d8zuead3.g00ue6jo.d8zuf7d6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fraspberrymarket%2Fgr-e9evpsvuuh%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fraspberrymarket%2Fi%2F10096957%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/raspberrymarket/cabinet/g/8/e9evpsvuuh-6.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/raspberrymarket/cabinet/g/8/e9evpsvuuh-9.jpg?_ex=128x128',
     attributes: {
       extractionControl: 4,
       grinderQuality: 1,
@@ -180,7 +180,7 @@ const products: Product[] = [
     caution: 'リンク先はブラック（NC-A58-K）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DTKHNK9G/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t3jpo.d8zuedce.g00t3jpo.d8zufb63/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamada-denki%2F6613641012%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamada-denki%2Fi%2F10643404%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000418/6613641012.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000418/6613641012.jpg?_ex=128x128',
     attributes: {
       extractionControl: 5,
       grinderQuality: 3,
@@ -260,7 +260,7 @@ const products: Product[] = [
     caution: 'リンク先はブラック（CM-D465B）の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B081SWNSGW/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4975058446512%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11192818%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000390/4975058446512_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000390/4975058446512_1.jpg?_ex=128x128',
     attributes: {
       extractionControl: 5,
       grinderQuality: 5,
@@ -300,7 +300,7 @@ const products: Product[] = [
     caution: 'リンク先はブラック（AFT1022-1B）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4902717229179-24-46091-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F13707323%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0263/4902717229179.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0263/4902717229179.jpg?_ex=128x128',
     attributes: {
       extractionControl: 4,
       grinderQuality: 4,
@@ -340,7 +340,7 @@ const products: Product[] = [
     caution: 'リンク先はデロンギ公式店の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t7tco.d8zue34e.g00t7tco.d8zufbf5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdelonghi%2F0132213169%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdelonghi%2Fi%2F10002655%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/delonghi/cabinet/item/thumb/0132213169_260827.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/delonghi/cabinet/item/thumb/0132213169_260827.jpg?_ex=128x128',
     attributes: {
       extractionControl: 5,
       grinderQuality: 5,

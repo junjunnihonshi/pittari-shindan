@@ -21,7 +21,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B075PJ7V3V/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ux00o.d8zuec4f.g00ux00o.d8zuf720/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffifine-shop%2Fk669b%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ffifine-shop%2Fi%2F10000004%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/fifine-shop/cabinet/13408354/imgrc0114220807.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/fifine-shop/cabinet/13408354/imgrc0114220807.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       soloSpeech: 4,
@@ -81,9 +81,9 @@ const products: Product[] = [
     recommendFor: '手頃なゲーム用マイクを探している人',
     caution: '確認時の価格（税込・送料込）は、Amazonのfifine日本事業部で5,015円、楽天市場のFIFINE 公式ストアで5,699円です。楽天市場のリンクは「マイク本体・ブラック」を選んだ状態で開きます。価格は変動するため、購入前に販売ページでご確認ください。本体で自分の声をモニターする機能は公式仕様で確認できていません。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B09KNKBCQK/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ux00o.d8zuec4f.g00ux00o.d8zuf720/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffifine-shop%2Fa6v%2F%3FvariantId%3DA6V&m=http%3A%2F%2Fm.rakuten.co.jp%2Ffifine-shop%2Fi%2F10000003%2F',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ux00o.d8zuec4f.g00ux00o.d8zuf720/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffifine-shop%2Fa6v%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ffifine-shop%2Fi%2F10000003%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/fifine-shop/cabinet/13408164/13408169/imgrc0114213546.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/fifine-shop/cabinet/13408164/imgrc0118981048.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       soloSpeech: 4,
@@ -145,9 +145,9 @@ const products: Product[] = [
     recommendFor: 'ゲーム実況や配信を手頃に始めたい人',
     caution: '確認時の価格（税込・送料込）は、Amazonのfifine日本事業部で8,007円、楽天市場のFIFINE 公式ストアで9,099円です。楽天市場のリンクは「マイク単品・ブラック」を選んだ状態で開きます。価格は変動するため、購入前に販売ページでご確認ください。ミュート・ゲイン・モニターなど本体の機能はUSB接続時に使えます（XLR接続時は使えません）。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0BVVX5FBD/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ux00o.d8zuec4f.g00ux00o.d8zuf720/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffifine-shop%2Fam8%2F%3FvariantId%3DAM8&m=http%3A%2F%2Fm.rakuten.co.jp%2Ffifine-shop%2Fi%2F10000001%2F',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ux00o.d8zuec4f.g00ux00o.d8zuf720/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ffifine-shop%2Fam8%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ffifine-shop%2Fi%2F10000001%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/fifine-shop/cabinet/13407525/13407653/imgrc0114212922.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/fifine-shop/cabinet/13407525/imgrc0114212818.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       soloSpeech: 5,
@@ -209,9 +209,9 @@ const products: Product[] = [
     recommendFor: 'ゲームのボイスチャットに使いたい人',
     caution: '確認時の価格（税込・送料込）は、楽天市場のMaonoOfficialで5,999円（ブラック）、AmazonのMAONO JPで6,999円です。楽天市場のリンクは「ブラック」を選んだ状態で開きます。価格は変動するため、購入前に販売ページでご確認ください。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0H8RQ3DR5/ref=nosim?tag=pittarishinda-22',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uhv4o.d8zue6cc.g00uhv4o.d8zufb40/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmaono%2F0003%2F%3FvariantId%3Dr-sku00000001&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmaono%2Fi%2F10000002%2F',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uhv4o.d8zue6cc.g00uhv4o.d8zufb40/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmaono%2F0003%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmaono%2Fi%2F10000002%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/maono/cabinet/09980684/09980697/imgrc0170096140.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/maono/cabinet/09980684/09980691/imgrc0171917667.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       soloSpeech: 4,
@@ -275,7 +275,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0C6XJ9W5T/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uhv4o.d8zue6cc.g00uhv4o.d8zufb40/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmaono%2F0006%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmaono%2Fi%2F10000005%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/maono/cabinet/10042504/10042515/imgrc0170433508.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/maono/cabinet/10042504/10042515/imgrc0170433508.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       soloSpeech: 5,
@@ -339,7 +339,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0FLKJ7FH7/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4988481900544%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15223099%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/14022/00000014369245_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/14022/00000014369245_a01.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       soloSpeech: 4,
@@ -401,7 +401,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F0197497651058%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11522482%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001216/0197497651058_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001216/0197497651058_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       soloSpeech: 5,
@@ -462,7 +462,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CMTQPWQ8/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F8887910000380%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15667893%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/19417/00000015540335_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/19417/00000015540335_a01.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       soloSpeech: 4,
@@ -588,7 +588,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0CRV2C7HD/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fg-yeti-orb-bk%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000586%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/g_mic/g-yeti-orb-bk/g-yeti-orb-bk_.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/g_mic/g-yeti-orb-bk/g-yeti-orb-bk_.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       soloSpeech: 4,
@@ -650,7 +650,7 @@ const products: Product[] = [
     amazonUrl: 'https://www.amazon.co.jp/dp/B0HGFMSS7P/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tpxdo.d8zuedb9.g00tpxdo.d8zuf693/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fg-yeti-2-bk%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flogicool%2Fi%2F10000888%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/g_mic/g-yeti-2-bk/g-yeti-2-bk_n.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/logicool/cabinet/prd/g_mic/g-yeti-2-bk/g-yeti-2-bk_n.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       soloSpeech: 5,
@@ -773,7 +773,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r7ldo.d8zue716.g00r7ldo.d8zuf884/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F0840440416227%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbiccamera%2Fi%2F15372465%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/16416/00000014957836_a01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/16416/00000014957836_a01.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       soloSpeech: 5,
@@ -834,7 +834,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u820o.d8zuec63.g00u820o.d8zufbe0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Faudio-technica%2F140316440%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Faudio-technica%2Fi%2F10000049%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/audio-technica/cabinet/09095523/09162163/imgrc0138448854.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/audio-technica/cabinet/09095523/09162163/imgrc0138448854.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       soloSpeech: 5,
@@ -895,7 +895,7 @@ const products: Product[] = [
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ry2po.d8zue7f1.g00ry2po.d8zuf766/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frockonline%2F85931%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frockonline%2Fi%2F10009725%2F',
     officialUrl: '',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rockonline/cabinet/product/05132654/at2040usb_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rockonline/cabinet/product/05132654/at2040usb_1.jpg?_ex=128x128',
     enabled: true,
     attributes: {
       soloSpeech: 5,

@@ -20,7 +20,7 @@ const products: Product[] = [
     caution: 'リンク先はToffy公式店の出品で、カラーを選んで購入します。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DN6B3KV1/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rzjwo.d8zue911.g00rzjwo.d8zuf22c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftoffy%2Fk-hhp1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftoffy%2Fi%2F10008596%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/toffy/cabinet/item/gazou13/k-hhp1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/toffy/cabinet/item/gazou13/k-hhp1.jpg?_ex=128x128',
     attributes: {
       small: 5,
       medium: 2,
@@ -51,7 +51,7 @@ const products: Product[] = [
     caution: 'リンク先はBRUNO公式店の出品で、カラーを選んで購入します。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B00TRQSURS/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tf8to.d8zue0a0.g00tf8to.d8zufb8f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbruno-official%2F1702868%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbruno-official%2Fi%2F10000287%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bruno-official/cabinet/item/2026_2/1702868_main9.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bruno-official/cabinet/item/2026_3/1702868_main_gray.jpg?_ex=128x128',
     attributes: {
       small: 4,
       medium: 5,
@@ -175,7 +175,7 @@ const products: Product[] = [
     caution: 'リンク先はブラック（EA-KG20-BA）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4974305232441%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11723187%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001781/4974305232441_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001781/4974305232441_1.jpg?_ex=128x128',
     attributes: {
       small: 2,
       medium: 4,
@@ -206,7 +206,7 @@ const products: Product[] = [
     caution: 'リンク先はブラウン（CRC-B302T）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4904710434932%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11282529%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000617/4904710434932_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000617/4904710434932_1.jpg?_ex=128x128',
     attributes: {
       small: 2,
       medium: 4,
@@ -237,7 +237,7 @@ const products: Product[] = [
     caution: 'リンク先はブラック（EJ-DE30-BA）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4974305224811%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11449011%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000909/4974305224811_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000909/4974305224811_1.jpg?_ex=128x128',
     attributes: {
       small: 5,
       medium: 4,
@@ -268,7 +268,7 @@ const products: Product[] = [
     caution: 'リンク先はBRUNO公式店の出品で、カラーを選んで購入します。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B01ESKXECI/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tf8to.d8zue0a0.g00tf8to.d8zufb8f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbruno-official%2F1702889%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbruno-official%2Fi%2F10000288%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bruno-official/cabinet/item/2025_2/1702889_main5.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/bruno-official/cabinet/item/2025_2/1702889_main5.jpg?_ex=128x128',
     attributes: {
       small: 2,
       medium: 4,
@@ -299,7 +299,7 @@ const products: Product[] = [
     caution: 'リンク先はブラウン（CRV-G301T）の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4904710434895%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11282525%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000617/4904710434895_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000617/4904710434895_1.jpg?_ex=128x128',
     attributes: {
       small: 1,
       medium: 4,

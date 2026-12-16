@@ -207,7 +207,7 @@ function imageUrlsOf(item: RakutenItem): string[] {
   return (item.mediumImageUrls ?? [])
     .map((u) => (typeof u === 'string' ? u : u.imageUrl))
     .filter(Boolean)
-    .map((u) => u.replace(/\?_ex=\d+x\d+$/, '?_ex=300x300'))
+    // API が返した画像URLは改変しない（サイズ指定 _ex も原文のまま）
 }
 
 function priceRangeOf(price: number, thresholds: number[]): number {
@@ -221,13 +221,8 @@ function priceRangeOf(price: number, thresholds: number[]): number {
  */
 function stripRafcid(url: string | undefined): string {
   if (!url) return ''
-  try {
-    const u = new URL(url)
-    u.searchParams.delete('rafcid')
-    return u.toString()
-  } catch {
-    return url
-  }
+  // rafcid 以外は API の返却値のまま（URL の再組み立てで他の部分の表記を変えない）
+  return url.replace(/[?&]rafcid=[^&]*$/, '').replace(/([?&])rafcid=[^&]*&/, '$1')
 }
 
 function toCandidate(item: RakutenItem, preset: RakutenPreset, queries: string[]) {

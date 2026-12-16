@@ -58,7 +58,7 @@ const products: Product[] = [
     caution: 'リンク先はXPRICEの出品（COLI211C-WH・ホワイト）です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qn68o.d8zuee0f.g00qn68o.d8zuf9b5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-price%2F0810123672370%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fa-price%2Fi%2F11281350%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/orj/45/0-0810123672370.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/orj/45/0-0810123672370.jpg?_ex=128x128',
     attributes: {
       crisp: 4,
       reheat: 4,
@@ -96,7 +96,7 @@ const products: Product[] = [
     caution: 'リンク先はToffy公式ショップの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00rzjwo.d8zue911.g00rzjwo.d8zuf22c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftoffy%2Fk-haf1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftoffy%2Fi%2F10008560%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/toffy/cabinet/item01/item13/k-haf1_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/toffy/cabinet/item/gazou13/k-haf1.jpg?_ex=128x128',
     attributes: {
       crisp: 4,
       reheat: 4,
@@ -134,7 +134,7 @@ const products: Product[] = [
     caution: 'リンク先はXiaomi公式店の出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0DP9PTK8L/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u4hyo.d8zued8c.g00u4hyo.d8zuf50c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fxiaomiofficial%2Fm61135%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fxiaomiofficial%2Fi%2F10000289%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/xiaomiofficial/cabinet/11199481/11199483/mainx.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/xiaomiofficial/cabinet/11199481/11199483/mainx.jpg?_ex=128x128',
     attributes: {
       crisp: 4,
       reheat: 4,
@@ -172,7 +172,7 @@ const products: Product[] = [
     caution: 'リンク先は山善公式店の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tlfdo.d8zuefb3.g00tlfdo.d8zufad3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamazenkaden%2Fr8q36%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamazenkaden%2Fi%2F10005504%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/018/main-r8q36.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/018/main-r8q36.jpg?_ex=128x128',
     attributes: {
       crisp: 4,
       reheat: 4,
@@ -210,7 +210,7 @@ const products: Product[] = [
     caution: 'リンク先はエディオンの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r9svo.d8zue4d3.g00r9svo.d8zuf0f9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fedion%2F4967576809078%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fedion%2Fi%2F10905727%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_575/4967576809078_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/edion/cabinet/goods/ll/img_575/4967576809078_1.jpg?_ex=128x128',
     attributes: {
       crisp: 4,
       reheat: 4,
@@ -248,7 +248,7 @@ const products: Product[] = [
     caution: 'リンク先はコジマの出品（アイボリー）です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8mvo.d8zued00.g00r8mvo.d8zuf260/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4514499183725%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-kojima%2Fi%2F11667051%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001615/4514499183725_1.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001615/4514499183725_1.jpg?_ex=128x128',
     attributes: {
       crisp: 4,
       reheat: 4,
@@ -286,7 +286,7 @@ const products: Product[] = [
     caution: 'リンク先はXPRICEの出品（CAF-L501-KJPR・グレー）です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00qn68o.d8zuee0f.g00qn68o.d8zuf9b5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fa-price%2F0810043378574%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fa-price%2Fi%2F11281348%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/orj/45/0-0810043378574.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/a-price/cabinet/orj/45/0-0810043378574.jpg?_ex=128x128',
     attributes: {
       crisp: 5,
       reheat: 5,
@@ -324,7 +324,7 @@ const products: Product[] = [
     caution: 'リンク先は山善公式店の出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tlfdo.d8zuefb3.g00tlfdo.d8zufad3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyamazenkaden%2Fxacgg%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyamazenkaden%2Fi%2F10006486%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/021/main-xacgg.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yamazenkaden/cabinet/main-img/021/main-xacgg.jpg?_ex=128x128',
     attributes: {
       crisp: 4,
       reheat: 4,
@@ -362,7 +362,7 @@ const products: Product[] = [
     caution: 'リンク先はJoshinの出品です。',
     amazonUrl: 'https://www.amazon.co.jp/dp/B0G236ZGNR/ref=nosim?tag=pittarishinda-22',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pukwo.d8zue5e8.g00pukwo.d8zuf592/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjism%2F4560132470806-24-15117-n%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjism%2Fi%2F14730372%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0055/4560132470806.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0055/4560132470806.jpg?_ex=128x128',
     attributes: {
       crisp: 4,
       reheat: 5,
@@ -400,7 +400,7 @@ const products: Product[] = [
     caution: 'リンク先はセレクトショップ・AQUAの出品です。オーブンペーパー付きではない「本体のみ」の色を選んで購入してください。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pz5qo.d8zue590.g00pz5qo.d8zufa9f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fimportshopaqua%2Faq000183%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fimportshopaqua%2Fi%2F10009943%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/importshopaqua/cabinet/kitchen18/aq000183-fl1_4.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/importshopaqua/cabinet/zoom_c/omk0/10/aq000183.jpg?_ex=128x128',
     attributes: {
       crisp: 4,
       reheat: 5,
@@ -438,7 +438,7 @@ const products: Product[] = [
     caution: 'リンク先はVeSync公式店の出品（ブラック）です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u8ebo.d8zue9b8.g00u8ebo.d8zufd2e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fvesync%2Fkaapafcsnjp0106y%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fvesync%2Fi%2F10000022%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/vesync/cabinet/09152443/10953403/imgrc0092746154.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/vesync/cabinet/09152443/10953403/imgrc0092746154.jpg?_ex=128x128',
     attributes: {
       crisp: 5,
       reheat: 5,
@@ -476,7 +476,7 @@ const products: Product[] = [
     caution: 'リンク先はSharkNinja公式店の出品です。2025年モデル（FN101J）ではなく、FN100Jの色を選んで購入してください。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00toapo.d8zue9b0.g00toapo.d8zufff5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fshark%2Ffn101j%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fshark%2Fi%2F10000489%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/shark/cabinet/products/fn100j/fn100j_01.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/shark/cabinet/renamethum/p00/fn101j.jpg?_ex=128x128',
     attributes: {
       crisp: 5,
       reheat: 5,
@@ -514,7 +514,7 @@ const products: Product[] = [
     caution: 'リンク先は楽天スーパーDEALSHOPの出品です。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00t81xo.d8zue9fa.g00t81xo.d8zuf044/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsuperdeal%2F16662rao32512%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsuperdeal%2Fi%2F10007620%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/superdeal/cabinet/09061004/11661997/12735678/rao-3_00.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/superdeal/cabinet/09061004/11661997/12735678/rao-3_00.jpg?_ex=128x128',
     attributes: {
       crisp: 5,
       reheat: 5,
@@ -552,7 +552,7 @@ const products: Product[] = [
     caution: 'リンク先はEPEIOS公式店の出品です。「ブラック・本体のみ」を選んで購入してください。',
     amazonUrl: '',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u6m8o.d8zuef7e.g00u6m8o.d8zuf1dc/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fepeios-official%2Fao502agjp1%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fepeios-official%2Fi%2F10000034%2F',
-    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/epeios-official/cabinet/ao502agjp1/chef-main0423.jpg?_ex=300x300',
+    imageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/epeios-official/cabinet/ao502agjp1/chef-main0423.jpg?_ex=128x128',
     attributes: {
       crisp: 5,
       reheat: 5,
