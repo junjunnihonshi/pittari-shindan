@@ -25,6 +25,13 @@ const sigs = new Set(links.map((p) => affiliateSignature(p.rakutenUrl!)))
 assert.equal(sigs.size, 1, `アフィリエイトIDの目印が商品によって違う（${sigs.size} 種類）`)
 assert.ok([...sigs][0], 'アフィリエイトIDの目印を読めない')
 
+// 商品と画像の一致：表示する楽天の画像は、リンク先と同じショップの画像（@0_mall または @0_gold の <ショップ>/）
+for (const p of links) {
+  if (!p.imageUrl || !rakutenApiImageFetchedAt[p.imageUrl]) continue
+  const linkShop = decodeURIComponent(p.rakutenUrl!).match(/item\.rakuten\.co\.jp\/([^/]+)\//)?.[1]
+  const imageShop = p.imageUrl.match(/@0_(?:mall|gold)\/([^/]+)\//)?.[1]
+  assert.equal(imageShop, linkShop, `${p.id}: 画像のショップ（${imageShop}）とリンク先のショップ（${linkShop}）が違う`)
+}
 const used = new Set(products.map((p) => p.imageUrl).filter(Boolean))
 for (const [url, date] of Object.entries(rakutenApiImageFetchedAt)) {
   assert.ok(isRakutenProductImage(url), `楽天以外の画像が登録されている: ${url}`)

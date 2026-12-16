@@ -19,6 +19,8 @@
   .shampoo-ad-unit__group {font-size:14px; font-weight:600; margin:0 0 8px; color:#244d40;}
   .shampoo-ad-unit__label .shampoo-ad-unit__pr {display:inline-block; font-weight:700; border:1px solid currentColor; border-radius:4px; padding:0 4px; margin-right:6px; line-height:1.4;}
   .shampoo-ad-unit__link {display:grid; justify-items:center; gap:8px; text-decoration:none; color:#203b32;}
+  /* 商品画像：楽天の画像（128×128）を拡大しない大きさ。余白・枠は診断結果の商品画像と共通（index.css の .product-image） */
+  .shampoo-ad-unit__link .product-image {width:136px; height:136px;}
   .shampoo-ad-unit__name {font-size:14px; font-weight:700; line-height:1.5; text-align:center;}
   .shampoo-ad-unit__cta {display:block; width:100%; text-align:center; border-radius:8px; background:#bf0000; color:#fff; font-size:13px; font-weight:700; padding:8px;}
   /* 素材そのものは改変しない。既存の許可済み寸法の素材だけを選ぶ。

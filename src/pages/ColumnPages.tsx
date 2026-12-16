@@ -18,6 +18,7 @@ import { trackEvent } from '../lib/analytics.ts'
 import { selectProductColumnBanners, type ProductColumnPlacement, type RowBannerLayout } from '../lib/banners.ts'
 import '../product-column.css'
 import '../shampoo-rails.css'
+import { ProductImage } from '../components/ProductImage.tsx'
 import { GROUP_LABELS, selectShampooAds, shampooAdCandidates, type ShampooAdProduct, type Slot } from '../lib/shampooAds.ts'
 
 function formatDate(ymd: string): string {
@@ -382,6 +383,7 @@ function ShampooAdUnit({ slot, placement }: { slot: Slot<ShampooAdProduct>; plac
         rel="sponsored nofollow noopener noreferrer"
         onClick={() => trackEvent('affiliate_click', { diagnosis_id: 'shampoo', product_id: p.id, shop: 'rakuten', page_type: 'product_column', placement })}
       >
+        <ProductImage src={p.imageUrl} alt={p.name} icon="🧴" />
         <span className="shampoo-ad-unit__name">{p.name}</span>
         <span className="shampoo-ad-unit__cta">
           楽天市場で見る<span className="visually-hidden">（新しいタブで開きます）</span>

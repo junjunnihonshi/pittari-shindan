@@ -1748,8 +1748,11 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
 }
 .product-image {
   flex: none;
+  box-sizing: border-box;
   width: 88px;
   height: 88px;
+  /* 画像の周りの余白をそろえる（縦横比は object-fit: contain で維持） */
+  padding: 4px;
   object-fit: contain;
   border-radius: var(--radius);
   background: var(--color-surface);
@@ -3181,6 +3184,8 @@ a.diagnosis-card:hover .diagnosis-card__arrow {
   .product-image {
     width: 168px;
     height: 168px;
+    /* 楽天の画像（128×128）を拡大せずに枠の中央に置く */
+    padding: 20px;
   }
   .product-image--placeholder {
     font-size: 2.4rem;
